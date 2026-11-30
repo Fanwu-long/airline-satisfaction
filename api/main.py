@@ -8,14 +8,16 @@ The model bundle is read from `AIRLINE_MODEL_DIR` (default: artifacts/model).
 
 from __future__ import annotations
 
+import io
 import os
 from functools import lru_cache
-from typing import Literal
+from typing import Annotated, Literal
 
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 from pydantic import BaseModel, ConfigDict, Field
 
 from airline_satisfaction.predict import Predictor
@@ -156,6 +158,7 @@ def root() -> dict[str, object]:
         "version": "1.0.0",
         "docs": "/docs",
         "health": "/health",
+        "model": "/model",
     }
 
 
@@ -183,4 +186,50 @@ def predict_batch(request: BatchRequest, threshold: float = 0.5) -> BatchRespons
     probabilities = get_predictor().predict_frame(frame)
     return BatchResponse(
         predictions=[_response(float(p), threshold) for p in np.asarray(probabilities).ravel()]
+    )
+
+
+@app.get("/model")
+def model_info() -> dict[str, object]:
+    predictor = get_predictor()
+    metadata = predictor.metadata or {}
+    return {
+        "model": predictor.model_name,
+        "version": metadata.get("version"),
+        "oof_auc": metadata.get("oof_auc"),
+        "threshold": metadata.get("threshold", 0.5),
+        "n_features": len(predictor.builder.feature_columns),
+        "features": predictor.builder.feature_columns,
+    }
+
+
+@app.post("/predict/csv")
+async def predict_csv(
+    file: Annotated[UploadFile, File()],
+    threshold: float = 0.5,
+) -> Response:
+    """Score a CSV file and return `id,satisfaction,prediction`."""
+
+    if not file.filename or not file.filename.lower().endswith(".csv"):
+        raise HTTPException(status_code=400, detail="upload a .csv file")
+    raw = await file.read()
+    try:
+        frame = pd.read_csv(io.BytesIO(raw))
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"invalid CSV: {exc}") from exc
+    if frame.empty:
+        raise HTTPException(status_code=400, detail="CSV is empty")
+
+    try:
+        probabilities = get_predictor().predict_frame(frame)
+    except KeyError as exc:
+        raise HTTPException(status_code=400, detail=f"missing columns: {exc}") from exc
+
+    ids = frame["id"] if "id" in frame.columns else pd.Series(np.arange(len(frame)))
+    out = pd.DataFrame({"id": ids, "satisfaction": probabilities})
+    out["prediction"] = (out["satisfaction"] >= threshold).astype(int)
+    return Response(
+        content=out.to_csv(index=False),
+        media_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="predictions.csv"'},
     )

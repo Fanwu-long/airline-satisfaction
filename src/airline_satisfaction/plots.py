@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 from sklearn.calibration import calibration_curve
 from sklearn.metrics import roc_auc_score, roc_curve
 
@@ -61,6 +62,132 @@ def _save(fig: plt.Figure, path: str | Path) -> Path:
     fig.savefig(path)
     plt.close(fig)
     return path
+
+
+def plot_banner(path: str | Path) -> Path:
+    """A restrained typographic banner for the README."""
+
+    _style()
+    paper = "#F7F5F0"
+    ink = "#44515E"
+    fig = plt.figure(figsize=(16, 5.2), facecolor=paper)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, 16)
+    ax.set_ylim(0, 5.2)
+    ax.axis("off")
+
+    ax.plot([0.9, 2.4], [4.55, 4.55], color=TEAL, lw=2.4, solid_capstyle="round")
+    ax.text(0.9, 4.22, "KAGGLE PLAYGROUND S6E10", fontsize=9, color=TEAL, fontweight="bold")
+    ax.text(
+        0.9,
+        3.28,
+        "Airline Satisfaction",
+        fontsize=42,
+        color=NAVY,
+        fontfamily="DejaVu Serif",
+        fontweight="bold",
+        va="center",
+    )
+    ax.text(
+        0.9,
+        2.55,
+        "A leakage-safe tabular pipeline for predicting\npassenger satisfaction from survey and flight data.",
+        fontsize=12,
+        color=ink,
+        va="top",
+        linespacing=1.55,
+    )
+    ax.text(
+        15.1,
+        3.45,
+        "0.96238",
+        fontsize=40,
+        color=TEAL,
+        ha="right",
+        va="center",
+        fontweight="bold",
+    )
+    ax.text(15.1, 2.92, "private ROC AUC", fontsize=9, color=ink, ha="right")
+    ax.text(15.1, 1.45, "164 / 3,734  ·  top 4.4%", fontsize=10, color=NAVY, ha="right")
+    ax.plot([0.9, 15.1], [0.55, 0.55], color=NAVY, lw=0.8, alpha=0.25)
+    ax.text(
+        0.9,
+        0.95,
+        "699,635 training rows  ·  21 features  ·  five-fold cross-validation",
+        fontsize=9,
+        color="#6B7785",
+    )
+    return _save(fig, path)
+
+
+def plot_pipeline(path: str | Path) -> Path:
+    """A static, printer-friendly view of the modelling pipeline."""
+
+    _style()
+    fig, ax = plt.subplots(figsize=(15, 4.6))
+    fig.patch.set_facecolor("white")
+    ax.set_xlim(0, 15)
+    ax.set_ylim(0, 4.6)
+    ax.axis("off")
+    ax.text(
+        0.45,
+        4.1,
+        "From passenger records to a scored record",
+        fontsize=15,
+        color=NAVY,
+        fontweight="bold",
+    )
+    ax.text(
+        0.45, 3.78, "Every stage is shared by training and inference.", fontsize=9, color="#6B7785"
+    )
+
+    boxes = [
+        ("01", "INPUT", "699,635 competition rows\n129,880 original rows", NAVY, "#EEF2F4"),
+        (
+            "02",
+            "FEATURES",
+            "Schema validation\nSmoothed target rates\nOriginal-only teacher",
+            "#2E6F6A",
+            "#EDF7F5",
+        ),
+        ("03", "MODELS", "LightGBM\nXGBoost\nCatBoost", TEAL, "#E8F5F2"),
+        ("04", "STACK", "Fold-wise logistic\nregression on logits", PURPLE, "#F1EEF4"),
+        ("05", "OUTPUT", "Submission CSV\nREST API\nCLI", CORAL, "#FDF0EB"),
+    ]
+    x0, width, gap = 0.45, 2.7, 0.33
+    y, height = 0.85, 2.15
+    for index, (number, title, body, edge, fill) in enumerate(boxes):
+        x = x0 + index * (width + gap)
+        ax.add_patch(
+            FancyBboxPatch(
+                (x, y),
+                width,
+                height,
+                boxstyle="round,pad=0.02,rounding_size=0.08",
+                linewidth=1.2,
+                edgecolor=edge,
+                facecolor=fill,
+            )
+        )
+        ax.text(x + 0.18, y + height - 0.30, number, fontsize=8, color=edge, fontweight="bold")
+        ax.text(x + 0.18, y + height - 0.56, title, fontsize=10, color=edge, fontweight="bold")
+        ax.text(x + 0.18, y + 1.02, body, fontsize=8.2, color=NAVY, va="center", linespacing=1.65)
+        if index < len(boxes) - 1:
+            ax.add_patch(
+                FancyArrowPatch(
+                    (x + width + 0.04, y + height / 2),
+                    (x + width + gap - 0.04, y + height / 2),
+                    arrowstyle="-|>",
+                    mutation_scale=12,
+                    linewidth=1.1,
+                    color="#8A97A6",
+                )
+            )
+    ax.text(
+        0.45, 0.38, "5-fold stratified CV  ·  seed 42  ·  ROC AUC", fontsize=8.5, color="#6B7785"
+    )
+    fig.tight_layout()
+    return _save(fig, path)
 
 
 def plot_target_balance(df: pd.DataFrame, path: str | Path) -> Path:
@@ -288,31 +415,61 @@ def plot_model_comparison(metrics_dir: str | Path, path: str | Path) -> Path:
             rows.append(payload)
     if not rows:
         raise FileNotFoundError(f"no model metrics in {metrics_dir}")
-    labels = {"lgbm": "LightGBM", "catboost": "CatBoost", "xgb": "XGBoost", "stack": "OOF stack"}
+    labels = {"lgbm": "LightGBM", "catboost": "CatBoost", "xgb": "XGBoost", "stack": "Stack"}
     rows = sorted(rows, key=lambda r: r["auc"])
-    fig, ax = plt.subplots(figsize=(8.5, 4.5))
-    colors = [TEAL if r["model"] == "stack" else NAVY for r in rows]
-    bars = ax.bar(
-        [labels.get(r["model"], r["model"]) for r in rows],
-        [r["auc"] for r in rows],
-        color=colors,
-        width=0.58,
+    fig, ax = plt.subplots(figsize=(9.2, 4.2))
+    ys = np.arange(len(rows))
+    lowest = min(
+        min(r["auc"] for r in rows),
+        min(min(r.get("fold_aucs") or [r["auc"]]) for r in rows),
     )
-    low = min(r["auc"] for r in rows) - 0.002
-    high = max(r["auc"] for r in rows) + 0.0015
-    ax.set_ylim(low, high)
-    ax.set_ylabel("Out-of-fold ROC AUC")
-    ax.set_title("Model progression (5-fold OOF)")
-    for bar, row in zip(bars, rows, strict=False):
-        ax.text(
-            bar.get_x() + bar.get_width() / 2,
-            row["auc"] + 0.0002,
-            f"{row['auc']:.5f}",
-            ha="center",
-            va="bottom",
-            fontsize=9,
+    highest = max(
+        max(r["auc"] for r in rows),
+        max(max(r.get("fold_aucs") or [r["auc"]]) for r in rows),
+    )
+
+    for y, row in zip(ys, rows, strict=False):
+        folds = row.get("fold_aucs") or []
+        color = TEAL if row["model"] == "stack" else NAVY
+        if folds:
+            ax.hlines(y, min(folds), max(folds), color=GREY, lw=5, alpha=0.30)
+            ax.plot([min(folds), max(folds)], [y, y], color=GREY, lw=1, alpha=0.65)
+        ax.scatter(
+            row["auc"],
+            y,
+            s=85,
+            color=color,
+            edgecolor="white",
+            linewidth=1.2,
+            zorder=3,
         )
-    fig.tight_layout()
+        ax.text(row["auc"] + 0.00003, y + 0.15, f"{row['auc']:.5f}", fontsize=9, color=NAVY)
+
+    ax.set_yticks(ys)
+    ax.set_yticklabels([labels.get(r["model"], r["model"]) for r in rows])
+    ax.set_xlim(lowest - 0.0007, highest + 0.0005)
+    ax.set_ylim(-0.55, len(rows) - 0.35)
+    ax.set_xlabel("Out-of-fold ROC AUC (5-fold)")
+    ax.set_title("Model comparison", loc="left")
+    ax.grid(axis="x")
+    ax.grid(axis="y", visible=False)
+    ax.axvline(0.958691, color=GREY, lw=1, ls=":")
+    ax.text(
+        0.958691,
+        len(rows) - 0.42,
+        " raw baseline",
+        color=GREY,
+        fontsize=8,
+        va="top",
+    )
+    fig.text(
+        0.01,
+        0.01,
+        "Dots: mean OOF AUC. Bars: minimum–maximum fold AUC.",
+        fontsize=8,
+        color="#6B7785",
+    )
+    fig.tight_layout(rect=[0, 0.04, 1, 1])
     return _save(fig, path)
 
 
@@ -414,9 +571,14 @@ def make_all_figures(
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
 
+    paths: list[Path] = [
+        plot_banner(out / "00_banner.png"),
+        plot_pipeline(out / "00_pipeline.png"),
+    ]
+
     dataset = load_competition_data(data_dir)
     df = dataset.train
-    paths: list[Path] = [
+    paths += [
         plot_target_balance(df, out / "01_target_balance.png"),
         plot_service_ratings(df, out / "02_service_ratings.png"),
         plot_numeric_distributions(df, out / "03_numeric_distributions.png"),

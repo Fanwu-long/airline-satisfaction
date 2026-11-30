@@ -1,0 +1,6 @@
+id,Age,Flight Distance,Inflight wifi service,Departure/Arrival time convenient,Ease of Online booking,Gate location,Food and drink,Online boarding,Seat comfort,Inflight entertainment,On-board service,Leg room service,Baggage handling,Checkin service,Cleanliness,Departure Delay in Minutes,Arrival Delay in Minutes,Gender,Customer Type,Type of Travel,Class
+demo-001,36,694,4,4,4,3,4,4,4,4,4,4,4,4,4,0,0.0,Female,Loyal Customer,Business travel,Business
+demo-002,24,1200,1,2,2,2,1,1,1,1,2,2,1,1,1,95,110.0,Male,disloyal Customer,Personal Travel,Eco
+demo-003,45,2500,3,3,3,3,3,4,3,3,4,3,3,3,3,15,20.0,Female,Loyal Customer,Personal Travel,Eco Plus
+demo-004,52,3500,5,5,5,5,5,5,5,5,5,5,5,5,5,0,0.0,Male,Loyal Customer,Business travel,Business
+demo-005,41,800,5,5,5,4,4,5,5,5,5,5,5,5,5,180,200.0,Female,Loyal Customer,Business travel,Business

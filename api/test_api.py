@@ -11,8 +11,14 @@ from fastapi.testclient import TestClient  # noqa: E402
 from api import main  # noqa: E402
 
 
+class _FakeBuilder:
+    feature_columns = ["Age", "Flight Distance", "Class"]
+
+
 class _FakePredictor:
     model_name = "fake"
+    metadata = {"version": "test", "oof_auc": 0.9, "threshold": 0.5}
+    builder = _FakeBuilder()
 
     def predict_frame(self, frame):
         return np.full(len(frame), 0.73)
@@ -73,3 +79,27 @@ def test_batch():
     response = client.post("/predict/batch", json={"passengers": [_payload(), _payload()]})
     assert response.status_code == 200
     assert len(response.json()["predictions"]) == 2
+
+
+def test_model_info():
+    client = TestClient(main.app)
+    response = client.get("/model")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["model"] == "fake"
+    assert body["n_features"] == 3
+
+
+def test_predict_csv():
+    client = TestClient(main.app)
+    csv = "id,Age,Flight Distance,Class\n1,30,100,Eco\n2,40,900,Business\n"
+    response = client.post(
+        "/predict/csv",
+        files={"file": ("passengers.csv", csv, "text/csv")},
+    )
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/csv")
+    lines = response.text.strip().splitlines()
+    assert lines[0] == "id,satisfaction,prediction"
+    assert len(lines) == 3
+    assert "0.73" in response.text

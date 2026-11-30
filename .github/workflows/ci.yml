@@ -25,7 +25,7 @@ jobs:
           pip install -e ".[dev,api]"
       - name: Lint
         run: |
-          ruff check src tests api
-          ruff format --check src tests api
+          ruff check src tests api scripts
+          ruff format --check src tests api scripts
       - name: Test
         run: pytest -q
