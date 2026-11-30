@@ -1,7 +1,8 @@
 # Contributing
 
-Thanks for your interest! This is primarily a portfolio/research repository, but
-issues and pull requests are welcome.
+Issues and pull requests are welcome. The repository is maintained as a reproducible
+reference implementation, so changes should keep the training and inference paths
+consistent.
 
 ## Development setup
 
@@ -14,8 +15,8 @@ pip install -e ".[dev,api]"
 ## Before opening a PR
 
 ```bash
-ruff check src tests api
-ruff format --check src tests api
+ruff check src tests api scripts
+ruff format --check src tests api scripts
 pytest -q
 ```
 

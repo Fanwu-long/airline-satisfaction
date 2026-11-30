@@ -76,12 +76,17 @@ For a faster CatBoost run, reduce `--catboost-iterations` (e.g. 400). Expect a
 
 ## 5. Prediction
 
+The repository ships `artifacts/model`, so this step does not require the training
+data:
+
 ```bash
 airline-satisfaction predict \
-  --input data/raw/test.csv \
+  --input examples/sample_passengers.csv \
   --output predictions.csv \
   --model-dir artifacts/model
 ```
+
+To score the competition test set, use `--input data/raw/test.csv`.
 
 ## 6. API
 
@@ -98,8 +103,8 @@ Open <http://127.0.0.1:8000/docs> for the interactive schema.
 
 ```bash
 pytest -q
-ruff check src tests api
-ruff format --check src tests api
+ruff check src tests api scripts
+ruff format --check src tests api scripts
 ```
 
 ## 8. Reproducing the G4 competition stack (optional)

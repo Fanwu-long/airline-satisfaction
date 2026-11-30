@@ -1,21 +1,24 @@
 # Methodology
 
-## 1. Problem framing
+## Data
 
-Kaggle Playground **S6E10** asks for the probability that an airline passenger is
-satisfied, evaluated by **ROC AUC**. The data is synthetic and derived from the
-public **Invistico Airlines** survey, which is also available on Kaggle. This gives a
-rare opportunity: an independent labelled sample from the same domain.
+| Source | Rows | Use |
+| --- | ---: | --- |
+| Competition train | 699,635 | Model fitting and 5-fold validation |
+| Competition test | 299,844 | Prediction |
+| Original Invistico survey | 129,880 | Target rates and the teacher only |
 
-The modelling question is therefore not only "which classifier fits the synthetic
-table?" but "how can the original labelled sample be used **without leaking the
-competition target**?"
+The competition target is `satisfaction` (44.36% positive). The original survey has
+a 43.45% positive rate.
 
-## 2. Leakage-safe external signal
+## External signal
 
-### 2.1 Per-value target rates
+The original survey is an independent labelled sample from the same domain. It is
+used in two ways.
 
-For every feature `c` and value `v`, fit on the original dataset `O`:
+### Smoothed target rates
+
+For each feature `c` and value `v`:
 
 ```text
              sum_{i in O, x_ic = v} y_i  +  alpha * y_bar_O
@@ -23,90 +26,70 @@ rate_c(v) = -------------------------------------------------
                   count_{i in O, x_ic = v}  +  alpha
 ```
 
-with smoothing `alpha = 20` and `y_bar_O = 0.43446`. The transform is applied to
-all 21 raw features plus the segment `Type of Travel | Class | Customer Type`
-(22 encoded columns). Unseen values map to `NaN`, which the tree models handle.
+with `alpha = 20` and `y_bar_O = 0.43446`. The transform covers all 21 features plus
+the segment `Type of Travel | Class | Customer Type`, producing 22 columns. Values
+not present in the original data become `NaN`, which the tree models handle.
 
-Why this is safe:
+### Original-only teacher
 
-* rates are computed from **original labels only**;
-* the original rows are disjoint from the competition rows;
-* cross-validation only splits the competition rows, and the rates do not depend on
-  the fold assignment or on any competition label.
+A LightGBM teacher is fitted on the original survey (800 trees, learning rate 0.03,
+63 leaves). Its predicted probability on each competition row is added as
+`ogp_lgb`. The teacher reaches 0.99873 AUC on the original data.
 
-This single change lifted the LightGBM baseline from **0.95869** to **0.95967** OOF.
+### Leakage control
 
-### 2.2 Original-only teacher (ogp_lgb)
+* Rates and teacher use original labels only.
+* Original rows are disjoint from competition rows.
+* Cross-validation splits only competition rows; the external features do not depend
+  on the fold assignment or on any competition label.
 
-A LightGBM teacher is trained on the original dataset (800 trees, learning rate 0.03,
-63 leaves, depth-unbounded) and its predicted probability is appended as a feature
-for the competition rows. The teacher reaches **0.99873 AUC on the original data**;
-its competition-row predictions are a compact, non-linear summary of the original
-decision boundary. Adding `ogp_lgb` to CatBoost lifted OOF from **0.96025** to
-**0.96067**.
+The rates improve the raw LightGBM baseline from 0.95869 to 0.95967 OOF AUC. The
+teacher adds 0.00042 on top of the CatBoost + rates model.
 
-The teacher never sees a competition label, so it cannot memorise the validation
-folds. The only risk is distribution shift between the original and synthetic data,
-which is measured by the fold-wise gains below.
+## Models
 
-## 3. Models
+| Model | Features | Categorical handling | OOF AUC |
+| --- | --- | --- | ---: |
+| LightGBM baseline | raw 21 | one-hot | 0.95869 |
+| LightGBM + rates | raw + 22 rates | one-hot | 0.95967 |
+| CatBoost + rates | raw + 22 rates | native; `Flight Distance` as categorical | 0.96025 |
+| CatBoost + rates + teacher | + `ogp_lgb` | native | **0.96067** |
+| LightGBM / XGBoost + rates + teacher | + `ogp_lgb` | one-hot | 0.95979 / 0.95993 |
+| Fold-wise logistic stack | logits of the three models | — | **0.96076** |
 
-| Model | Features | Handling | OOF AUC |
-| --- | --- | --- | --- |
-| LightGBM baseline | raw 21 | median/most-frequent + one-hot | 0.95869 |
-| LightGBM + rates | raw + 22 rates | same | 0.95967 |
-| CatBoost + rates | raw + 22 rates | native categoricals, `Flight Distance` as categorical | 0.96025 |
-| CatBoost + rates + teacher | + `ogp_lgb` | same | **0.96067** |
-| LightGBM / XGBoost + rates + teacher | + `ogp_lgb` | one-hot | ~0.9597–0.9600 |
-| OOF stack | logits of all members | fold-wise logistic regression | ~0.961 |
+`Flight Distance` is treated as categorical only for CatBoost because the synthetic
+generator repeats a small set of distances. This is worth about +0.0006 AUC over the
+one-hot version.
 
-CatBoost treats **Flight Distance** as a categorical feature because the synthetic
-generator repeats a small set of distances; this was worth about **+0.0006 AUC** over
-the LightGBM version.
+## Validation
 
-## 4. Validation protocol
+* 5-fold stratified K-fold, `shuffle=True`, `random_state=42`.
+* Every model and the stacker use the same fold assignment.
+* Primary metric: ROC AUC. Log loss, Brier score, ECE, KS, top-decile lift, and a
+  bootstrap confidence interval are also recorded.
+* A candidate is accepted only if it improves OOF AUC and wins at least four of five
+  folds. The research log also used a correlation gate (`corr < 0.995`) to reject
+  models that were too close to the incumbent.
+* The stack is fitted fold-wise: for each validation fold, the meta-model is trained
+  on the other folds' OOF predictions. A final meta-model is refit on all OOF rows for
+  the test prediction.
 
-* 5-fold **stratified** K-fold, `shuffle=True`, `random_state=42`.
-* The same fold assignment is used by every model and by the stacker.
-* Metrics: ROC AUC (primary), log loss, Brier score, ECE, KS, top-decile lift,
-  bootstrap 95% confidence interval.
-* A candidate is accepted only if it improves OOF AUC **and** wins at least 4/5 folds.
-  The research log also used a correlation gate (`corr < 0.995`) to reject models
-  that were near-duplicates of the incumbent.
-* The stack is fitted **fold-wise**: for each validation fold, the meta-model is
-  trained on the other folds' OOF predictions. A final meta-model is refit on all OOF
-  rows for the test prediction.
+## Competition stack
 
-## 5. Stacking and the competition submission
+The reproducible stack uses the three in-house models. The final competition
+submission, G4, added an 18-member public OOF library; the fold seed was verified
+(`fold_match = 1.0`) and members were filtered by solo AUC and correlation. G4
+reached 0.96218 OOF, 0.96188 public, and 0.96238 private.
 
-The reproducible stack combines the in-house LightGBM, XGBoost, and CatBoost members
-on the logit scale. The **competition submission** went one step further and added a
-public OOF library (18 diverse members, including TabPFN, RealMLP, CatBoost-CTR, and a
-247-model public stack). The same fold seed was verified before stacking
-(`fold_match = 1.0`), and members were filtered by solo AUC and correlation.
+The library is not bundled: it is large, belongs to other Kaggle users, and is not
+required for the core pipeline. `stack --external-oof` reproduces the procedure when
+the library is present.
 
-That final stack, **G4**, reached **0.96218 OOF**, **0.96188 public LB**, and
-**0.96238 private LB** — rank **164 / 3,734** (top 4.4%).
+## Reproducibility
 
-The external library is **not bundled** in this repository: it is several hundred MB,
-belongs to other Kaggle users, and is not needed for the core pipeline. The optional
-`stack --external-oof` command documents how to reproduce G4 if the library is
-downloaded separately.
-
-## 6. Why the scores are close
-
-The synthetic dataset is large and the raw features already explain most of the
-signal. The last 0.003 AUC is hard-won: each accepted change is in the 4th–5th decimal
-place. This is why the project uses fold-wise gates, confidence intervals, and
-correlation checks instead of chasing single-fold improvements.
-
-## 7. Reproducibility notes
-
-* All random seeds are fixed to 42.
-* CatBoost is trained on CPU by default for portability; GPU training is available by
-  changing `task_type` in `models.py`.
-* Exact bit-for-bit reproducibility is not guaranteed across BLAS/CPU/GPU versions.
-  Expected variation is around **±0.0002** AUC for CatBoost.
-* Reference metrics are committed in `reports/results.json`. Prediction arrays are
-  not committed because they are large binaries; run
-  `airline-satisfaction train --model catboost` to regenerate them.
+* Seeds are fixed to 42.
+* CatBoost runs on CPU by default. Change `task_type` in `models.py` for GPU.
+* Exact equality across BLAS/CPU/GPU versions is not guaranteed. CatBoost variation is
+  typically within ±0.0002 AUC.
+* Prediction arrays are not committed. Run `train --model catboost` to regenerate
+  them; reference metrics are in `reports/results.json`.

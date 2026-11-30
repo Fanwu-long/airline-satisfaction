@@ -2,70 +2,69 @@
 
 ## Model
 
-**Airline satisfaction ensemble** — CatBoost on leakage-safe original-data features,
-optionally stacked with LightGBM/XGBoost and a public OOF library.
+CatBoost on leakage-safe original-data features, optionally stacked with LightGBM,
+XGBoost, and a public OOF library.
 
-* Task: binary classification / probability ranking
-* Target: passenger satisfaction (`satisfied` = 1)
-* Metric: ROC AUC
-* Version: 1.0.0
-* License: MIT (code); data remains subject to Kaggle terms
+| Field | Value |
+| --- | --- |
+| Task | Binary classification / probability ranking |
+| Target | `satisfaction` (1 = satisfied) |
+| Metric | ROC AUC |
+| Version | 1.0.0 |
+| Code license | MIT |
+| Data | Kaggle competition and dataset terms |
 
 ## Intended use
 
-* Educational and research use on tabular airline satisfaction data.
-* Benchmarking leakage-safe external-data feature engineering.
-* A reference implementation of fold-wise stacking and validation gates.
-* Demo inference through the CLI or FastAPI service.
+* Research and benchmarking on tabular airline satisfaction data.
+* Reference implementation of external-data target encoding and fold-wise stacking.
+* Demo inference through the CLI, Python API, or FastAPI service.
 
-## Out-of-scope use
+## Out of scope
 
-* Real airline operational decisions without recalibration and a fairness audit.
-* Causal claims about service changes ("raising wifi by one point increases
-  satisfaction by X").
+* Operational airline decisions without recalibration and a fairness review.
+* Causal claims about service changes.
 * Individual-level decisions with legal or financial consequences.
-* Applying the model to a different airline, route network, or survey instrument
-  without retraining.
+* A different airline, route network, or survey instrument without retraining.
 
 ## Training data
 
-* **Competition**: 699,635 synthetic passenger rows (Kaggle Playground S6E10).
-* **Original**: 129,880 Invistico Airlines survey rows, used only for target-rate
-  features and the teacher. No competition labels are used to fit external features.
-* Validation: 5-fold stratified CV, seed 42, shared folds across all models.
+| Source | Rows | Role |
+| --- | ---: | --- |
+| Competition train | 699,635 | Fitting and 5-fold validation |
+| Original Invistico survey | 129,880 | Target rates and teacher |
+
+External features use only original labels. Competition labels are never used to fit
+the rates or the teacher.
 
 ## Metrics
 
 | Metric | Value |
 | --- | ---: |
-| OOF ROC AUC (T3, 5-fold) | 0.96067 |
-| OOF ROC AUC (G4 stack) | 0.96218 |
+| OOF ROC AUC (T3) | 0.96067 |
+| OOF ROC AUC (G4) | 0.96218 |
 | Public LB ROC AUC | 0.96188 |
 | Private LB ROC AUC | 0.96238 |
 | Log loss (T3 OOF) | 0.2233 |
 | Brier (T3 OOF) | 0.0597 |
 | ECE (stack OOF) | 0.0010 |
 
-Exact values are in `artifacts/metrics/*.json` after training.
-
 ## Limitations
 
-* **Synthetic shift.** The competition data is generated from the original survey;
-  the relationship may not hold for a new airline or a new survey wave.
-* **Survey self-report.** Satisfaction is self-reported and may encode response bias.
-* **Unobserved variables.** Fare, route, aircraft type, seasonality, and loyalty tier
-  are not available.
-* **Calibration.** The model is trained for ranking; use calibration (isotonic or
-  Platt) before treating probabilities as absolute risk.
-* **External OOF stack.** The G4 score depends on a third-party public OOF library;
-  the self-contained pipeline is slightly lower.
+* The competition data is synthetic; the original survey is from a different
+  population.
+* Satisfaction is self-reported and may contain response bias.
+* Fare, route, aircraft type, seasonality, and loyalty tier are not available.
+* The model is trained for ranking. Calibrate probabilities before treating them as
+  absolute risk.
+* The G4 score depends on a third-party public OOF library; the self-contained stack
+  reaches 0.96076 OOF.
 
 ## Ethical considerations
 
-Satisfaction prediction is low-stakes compared with credit or hiring, but passenger
-data can still be sensitive. Do not join this model to personally identifiable
-information, do not use it to deny service, and audit group-level error rates before
-any operational deployment.
+Passenger data can be sensitive even when the prediction task is low-stakes. Do not
+join the model to personally identifiable information, do not use it to deny service,
+and audit group-level error rates before deployment.
 
 ## Citation
 
