@@ -1,0 +1,51 @@
+{
+  "model": "catboost",
+  "target": "satisfaction",
+  "oof_auc": 0.9606713338199038,
+  "log_loss": 0.22327216659520527,
+  "features": {
+    "feature_columns": [
+      "Age",
+      "Flight Distance",
+      "Inflight wifi service",
+      "Departure/Arrival time convenient",
+      "Ease of Online booking",
+      "Gate location",
+      "Food and drink",
+      "Online boarding",
+      "Seat comfort",
+      "Inflight entertainment",
+      "On-board service",
+      "Leg room service",
+      "Baggage handling",
+      "Checkin service",
+      "Cleanliness",
+      "Departure Delay in Minutes",
+      "Arrival Delay in Minutes",
+      "Gender",
+      "Customer Type",
+      "Type of Travel",
+      "Class"
+    ],
+    "categorical_columns": [
+      "Gender",
+      "Customer Type",
+      "Type of Travel",
+      "Class"
+    ],
+    "catboost_categorical_columns": [
+      "Gender",
+      "Customer Type",
+      "Type of Travel",
+      "Class",
+      "Flight Distance"
+    ],
+    "uses_lookups": true,
+    "uses_teacher": true,
+    "extended_features": false
+  },
+  "trained_at": "2026-11-30T13:47:33.689187+00:00",
+  "seed": 42,
+  "version": "1.0.0",
+  "threshold": 0.5
+}

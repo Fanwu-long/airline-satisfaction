@@ -1,0 +1,168 @@
+{
+  "project": {
+    "name": "Airline Satisfaction",
+    "competition": "Kaggle Playground S6E10",
+    "url": "https://www.kaggle.com/competitions/playground-series-s6e10",
+    "metric": "ROC AUC",
+    "train_rows": 699635,
+    "test_rows": 299844,
+    "features": 21,
+    "generated_at": "2026-11-30T13:49:55.194973+00:00"
+  },
+  "leaderboard": {
+    "public_lb": 0.96188,
+    "private_lb": 0.96238,
+    "rank": 164,
+    "teams": 3734,
+    "percentile": 4.39,
+    "final_submission": "G4 public OOF stack"
+  },
+  "ablation": [
+    {
+      "stage": "Baseline",
+      "change": "LightGBM, raw features",
+      "oof_auc": 0.958691,
+      "public_lb": 0.95802,
+      "private_lb": 0.95927
+    },
+    {
+      "stage": "T1",
+      "change": "+ original-data target rates",
+      "oof_auc": 0.959667,
+      "public_lb": 0.95915,
+      "private_lb": 0.96021
+    },
+    {
+      "stage": "T2",
+      "change": "CatBoost + Flight Distance categorical",
+      "oof_auc": 0.960255,
+      "public_lb": 0.96014,
+      "private_lb": 0.96069
+    },
+    {
+      "stage": "T3",
+      "change": "+ original-only teacher",
+      "oof_auc": 0.960671,
+      "public_lb": 0.96043,
+      "private_lb": 0.96104
+    },
+    {
+      "stage": "In-house stack",
+      "change": "CatBoost + LightGBM + XGBoost logit stack",
+      "oof_auc": 0.960761,
+      "public_lb": null,
+      "private_lb": null
+    },
+    {
+      "stage": "G4",
+      "change": "+ public OOF library (18 members)",
+      "oof_auc": 0.962183,
+      "public_lb": 0.96188,
+      "private_lb": 0.96238
+    }
+  ],
+  "models": {
+    "catboost": {
+      "auc": 0.9606713338199038,
+      "auc_ci95": [
+        0.9602216921261241,
+        0.9610858219577316
+      ],
+      "log_loss": 0.22327216659520527,
+      "brier": 0.059689137599115226,
+      "ece": 0.0010728703403189899,
+      "ks": 0.8512124374271905,
+      "lift_top10pct": 2.1959377638954978,
+      "fold_aucs": [
+        0.9606852936791609,
+        0.9596720620109438,
+        0.9613492698938575,
+        0.9609744110520783,
+        0.9607079793840423
+      ],
+      "fold_mean": 0.9606778032040164,
+      "fold_std": 0.0005570145038686151
+    },
+    "lgbm": {
+      "auc": 0.9597913669376851,
+      "auc_ci95": [
+        0.9594351595723924,
+        0.96017996130938
+      ],
+      "log_loss": 0.2246831803559186,
+      "brier": 0.05999838810877323,
+      "ece": 0.001307254716484402,
+      "ks": 0.8504836877890446,
+      "lift_top10pct": 2.189847693059884,
+      "fold_aucs": [
+        0.9596979352015754,
+        0.9588465923295195,
+        0.9606164029328691,
+        0.9598836803055454,
+        0.9599489857534937
+      ],
+      "fold_mean": 0.9597987193046006,
+      "fold_std": 0.0005683499107737174
+    },
+    "stack": {
+      "auc": 0.960760861259208,
+      "auc_ci95": [
+        0.9603231472812194,
+        0.9611856640347395
+      ],
+      "log_loss": 0.22316017903536214,
+      "brier": 0.05966323514081712,
+      "ece": 0.0010313983941512956,
+      "ks": 0.8513549273313471,
+      "lift_top10pct": 2.196259989865636,
+      "fold_aucs": [
+        0.9607816321110463,
+        0.9597681230487605,
+        0.9614885192889243,
+        0.9610039782430404,
+        0.9608145090098197
+      ],
+      "fold_mean": 0.9607713523403181,
+      "fold_std": 0.0005615835514041405
+    },
+    "xgb": {
+      "auc": 0.959924534946164,
+      "auc_ci95": [
+        0.959485451159648,
+        0.9603358597882501
+      ],
+      "log_loss": 0.2245076848280544,
+      "brier": 0.05993844486591765,
+      "ece": 0.001234497199880989,
+      "ks": 0.8507710615884775,
+      "lift_top10pct": 2.1887521247614137,
+      "fold_aucs": [
+        0.9599834772695423,
+        0.9588644784262714,
+        0.9608712537642727,
+        0.9599923024073349,
+        0.9599333832325955
+      ],
+      "fold_mean": 0.9599289790200034,
+      "fold_std": 0.0006368740087989238
+    }
+  },
+  "stack": {
+    "members": [
+      "catboost",
+      "lgbm",
+      "xgb"
+    ],
+    "oof_auc": 0.960760861259208,
+    "log_loss": 0.22316017903536214,
+    "brier": 0.05966323514081712,
+    "ece": 0.0010313983941512956,
+    "lift_top10pct": 2.196259989865636
+  },
+  "reproduction": {
+    "command": "airline-satisfaction train --model all && airline-satisfaction stack --max-corr 0.9995",
+    "seed": 42,
+    "folds": 5,
+    "environment": "Python 3.14, CPU (24 threads)"
+  }
+}

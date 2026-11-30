@@ -1,0 +1,44 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data - never publish competition data
+data/raw/
+data/original/*.csv
+!data/README.md
+
+# Large generated artifacts
+artifacts_smoke/
+artifacts/*
+!artifacts/.gitkeep
+!artifacts/model/
+!artifacts/model/**
+
+# Local reports
+reports/predictions/
+submissions/
+*.zip
+
+# Secrets
+.env
+.kaggle/
+**/kaggle.json
+
+# OS
+.DS_Store
+Thumbs.db

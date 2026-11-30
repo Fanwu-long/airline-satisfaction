@@ -1,0 +1,11 @@
+data/
+reports/
+notebooks/
+tests/
+artifacts/oof/
+artifacts/metrics/
+artifacts/models/
+.git/
+.venv/
+__pycache__/
+*.pyc

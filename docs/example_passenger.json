@@ -1,0 +1,23 @@
+{
+  "age": 36,
+  "flight_distance": 694,
+  "inflight_wifi_service": 4,
+  "departure_arrival_time_convenient": 4,
+  "ease_of_online_booking": 4,
+  "gate_location": 3,
+  "food_and_drink": 1,
+  "online_boarding": 4,
+  "seat_comfort": 1,
+  "inflight_entertainment": 1,
+  "on_board_service": 3,
+  "leg_room_service": 4,
+  "baggage_handling": 4,
+  "checkin_service": 3,
+  "cleanliness": 1,
+  "departure_delay_in_minutes": 0,
+  "arrival_delay_in_minutes": 0,
+  "gender": "Female",
+  "customer_type": "Loyal Customer",
+  "type_of_travel": "Personal Travel",
+  "travel_class": "Eco"
+}

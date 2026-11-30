@@ -1,0 +1,14 @@
+# Normalise text files to LF in the repository; keep binaries untouched.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.cbm binary
+*.joblib binary
+*.npy binary
+*.npz binary
+*.parquet binary
+*.zip binary

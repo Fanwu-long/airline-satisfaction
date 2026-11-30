@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code or the ideas in it, please cite the repository."
+title: "Airline Satisfaction: leakage-safe tabular pipeline for Kaggle Playground S6E10"
+authors:
+  - family-names: "Long"
+    given-names: "Fanwu"
+repository-code: "https://github.com/Fanwu-long/airline-satisfaction"
+license: MIT
+version: 1.0.0
+date-released: "2026-11-30"
+keywords:
+  - kaggle
+  - airline satisfaction
+  - tabular machine learning
+  - target encoding
+  - stacking
