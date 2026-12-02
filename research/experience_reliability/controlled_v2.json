@@ -1,0 +1,72 @@
+{
+  "protocol_version": "experience-reliability-controlled-v2",
+  "source_dir": "data/original",
+  "pilot_config": "research/experience_reliability/pilot.json",
+  "source_train_hash_expected": "a15fab6d36a6123dedb035e1bc11b31f27b547671ce8d27762e74d96527c364f",
+  "holdout_rows": 20000,
+  "holdout_seed": 20261203,
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "arms": [
+    "catboost_plain",
+    "catboost_augmented",
+    "tabm_plain",
+    "tabm_augmented"
+  ],
+  "augmentation": {
+    "mask_rate": 0.15,
+    "seed": 20261204,
+    "views_per_training_row": 2
+  },
+  "gate": {
+    "max_missing_ratings": 2,
+    "nominal_confidence_coverage": 0.9,
+    "review_costs": [
+      0.01,
+      0.05,
+      0.2,
+      0.5
+    ]
+  },
+  "device": "cuda",
+  "catboost": {
+    "iterations": 600,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 3,
+    "early_stopping_rounds": 50,
+    "thread_count": 8
+  },
+  "tabm": {
+    "epochs": 40,
+    "batch_size": 256,
+    "patience": 8,
+    "k": 8,
+    "d_block": 128
+  },
+  "calibrators": [
+    "identity",
+    "temperature",
+    "sigmoid",
+    "isotonic"
+  ],
+  "calibration_selection": "minimum tuning-split log_loss after fitting on probability_calibration",
+  "conformal_methods": [
+    "lac",
+    "aps"
+  ],
+  "alphas": [
+    0.05,
+    0.1
+  ],
+  "nominal_automatic_coverages": [
+    1,
+    0.9,
+    0.75,
+    0.5
+  ],
+  "stress_seed": 20261205
+}
