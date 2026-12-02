@@ -1,151 +1,118 @@
-![Airline Satisfaction](reports/figures/00_banner.png)
+![Passenger Experience Reliability](reports/figures/research_header.svg)
 
-[![CI](https://github.com/Fanwu-long/airline-satisfaction/actions/workflows/ci.yml/badge.svg)](https://github.com/Fanwu-long/airline-satisfaction/actions/workflows/ci.yml)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB)](pyproject.toml)
-[![MIT](https://img.shields.io/badge/license-MIT-1B998B)](LICENSE)
+# 乘客体验可靠性分析
 
-利用 21 个问卷与航班特征预测乘客满意度。Kaggle Playground S6E10 最终成绩为
-**Public 0.96188 / Private 0.96238 ROC AUC**，排名 **164 / 3,734**。仓库包含可复现的
-训练、融合、推理和服务代码。
+**一份不完整的问卷，什么时候不该被模型自动判定？**
 
-## 结果
+项目研究缺题、概率校准与转人工的代价。使用场景限于：飞行后问卷已经有部分服务评分，
+但总体满意度项不可用。目标是“中立或不满意”的合并类，而非纯投诉。
+总评已经填写时直接读答案；模型估计不能冒充受访者真实回答。
 
-| 阶段 | 改动 | OOF AUC | Public LB | Private LB |
-| --- | --- | ---: | ---: | ---: |
-| Baseline | LightGBM，原始特征 | 0.95869 | 0.95802 | 0.95927 |
-| T1 | + 原始数据目标编码 | 0.95967 | 0.95915 | 0.96021 |
-| T2 | CatBoost，`Flight Distance` 作为类别特征 | 0.96025 | 0.96014 | 0.96069 |
-| T3 | + 原始数据 teacher | 0.96067 | 0.96043 | 0.96104 |
-| 自包含融合 | T3 + LightGBM + XGBoost | **0.96076** | — | — |
-| G4 | + 公开 OOF 库（18 个成员） | **0.96218** | **0.96188** | **0.96238** |
+[English](README.md) · [研究故事](docs/RESEARCH_STORY.zh-CN.md) ·
+[受控协议](research/experience_reliability/CONTROLLED_V2.md) ·
+[离线证据页面](research/experience_reliability/controlled_results/evidence.html)
 
-自包含融合只依赖本仓库和数据；G4 使用了第三方公开 OOF 库，仓库未打包，可通过
-`stack --external-oof` 复现。
+> 当前是本地研究分支，不是生产服务。比赛版本保留在[历史说明](docs/legacy/INDEX.md)，
+> 不再用排行榜定义项目价值，也不把旧模型当作新实验的部署模型。
 
-![Model comparison](reports/figures/06_model_comparison.png)
+## 让项目转向的不是更高分，而是一次失效
 
-## 方法
+首轮完整问卷AUROC约0.994，但同时缺失wifi、在线预订、在线登机评分后，原始CatBoost流程
+仍自动接受99.81%的记录，其中56.02%判断错误。高置信度没有提醒系统停下来。
 
-![Pipeline](reports/figures/00_pipeline.png)
+最初TabM看似更抗缺题，但一项事后诊断发现：给CatBoost加上训练中位数填补，就恢复了大部分差距。
+因此不能把结果讲成“先进架构击败传统模型”。我们保留了这一反转，再做共同预处理的受控实验。
 
-比赛数据由公开的 Invistico Airlines 问卷合成。原始问卷以两种方式使用，均不接触
-比赛标签：
+[首轮探索](research/experience_reliability/results/REPORT.zh-CN.md)、
+[事后诊断](research/experience_reliability/POSTHOC_DIAGNOSTIC.md)、
+[第二轮预声明协议](research/experience_reliability/CONTROLLED_V2.md)三类证据分别保留。
 
-1. **平滑目标编码**：每个特征取值映射到原始数据中的满意率，`alpha = 20`。
-2. **原始数据 teacher**：在原始问卷上训练 LightGBM，将其预测作为 `ogp_lgb` 特征。
+## 控制条件后，改善仍有代价
 
-两个特征都只使用原始数据标签，因此交叉验证仍然有效。模型使用 5 折分层交叉验证
-（seed 42），所有模型共享同一折划分；候选模型需同时提升 OOF AUC 并在至少 4/5 折
-上提升。融合器按折在 logit 上拟合，最后用全部 OOF 重新拟合。
+两个模型共享训练中位数填补和14项缺题指示；分别比较两份完整视图与“完整+15%缺题”视图。
+四组、三个训练种子，在pilot未使用的20,000条同来源留出记录上评估。
+训练、调参、概率校准、保形校准、测试用途隔离，不使用比赛数据、旧teacher或外部OOF。
 
-## 快速开始
+| 流程 | 完整问卷NLL ↓ | 30%缺题NLL ↓ |
+|---|---:|---:|
+| CatBoost，无缺题增强 | 0.09976 | 0.24971 |
+| CatBoost，有缺题增强 | 0.10758 | 0.16818 |
+| TabM，无缺题增强 | 0.09542 | 0.25520 |
+| TabM，有缺题增强 | 0.09674 | 0.15657 |
 
-```bash
-git clone https://github.com/Fanwu-long/airline-satisfaction.git
-cd airline-satisfaction
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-source .venv/bin/activate
-pip install -e ".[dev,api]"
+以上为固定划分下三个训练种子的均值。增强改善了模拟缺题情况，但完整问卷表现略有退化。
+不是任一模型的最优性能，也不代表跨数据集验证。
 
-# 将 Kaggle token 放到 ~/.kaggle/kaggle.json，并接受比赛规则
-airline-satisfaction data --download
-airline-satisfaction data
+## “更安全”的规则也可能不划算
 
-# 快速检查：20k 行、2 折、80 棵树
-airline-satisfaction train --smoke --model all --artifacts artifacts_smoke
-airline-satisfaction stack --artifacts artifacts_smoke
+预先设定：14项评分至少回答12项，并通过调参集确定的置信度阈值才自动接受。
+规则容易解释，但在30%缺题时，以TabM增强流程为例：
 
-# 完整训练：LightGBM/XGBoost 几分钟，CatBoost 约 20 分钟
-airline-satisfaction train --model all
-airline-satisfaction stack --max-corr 0.9995
-airline-satisfaction export
-```
+| 策略 | 自动接受率 | 接受记录错误率 |
+|---|---:|---:|
+| 冻结置信度阈值 | 85.77% | 2.22% |
+| 质量规则＋置信度 | 14.24% | 1.46% |
+| 同接受数量的置信度排序对照* | 14.24% | 0.012% |
 
-下载脚本会获取 `playground-series-s6e10` 和
-`teejmahal20/airline-passenger-satisfaction`。仓库不包含比赛数据。
+*最后一行是回看测试置信度的等接受量诊断，不是可直接部署的固定阈值，不用于反调质量规则。*
 
-## 直接打分
+若假设自动错误代价为1、完美人工复核代价为0.05，质量联合规则每条成本0.04496，
+高于置信度策略的0.02613。它减少了自动错误，却可能花掉更多复核成本；这些并非实测金额或经营收益。
 
-仓库已包含导出的 CatBoost 模型，无需训练即可推理：
+三项数字服务全缺时，质量规则按定义把全部记录转人工：**复核率100%，接受错误率NA，不是0。**
+
+因此我们把输入检查、模型补强与是否自动判断拆开研究，而不是用一个分数或阈值替代所有问题。
+
+## 无需数据或模型，先检查一张问卷
 
 ```bash
-airline-satisfaction predict \
-  --input examples/sample_passengers.csv \
-  --output predictions.csv \
-  --model-dir artifacts/model
+pip install -e .
+python -m airline_satisfaction.research.cli inspect-quality --input examples/reliability_inputs.csv
 ```
 
-| id | satisfaction | prediction |
-| --- | ---: | ---: |
-| demo-001 | 0.7408 | 1 |
-| demo-002 | 0.0129 | 0 |
-| demo-003 | 0.0483 | 0 |
-| demo-004 | 0.9806 | 1 |
-| demo-005 | 0.8414 | 1 |
+示例覆盖完整、两项缺题、数字服务全缺、总评已知、不适用0和非法评分。
+工具只说明输入原因，不加载预测模型，不输出概率，也不承诺可靠性。[示例说明](examples/README.md)
 
-输入使用比赛字段名，`id` 可选。更多示例见
-[examples/README.md](examples/README.md)。
-
-## API
+## 复现实验
 
 ```bash
-uvicorn api.main:app --port 8000
-curl -X POST "http://127.0.0.1:8000/predict" \
-  -H "Content-Type: application/json" \
-  -d @docs/example_passenger.json
+# 先安装与硬件兼容的PyTorch，再安装研究依赖
+pip install -e ".[research,dev,api]"
+python -m airline_satisfaction.research.cli study --smoke --out artifacts/my_smoke
+python -m airline_satisfaction.research.cli study --out artifacts/my_controlled_run
+python -m airline_satisfaction.research.cli report --run artifacts/my_controlled_run --out reports/my_report
 ```
 
-```json
-{
-  "satisfaction_probability": 0.271119,
-  "satisfied": false,
-  "threshold": 0.5,
-  "model": "catboost"
-}
-```
+需要data/original下的源问卷，校验源文件哈希；不需要参加比赛或提交榜单。
+原始记录与逐行预测保持gitignored，已完成结果不静默覆盖。[详细使用](docs/RESEARCH_USAGE.md)
 
-接口：`GET /model`、`POST /predict`、`POST /predict/batch`，以及用于文件上传的
-`POST /predict/csv`。完整说明见 [docs/api.md](docs/api.md)。
+打开生成的evidence.html即可切换场景、模型、策略和复核成本。它展示的是**已经完成实验的汇总**，
+不是伪实时推理界面，也不会把问卷传到外部服务器。
 
-## 目录
+## 论文依据
 
-```text
-airline-satisfaction/
-├── src/airline_satisfaction/
-│   ├── data.py            # 数据校验与下载
-│   ├── features.py        # 目标编码、teacher、FeatureBuilder
-│   ├── models.py          # LightGBM / XGBoost / CatBoost
-│   ├── train.py           # OOF 训练与产物
-│   ├── stack.py           # 按折 logit 融合
-│   ├── predict.py         # 模型推理
-│   ├── plots.py           # 图表
-│   └── cli.py             # airline-satisfaction 命令
-├── api/                   # FastAPI 服务与测试
-├── examples/              # 示例乘客与 API 用法
-├── tests/                 # 单元测试
-├── notebooks/01_eda.ipynb # 已执行的 EDA
-├── docs/                  # 方法、结果、模型卡、CLI、API
-├── reports/               # 图表与 results.json
-└── artifacts/model/       # 导出的 CatBoost 模型包
-```
+- [CatBoost，NeurIPS 2018](https://arxiv.org/abs/1706.09516)：强树模型基线。
+- [TabM，ICLR 2025](https://arxiv.org/abs/2410.24210)：官方实现的小配置，非TabM†、非完整论文预算复现。
+- [Guo等，ICML 2017](https://proceedings.mlr.press/v70/guo17a.html)：温度校准，并与sigmoid/isotonic/identity比较。
+- [Romano等，NeurIPS 2020](https://arxiv.org/abs/2006.02544)：LAC与明确标注的非随机inclusive-score APS变体。
 
-## 文档
+本项目没有提出新分类器或新保形理论。目前的贡献是受控失效分析、可复查对比和明确的决策账本。
+边际集合覆盖不等于接受子集准确率；缺题变化也会破坏交换性条件。
 
-| 文档 | 内容 |
-| --- | --- |
-| [方法](docs/methodology.md) | 数据、防泄漏特征、验证、融合 |
-| [结果](docs/results.md) | 榜单、消融、被否决实验、校准 |
-| [复现](docs/reproducing.md) | 命令、运行时间、产物、可选 G4 融合 |
-| [CLI](docs/cli.md) | 命令与参数 |
-| [API](docs/api.md) | 接口、请求/响应、错误码 |
-| [模型卡](docs/model_card.md) | 适用范围、局限、伦理 |
-| [数据字典](docs/data_dictionary.md) | 字段与派生特征 |
-| [Notebook](notebooks/01_eda.ipynb) | 带输出的 EDA |
+## 证据与边界
 
-## 说明
+- [第二轮结果报告](research/experience_reliability/controlled_results/REPORT.zh-CN.md)
+- [离线证据页面](research/experience_reliability/controlled_results/evidence.html)
+- [完整研究故事](docs/RESEARCH_STORY.zh-CN.md) / [证据地图](docs/EVIDENCE_MAP.md)
+- [冻结协议](research/experience_reliability/CONTROLLED_V2.md) / [配置](research/experience_reliability/controlled_v2.json)
+- [外部数据访问审计](research/experience_reliability/EXTERNAL_DATA_AUDIT.md)
+- [比赛历史](docs/legacy/INDEX.md)
 
-* 比赛数据为合成数据，原始问卷来自不同人群；上线前需要重新验证。
-* 模型以 ROC AUC 为目标，概率需校准后才能当作绝对风险。
-* G4 依赖第三方公开 OOF 库；自包含融合的 OOF 为 0.96076。
-* 代码使用 MIT 许可；数据遵循 Kaggle 条款，仓库不再分发。
+数据采集机构、年份、航空公司未独立核实。新留出集对pilot是新的，但同来源且旧比赛teacher历史上
+使用过该来源标签；本轮完全不加载旧模型，也不能称之为历史未暴露的外部验证。
+缺题是模拟，人工复核准确率、时间和金额未实测。
+
+SFO官方年度机场调查是外部候选：目录可访问，但测试的小样本接口返回403，不能写成已完成外测。
+机场体验也不是航空公司满意度，需要另行定义目标。
+
+代码[MIT许可](LICENSE)，数据遵循各自条款。没有因果服务优化、经营收益、跨航司泛化或SOTA承诺。

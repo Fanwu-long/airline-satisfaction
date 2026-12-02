@@ -1,7 +1,37 @@
 PYTHON ?= python
 
-.PHONY: install data train stack export figures demo api test lint format smoke clean
+.PHONY: help research-install quality-demo study study-smoke study-report test lint format install data train stack export figures demo api smoke clean
 
+help:
+	@echo "Independent research: make research-install, quality-demo, study, study-report"
+	@echo "Legacy competition: train, stack, export, figures, demo, api (not research deployment)"
+
+research-install:
+	$(PYTHON) -m pip install -e ".[research,dev,api]"
+
+quality-demo:
+	$(PYTHON) -m airline_satisfaction.research.cli inspect-quality --input examples/reliability_inputs.csv --output reports/predictions/quality_demo.csv
+
+study:
+	$(PYTHON) -m airline_satisfaction.research.cli study
+
+study-smoke:
+	$(PYTHON) -m airline_satisfaction.research.cli study --smoke --out artifacts/controlled_smoke_local
+
+study-report:
+	$(PYTHON) -m airline_satisfaction.research.cli report
+
+test:
+	$(PYTHON) -m pytest -q
+
+lint:
+	$(PYTHON) -m ruff check src tests api scripts
+	$(PYTHON) -m ruff format --check src tests api scripts
+
+format:
+	$(PYTHON) -m ruff format src tests api scripts
+
+# Retained competition-era commands: see docs/legacy/INDEX.md.
 install:
 	$(PYTHON) -m pip install -e ".[dev,api]"
 
@@ -25,16 +55,6 @@ demo:
 
 api:
 	uvicorn api.main:app --reload --port 8000
-
-test:
-	pytest -q
-
-lint:
-	ruff check src tests api scripts
-	ruff format --check src tests api scripts
-
-format:
-	ruff format src tests api scripts
 
 smoke:
 	airline-satisfaction train --smoke --model all --artifacts artifacts_smoke

@@ -1,31 +1,41 @@
-# Data
+# Data for the independent study
 
-The repository does **not** redistribute competition data. Download it with the
-Kaggle CLI after accepting the competition rules:
+The controlled study uses only the source questionnaire version released at
+[teejmahal20/airline-passenger-satisfaction](https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction).
+It requires no competition participation, leaderboard submission, competition test set,
+public OOF library, teacher or pretrained competition model.
 
-```bash
-airline-satisfaction data --download
-```
+Place its supplied files in data/original/train.csv and data/original/test.csv.
+Keep the supplied boundary for pilot reproduction. Controlled v2 reconstructs development
+partitions from source train.csv and draws its new same-source holdout from the pilot-unused
+pool; it does not score source test.csv again. See the [frozen protocol](../research/experience_reliability/CONTROLLED_V2.md).
 
-Expected layout:
+The source version contains 103,904 training and 25,976 test records, 22 modelling features,
+a label, id, and CSV index. Independent research drops id/index and predicts
+neutral OR dissatisfied=1. Missing overall satisfaction is the task assumption, not an input
+feature; known overall answers must be used directly.
 
-```text
-data/
-├── raw/
-│   ├── train.csv              # 699,635 rows x 23 columns
-│   ├── test.csv               # 299,844 rows x 22 columns
-│   └── sample_submission.csv
-└── original/
-    ├── train.csv              # original Invistico Airlines data
-    └── test.csv
-```
+## Provenance and rights
 
-Sources:
+The publisher says this is a cleaned version of John D's data. Collection institution,
+dates, airline identity and redistribution terms are not independently established.
+The listing says Other (specified in description); the upstream record says Unknown.
+Do not call it a verified Invistico dataset or assume CC0. Download availability is not
+proof of reuse or redistribution rights. Raw data are not committed.
 
-| Data | Kaggle slug | Why |
-| --- | --- | --- |
-| Playground S6E10 | `playground-series-s6e10` | Competition train/test |
-| Airline Passenger Satisfaction | `teejmahal20/airline-passenger-satisfaction` | Original, independent labels used for leakage-safe target encoding and the OGP teacher |
+The old competition teacher historically used the source train/test labels. This research
+never loads it, but new same-source splits cannot be described as historically untouched
+external validation. Exact duplicate audits do not prove absence of near duplicates or
+collection dependence.
 
-Data is subject to the respective Kaggle dataset/competition terms. Do not commit
-it to the repository.
+## External candidate
+
+Official SFO annual airport surveys have catalogue metadata, with PDDL1.0 declared there;
+sampled API access did not succeed in this environment. Airport experience is not the same
+construct as airline satisfaction. See [access audit](../research/experience_reliability/EXTERNAL_DATA_AUDIT.md).
+
+## Legacy data
+
+The ignored data/raw directory and the airline-satisfaction data command belong to the
+old competition workflow. They are preserved, not required by the independent research CLI.
+See [legacy notes](../docs/legacy/INDEX.md).

@@ -1,48 +1,31 @@
 # Examples
 
-## Sample input
+## Independent study: inspect questionnaire quality without a model
 
-`sample_passengers.csv` contains five synthetic passenger records using the
-canonical competition column names. It does not contain data from Kaggle.
-
-## CLI
+The six records in [reliability_inputs.csv](reliability_inputs.csv) are hand-written
+examples, not Kaggle records or evidence of model performance.
 
 ```bash
-airline-satisfaction predict \
-  --input examples/sample_passengers.csv \
-  --output reports/predictions/examples.csv \
-  --model-dir artifacts/model
+python -m airline_satisfaction.research.cli inspect-quality --input examples/reliability_inputs.csv
 ```
 
-The output has three columns: `id`, `satisfaction` (probability), and
-`prediction` (0/1 at the default 0.5 threshold).
+| Example | Expected action | Meaning |
+|---|---|---|
+| complete | eligible_for_research_scoring | An input rule passed, not a validated prediction |
+| two-unanswered | eligible_for_research_scoring | At most two service ratings are missing |
+| digital-outage | review_or_recollect | Too few observed ratings for the declared envelope |
+| answer-already-known | use_observed_answer | Never replace an available overall answer with an estimate |
+| not-applicable-zero | eligible_for_research_scoring | Zero is observed, not automatically missing |
+| invalid-rating | review_or_recollect | Rating outside declared schema |
 
-## API
+This tool does not load a model, issue a probability, or claim an out-of-distribution
+or accuracy guarantee. It checks the declared rating schema and completeness envelope;
+it is not a full production input validator. See the [controlled protocol](../research/experience_reliability/CONTROLLED_V2.md).
 
-```bash
-uvicorn api.main:app --port 8000
-```
+## Legacy model demo
 
-Single record:
-
-```bash
-curl -X POST "http://127.0.0.1:8000/predict" \
-  -H "Content-Type: application/json" \
-  -d @docs/example_passenger.json
-```
-
-CSV upload:
-
-```bash
-curl -X POST "http://127.0.0.1:8000/predict/csv" \
-  -F "file=@examples/sample_passengers.csv"
-```
-
-## Python
-
-```python
-from airline_satisfaction.predict import Predictor
-
-predictor = Predictor("artifacts/model")
-probabilities = predictor.predict_frame(df)
-```
+[sample_passengers.csv](sample_passengers.csv), api.main and artifacts/model belong to
+the historical competition system. Their 21-column contract and positive label=satisfied
+differ from the research task. For historical usage see [legacy scope](../docs/legacy/INDEX.md)
+and [legacy API docs](../docs/api.md). Do not use this model to demonstrate the new study's
+calibrated review policy.

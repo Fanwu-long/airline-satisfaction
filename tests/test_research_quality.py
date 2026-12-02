@@ -123,7 +123,9 @@ def test_numeric_strings_are_parsed_and_unparseable_ratings_are_missing():
     assert fitted.numeric_medians[RATINGS[0]] == 2.0
     assert result[RATINGS[0]].tolist() == [0.0, 4.0, 2.0, 2.0]
     assert result[INDICATORS[0]].tolist() == [0.0, 0.0, 1.0, 1.0]
-    np.testing.assert_array_equal(quality_mask(train, max_missing_ratings=0), [True, True, False, False])
+    np.testing.assert_array_equal(
+        quality_mask(train, max_missing_ratings=0), [True, True, False, False]
+    )
 
 
 def test_frame_validation_rejects_duplicates_and_non_dataframe():
@@ -184,7 +186,9 @@ def test_augmented_views_use_identical_fixed_mask_across_models_seeds_and_global
     assert raw.shape == (2 * len(train), 22)
     np.testing.assert_array_equal(labels, np.concatenate([y, y]))
     not_ratings = [column for column in FEATURES if column not in RATINGS]
-    pd.testing.assert_frame_equal(raw.iloc[len(train) :][not_ratings].reset_index(drop=True), train[not_ratings])
+    pd.testing.assert_frame_equal(
+        raw.iloc[len(train) :][not_ratings].reset_index(drop=True), train[not_ratings]
+    )
     assert meta["mask_seed"] == 20261204
     assert meta["mask_rate"] == 0.15
     added = int((mask & ~train[RATINGS].isna().to_numpy()).sum())
@@ -315,7 +319,9 @@ def test_digital_outage_rejects_all_with_undefined_error_and_review_only_cost():
         assert not accepted.any()
         metrics = policy_metrics(y, p, accepted)
         diagnostic = matched_confidence_diagnostic(y, p, accepted_count=0)
-        assert {key: value for key, value in diagnostic.items() if key != "diagnostic_only"} == metrics
+        assert {
+            key: value for key, value in diagnostic.items() if key != "diagnostic_only"
+        } == metrics
         assert diagnostic["diagnostic_only"] is True
         assert metrics["accepted_count"] == 0
         assert metrics["coverage"] == 0.0
@@ -374,7 +380,9 @@ def test_high_confidence_is_not_a_correctness_guarantee_at_matched_coverage():
     assert diagnostic["random_at_matched_coverage_expected_error"] == 0.5
 
 
-@pytest.mark.parametrize("bad", [[np.nan], [np.inf], [-0.01], [1.01], [[0.5]], 0.5, [0.2j], ["bad"]])
+@pytest.mark.parametrize(
+    "bad", [[np.nan], [np.inf], [-0.01], [1.01], [[0.5]], 0.5, [0.2j], ["bad"]]
+)
 def test_all_probability_entrypoints_validate_inputs(bad):
     for operation in (
         lambda: fit_confidence_threshold(bad),

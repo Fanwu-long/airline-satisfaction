@@ -1,26 +1,30 @@
-# Passenger experience reliability — research pilot
+# Passenger experience reliability
 
-Local branch: research/experience-reliability-pilot. Not published to GitHub.
+Local branch: research/experience-reliability-v2. Not published to GitHub.
 The legacy competition project is preserved; none of its fitted artifacts are reused.
 
-## Start here
+## Reading order
+
+1. [Controlled follow-up report (中文)](controlled_results/REPORT.zh-CN.md)
+2. [Offline evidence explorer](controlled_results/evidence.html) — completed experiments, not live inference
+3. [Frozen v2 protocol](CONTROLLED_V2.md) and [configuration](controlled_v2.json)
+4. [Project story](../../docs/RESEARCH_STORY.zh-CN.md) and [evidence map](../../docs/EVIDENCE_MAP.md)
+
+## What came before
 
 - [Pilot report (中文)](results/REPORT.zh-CN.md)
-- [Predeclared protocol](PROTOCOL.md) and [configuration](pilot.json)
-- [Aggregate results](results/comparison.csv) and [full aggregate metrics](results/metrics.json)
-- [Post-hoc imputation diagnostic](POSTHOC_DIAGNOSTIC.md) and [diagnostic numbers](results/posthoc_median.json)
-- [Observed environment](environment.txt)
+- [Pilot protocol](PROTOCOL.md) and [configuration](pilot.json)
+- [Pilot aggregate results](results/comparison.csv)
+- [Post-hoc imputation diagnostic](POSTHOC_DIAGNOSTIC.md) and [numbers](results/posthoc_median.json)
+- [Observed pilot environment](environment.txt)
 
-The pilot compares CatBoost and ordinary TabM on a source-separated survey task with
-held-out probability and conformal calibration. Three training seeds share a single
-split; missingness is simulated. The target is neutral OR dissatisfied, not dissatisfaction
-alone. No production/SOTA claim. The old competition teacher saw this survey's test labels;
-its weights and features are not reused, and this study does not claim a historically unseen
-external test set.
+The new controlled holdout is new to the pilot, not a new source or historically untouched
+external dataset. The target is neutral OR dissatisfied, not dissatisfaction alone.
+Augmentation helps simulated missingness at a complete-data cost; the simple completeness
+gate is not automatically cost-effective. Read all arms/scenarios, not a selected winner.
 
-The main finding is pipeline sensitivity, not a neural-model win: changing CatBoost's handling
-of missing ratings substantially closes the missingness gap. That diagnostic was post-hoc and
-must not be promoted as confirmatory evidence.
+## Remaining evidence gap
 
-No raw data, survey identifiers, or row-level predictions are included here. Data provenance,
-license, and a truly independent validation source remain open before productisation.
+[Official external-data access audit](EXTERNAL_DATA_AUDIT.md). Raw records, identifiers and
+per-row predictions stay private/ignored. Collection provenance, license, realistic missingness
+and independent validation remain unresolved. No production, causal-service or SOTA claim.

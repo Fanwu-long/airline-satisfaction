@@ -5,14 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "airline-satisfaction"
 version = "1.0.0"
-description = "Leakage-safe end-to-end pipeline for Kaggle Playground S6E10 - airline passenger satisfaction."
+description = "Passenger experience reliability: controlled missingness, calibration, and review-cost research."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Fanwu Long", email = "Fanwu-long@users.noreply.github.com" }]
-keywords = ["kaggle", "machine-learning", "tabular", "catboost", "lightgbm", "xgboost", "roc-auc"]
+keywords = ["survey", "tabular", "reliability", "calibration", "missing-data", "selective-prediction"]
 classifiers = [
-  "Development Status :: 5 - Production/Stable",
+  "Development Status :: 3 - Alpha",
   "Intended Audience :: Science/Research",
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
@@ -58,6 +58,7 @@ api = [
 
 [project.scripts]
 airline-satisfaction = "airline_satisfaction.cli:main"
+experience-reliability = "airline_satisfaction.research.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

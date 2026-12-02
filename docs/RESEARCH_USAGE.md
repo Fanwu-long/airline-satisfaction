@@ -1,0 +1,70 @@
+# Research usage
+
+The study is independent of the competition pipeline. Keep the repository/package name
+for compatibility; use the experience-reliability command or its Python module.
+The published main branch may still show the older release: this work is local until reviewed.
+
+## 1. Inspect example inputs — no model or private data
+
+```bash
+pip install -e .
+python -m airline_satisfaction.research.cli inspect-quality --input examples/reliability_inputs.csv
+```
+
+This reports missing/invalid service ratings and whether an observed overall answer is
+available. It returns no probability. Passing the rule means only eligibility for research
+scoring, not a guarantee of accuracy or proof of deployment readiness.
+
+## 2. Run the controlled study
+
+Install a PyTorch build compatible with the local hardware first, then:
+
+```bash
+pip install -e ".[research,dev,api]"
+python -m airline_satisfaction.research.cli study --smoke --out artifacts/my_smoke
+python -m airline_satisfaction.research.cli study --out artifacts/my_controlled_run
+python -m airline_satisfaction.research.cli report --run artifacts/my_controlled_run --out reports/my_controlled_report
+```
+
+The full run needs the source survey train.csv and test.csv under data/original for legacy
+pilot reproducibility; v2 itself only reads source train.csv and reconstructs the pilot's
+development partitions, then takes a holdout from its unused rows. The source train hash
+is fixed in the [config](../research/experience_reliability/controlled_v2.json); do not
+remove that check to make incompatible data appear reproducible.
+
+Download the survey only from its [documented source](https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction),
+check the applicable terms, and retain its supplied file boundary. No competition data,
+API token or downloaded model is required by the study. Raw data are not redistributed.
+
+Existing runs are not overwritten. Use a new output directory. Raw predictions, ids and
+partition manifests remain under ignored artifacts. The public-style report contains
+aggregate results only.
+
+## 3. Read the evidence explorer
+
+Open the generated evidence.html directly in a browser. It is an offline report, not an
+inference server: changing a selector displays a different completed experiment, not a
+new model prediction. It makes no requests to an external service.
+
+The control selectors show missingness scenario, model arm, policy and assumed review cost.
+Always read coverage alongside conditional accepted error. If no records are accepted,
+accepted error is NA, not zero. Costs assume perfect human review and are not currency or
+measured staffing costs.
+
+## 4. Tests
+
+```bash
+python -m pytest -q
+python -m ruff check src tests api scripts
+python -m ruff format --check src tests api scripts
+```
+
+TabM-specific tests require research extras. The CPU CI workflow is configured for those
+small synthetic tests; no large dataset is put into CI.
+
+## Legacy isolation
+
+The airline-satisfaction CLI, api.main, Dockerfile and artifacts/model remain the archived
+competition demo. Their positive label is satisfied=1 and they use 21 raw predictors.
+Research uses neutral OR dissatisfied=1 and the original 22 predictors. Do not mix models,
+calibrators, input contracts or claims between them. See [legacy notes](legacy/INDEX.md).

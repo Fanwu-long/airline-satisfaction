@@ -23,8 +23,11 @@ from pydantic import BaseModel, ConfigDict, Field
 from airline_satisfaction.predict import Predictor
 
 app = FastAPI(
-    title="Airline Satisfaction API",
-    description="Predict airline passenger satisfaction from 21 survey/flight features.",
+    title="Legacy Airline Satisfaction Demo",
+    description=(
+        "Archived competition-model demo: 21 features, positive label=satisfied. "
+        "Not the independent reliability study; no calibrated refusal policy or production validation."
+    ),
     version="1.0.0",
 )
 app.add_middleware(
