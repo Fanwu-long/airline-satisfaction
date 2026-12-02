@@ -1,0 +1,57 @@
+{
+  "protocol_version": "experience-reliability-pilot-v1",
+  "source_dir": "data/original",
+  "split_seed": 20261202,
+  "train_rows": 20000,
+  "tune_rows": 4000,
+  "probability_rows": 4000,
+  "conformal_rows": 4000,
+  "test_rows": 0,
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "models": [
+    "catboost",
+    "tabm"
+  ],
+  "device": "cuda",
+  "catboost": {
+    "iterations": 600,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 3,
+    "early_stopping_rounds": 50,
+    "thread_count": 8
+  },
+  "tabm": {
+    "epochs": 40,
+    "batch_size": 256,
+    "patience": 8,
+    "k": 8,
+    "d_block": 128
+  },
+  "calibrators": [
+    "identity",
+    "temperature",
+    "sigmoid",
+    "isotonic"
+  ],
+  "calibration_selection": "minimum tuning-split log_loss after fitting on probability_calibration",
+  "conformal_methods": [
+    "lac",
+    "aps"
+  ],
+  "alphas": [
+    0.05,
+    0.1
+  ],
+  "nominal_automatic_coverages": [
+    1,
+    0.9,
+    0.75,
+    0.5
+  ],
+  "stress_seed": 20261202
+}
