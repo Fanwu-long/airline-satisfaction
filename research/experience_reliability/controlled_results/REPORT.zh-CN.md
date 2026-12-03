@@ -140,8 +140,9 @@ python -m airline_satisfaction.research.cli report --run artifacts/my_controlled
 现有问卷仍无独立核实的采集机构、时间与航空公司字段；新留出集是同来源，不是外部验证。
 旧teacher历史上接触过来源标签，本轮不复用其模型，但不宣称历史未暴露。
 
-SFO官方目录可追溯，目录声明PDDL1.0（不是CC0），但本环境一行样本端点返回403，未取得schema和数据。
-机场体验也不是航空公司满意度。见[访问审计](../EXTERNAL_DATA_AUDIT.md)；不能把它写成已完成的外部验证。
+本报告冻结时SFO样本访问仍失败；**后续更新：**已通过官方DataSF取得两年CSV、元数据和码本，
+并完成[单独的年度机场评级试验](../../sfo_transfer/results/REPORT.zh-CN.md)。两者目标不同，
+不能回写成旧航空模型的成功外测。[访问审计](../EXTERNAL_DATA_AUDIT.md)保留完整过程。
 
 下一步应取得明确来源的样本和字典，验证真实缺答机制、人工复核能力、目标字段语义和成本。
 项目可以形成独立的研究演示与复现工具，但当前证据不支持生产部署、新算法、真实收益或SOTA宣传。

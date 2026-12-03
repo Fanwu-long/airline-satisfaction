@@ -1,0 +1,3025 @@
+{
+  "protocol": "sfo-2016-to-2017-low-rating-v1",
+  "config": {
+    "protocol": "sfo-2016-to-2017-low-rating-v1",
+    "data_dir": "data/external/sfo",
+    "expected_sha256": {
+      "survey_2016.csv": "731ea430d8ab64c0e1cced851b629f7a2e15b0ed0f5a51632b3947ac8fa19f8c",
+      "survey_2017.csv": "171423b74247f1c0144a93104ef19265975be6a78c6665a7319d8efbc7d1493e"
+    },
+    "source_year": 2016,
+    "test_year": 2017,
+    "target": "Q7ALL<=3 among codes1..5; low_overall_airport_rating=1",
+    "group": "RUNID",
+    "split_seed": 20261206,
+    "group_fractions": {
+      "train": 0.6,
+      "tune": 0.15,
+      "probability_calibration": 0.125,
+      "conformal_calibration": 0.125
+    },
+    "training_seeds": [
+      42,
+      43,
+      44
+    ],
+    "models": [
+      "logistic",
+      "catboost",
+      "tabm"
+    ],
+    "catboost": {
+      "iterations": 500,
+      "depth": 5,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 3,
+      "thread_count": 4,
+      "early_stopping_rounds": 50
+    },
+    "tabm": {
+      "epochs": 100,
+      "batch_size": 128,
+      "patience": 15,
+      "k": 8,
+      "d_block": 128
+    },
+    "device": "cuda",
+    "calibrators": [
+      "identity",
+      "temperature",
+      "sigmoid",
+      "isotonic"
+    ],
+    "conformal_methods": [
+      "lac",
+      "aps"
+    ],
+    "alphas": [
+      0.1
+    ],
+    "decision_nominal_coverage": 0.9,
+    "cluster_bootstrap_resamples": 500
+  },
+  "config_sha256": "b36c7963989eb19e14b5f537c48e5a032dc73749e19a916e83cdab4cfd98a2a7",
+  "data_audit": {
+    "years": {
+      "2016": {
+        "year": 2016,
+        "raw_rows": 3087,
+        "columns": 97,
+        "valid_target_rows": 2919,
+        "dropped_target_rows": 168,
+        "target_codes": {
+          "4": 1633,
+          "5": 731,
+          "3": 497,
+          "0": 133,
+          "2": 51,
+          "6": 35,
+          "1": 7
+        },
+        "target_definition": "Q7ALL in1..3 => low_overall_airport_rating=1; in4..5 =>0; exclude0/6/blank",
+        "valid_target_positive_rate": 0.19013360739979446,
+        "valid_target_run_groups": 225,
+        "all_components_unrated_valid_target": 7,
+        "rating_blank_fraction": {
+          "Q7ART": 0.0171291538198013,
+          "Q7FOOD": 0.011305241521068859,
+          "Q7STORE": 0.015073655361425145,
+          "Q7SIGN": 0.012332990750256937,
+          "Q7WALKWAYS": 0.009592326139088728,
+          "Q7SCREENS": 0.010620075368276806,
+          "Q7INFODOWN": 0.018499486125385406,
+          "Q7INFOUP": 0.023638232271325797,
+          "Q7WIFI": 0.022267899965741692,
+          "Q7ROADS": 0.030832476875642344,
+          "Q7PARK": 0.03768413840356286,
+          "Q7AIRTRAIN": 0.0342583076396026,
+          "Q7LTPARKING": 0.047276464542651594,
+          "Q7RENTAL": 0.04487838300787941
+        },
+        "rating_not_applicable_fraction": {
+          "Q7ART": 0.13532031517643028,
+          "Q7FOOD": 0.10722850291195615,
+          "Q7STORE": 0.12024665981500514,
+          "Q7SIGN": 0.011305241521068859,
+          "Q7WALKWAYS": 0.044535799931483384,
+          "Q7SCREENS": 0.02672147995889003,
+          "Q7INFODOWN": 0.4093867762932511,
+          "Q7INFOUP": 0.39945186707776636,
+          "Q7WIFI": 0.20726276121959575,
+          "Q7ROADS": 0.2881123672490579,
+          "Q7PARK": 0.5457348406988695,
+          "Q7AIRTRAIN": 0.45940390544707094,
+          "Q7LTPARKING": 0.6783144912641316,
+          "Q7RENTAL": 0.5830763960260363
+        },
+        "feature_columns": [
+          "Q7ART",
+          "Q7FOOD",
+          "Q7STORE",
+          "Q7SIGN",
+          "Q7WALKWAYS",
+          "Q7SCREENS",
+          "Q7INFODOWN",
+          "Q7INFOUP",
+          "Q7WIFI",
+          "Q7ROADS",
+          "Q7PARK",
+          "Q7AIRTRAIN",
+          "Q7LTPARKING",
+          "Q7RENTAL",
+          "blank__Q7ART",
+          "not_applicable__Q7ART",
+          "blank__Q7FOOD",
+          "not_applicable__Q7FOOD",
+          "blank__Q7STORE",
+          "not_applicable__Q7STORE",
+          "blank__Q7SIGN",
+          "not_applicable__Q7SIGN",
+          "blank__Q7WALKWAYS",
+          "not_applicable__Q7WALKWAYS",
+          "blank__Q7SCREENS",
+          "not_applicable__Q7SCREENS",
+          "blank__Q7INFODOWN",
+          "not_applicable__Q7INFODOWN",
+          "blank__Q7INFOUP",
+          "not_applicable__Q7INFOUP",
+          "blank__Q7WIFI",
+          "not_applicable__Q7WIFI",
+          "blank__Q7ROADS",
+          "not_applicable__Q7ROADS",
+          "blank__Q7PARK",
+          "not_applicable__Q7PARK",
+          "blank__Q7AIRTRAIN",
+          "not_applicable__Q7AIRTRAIN",
+          "blank__Q7LTPARKING",
+          "not_applicable__Q7LTPARKING",
+          "blank__Q7RENTAL",
+          "not_applicable__Q7RENTAL"
+        ],
+        "input_exclusions": [
+          "Q7ALL",
+          "NETPRO",
+          "Q9ALL",
+          "Q10SAFE",
+          "comments",
+          "RESPNUM",
+          "RUNID",
+          "WEIGHT",
+          "flight/airline/geography/demographics/timing"
+        ],
+        "weight_range": [
+          0.2510956938,
+          1.757875
+        ]
+      },
+      "2017": {
+        "year": 2017,
+        "raw_rows": 2831,
+        "columns": 97,
+        "valid_target_rows": 2688,
+        "dropped_target_rows": 143,
+        "target_codes": {
+          "4": 1507,
+          "5": 699,
+          "3": 444,
+          "Blank": 143,
+          "2": 32,
+          "1": 6
+        },
+        "target_definition": "Q7ALL in1..3 => low_overall_airport_rating=1; in4..5 =>0; exclude0/6/blank",
+        "valid_target_positive_rate": 0.1793154761904762,
+        "valid_target_run_groups": 212,
+        "all_components_unrated_valid_target": 15,
+        "rating_blank_fraction": {
+          "Q7ART": 0.02418154761904762,
+          "Q7FOOD": 0.011904761904761904,
+          "Q7STORE": 0.015997023809523808,
+          "Q7SIGN": 0.014508928571428572,
+          "Q7WALKWAYS": 0.011904761904761904,
+          "Q7SCREENS": 0.012276785714285714,
+          "Q7INFODOWN": 0.023065476190476192,
+          "Q7INFOUP": 0.026413690476190476,
+          "Q7WIFI": 0.020089285714285716,
+          "Q7ROADS": 0.029389880952380952,
+          "Q7PARK": 0.034970238095238096,
+          "Q7AIRTRAIN": 0.033482142857142856,
+          "Q7LTPARKING": 0.04575892857142857,
+          "Q7RENTAL": 0.04575892857142857
+        },
+        "rating_not_applicable_fraction": {
+          "Q7ART": 0.1558779761904762,
+          "Q7FOOD": 0.11458333333333333,
+          "Q7STORE": 0.12723214285714285,
+          "Q7SIGN": 0.013764880952380952,
+          "Q7WALKWAYS": 0.044642857142857144,
+          "Q7SCREENS": 0.030133928571428572,
+          "Q7INFODOWN": 0.36123511904761907,
+          "Q7INFOUP": 0.34858630952380953,
+          "Q7WIFI": 0.20721726190476192,
+          "Q7ROADS": 0.27455357142857145,
+          "Q7PARK": 0.5011160714285714,
+          "Q7AIRTRAIN": 0.44047619047619047,
+          "Q7LTPARKING": 0.6495535714285714,
+          "Q7RENTAL": 0.5866815476190477
+        },
+        "feature_columns": [
+          "Q7ART",
+          "Q7FOOD",
+          "Q7STORE",
+          "Q7SIGN",
+          "Q7WALKWAYS",
+          "Q7SCREENS",
+          "Q7INFODOWN",
+          "Q7INFOUP",
+          "Q7WIFI",
+          "Q7ROADS",
+          "Q7PARK",
+          "Q7AIRTRAIN",
+          "Q7LTPARKING",
+          "Q7RENTAL",
+          "blank__Q7ART",
+          "not_applicable__Q7ART",
+          "blank__Q7FOOD",
+          "not_applicable__Q7FOOD",
+          "blank__Q7STORE",
+          "not_applicable__Q7STORE",
+          "blank__Q7SIGN",
+          "not_applicable__Q7SIGN",
+          "blank__Q7WALKWAYS",
+          "not_applicable__Q7WALKWAYS",
+          "blank__Q7SCREENS",
+          "not_applicable__Q7SCREENS",
+          "blank__Q7INFODOWN",
+          "not_applicable__Q7INFODOWN",
+          "blank__Q7INFOUP",
+          "not_applicable__Q7INFOUP",
+          "blank__Q7WIFI",
+          "not_applicable__Q7WIFI",
+          "blank__Q7ROADS",
+          "not_applicable__Q7ROADS",
+          "blank__Q7PARK",
+          "not_applicable__Q7PARK",
+          "blank__Q7AIRTRAIN",
+          "not_applicable__Q7AIRTRAIN",
+          "blank__Q7LTPARKING",
+          "not_applicable__Q7LTPARKING",
+          "blank__Q7RENTAL",
+          "not_applicable__Q7RENTAL"
+        ],
+        "input_exclusions": [
+          "Q7ALL",
+          "NETPRO",
+          "Q9ALL",
+          "Q10SAFE",
+          "comments",
+          "RESPNUM",
+          "RUNID",
+          "WEIGHT",
+          "flight/airline/geography/demographics/timing"
+        ],
+        "weight_range": [
+          0.2847177143,
+          1.6329600946
+        ]
+      }
+    },
+    "source_sha256": {
+      "survey_2016.csv": "731ea430d8ab64c0e1cced851b629f7a2e15b0ed0f5a51632b3947ac8fa19f8c",
+      "survey_2017.csv": "171423b74247f1c0144a93104ef19265975be6a78c6665a7319d8efbc7d1493e"
+    },
+    "partitions_2016": {
+      "train": {
+        "n": 1776,
+        "groups": 135,
+        "positive_rate": 0.19031531531531531,
+        "row_ids_sha256": "8f41c9d4afb8a412cee964d8a28747d2ce385bf68b00d7f1b32b46ef92e71bcc"
+      },
+      "tune": {
+        "n": 417,
+        "groups": 33,
+        "positive_rate": 0.18944844124700239,
+        "row_ids_sha256": "7f3ebbc993a442369a0b6ede877f0f95901624d5097341976cde254dad338cb6"
+      },
+      "probability_calibration": {
+        "n": 346,
+        "groups": 28,
+        "positive_rate": 0.15028901734104047,
+        "row_ids_sha256": "fce03be5ea08774ef9d5decb2d31ef30932175a386270e22bd94333296c478b9"
+      },
+      "conformal_calibration": {
+        "n": 380,
+        "groups": 29,
+        "positive_rate": 0.22631578947368422,
+        "row_ids_sha256": "4924e82dd40ca2f016549707d42389974371eaff439b69c4fa7e7332957243f7"
+      }
+    },
+    "exact_14rating_rows_shared_across_years": 387,
+    "overlap_interpretation": "Coarse ordinal response patterns can coincide for unrelated people; no stable cross-year identity; not proof of duplicate respondents.",
+    "temporal_claim": "Train/calibrate on2016 survey batches, test on2017 annual survey. Not same-task airline-label validation, not future-year guarantee."
+  },
+  "started_at_utc": "2026-12-03T08:13:22.396228+00:00",
+  "environment": {
+    "python": "3.14.3",
+    "packages": {
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "catboost": "1.2.10",
+      "torch": "2.11.0+cu128",
+      "tabm": "0.0.3"
+    }
+  },
+  "training_prevalence_baseline": {
+    "probability": 0.19031531531531531,
+    "metrics": {
+      "roc_auc": 0.5,
+      "average_precision": 0.1793154761904762,
+      "log_loss": 0.4707524960704624,
+      "brier": 0.14728243264983135,
+      "ece_15": 0.010999839124844278,
+      "accuracy_at_0_5": 0.8206845238095238
+    },
+    "weighted_metrics": {
+      "roc_auc": 0.5,
+      "average_precision": 0.17720693514941624,
+      "log_loss": 0.46769940741220356,
+      "brier": 0.1459764669149416,
+      "ece_15": 0.01310838016589735,
+      "accuracy_at_0_5": 0.8227930648505821,
+      "positive_rate": 0.1772069351494179
+    }
+  },
+  "runs": [
+    {
+      "model": "logistic",
+      "seed": 42,
+      "fit": {
+        "algorithm": "StandardScaler + LogisticRegression",
+        "C": 1,
+        "device": "cpu",
+        "seed": 42,
+        "fit_seconds": 0.03701369999907911,
+        "tune_raw_log_loss": 0.27481687624875034
+      },
+      "evaluation": {
+        "frozen": {
+          "selected_calibrator": "temperature",
+          "tune_calibrator_nll": {
+            "identity": 0.27481687624875034,
+            "temperature": 0.2744890283958431,
+            "sigmoid": 0.27629131219985764,
+            "isotonic": 0.41925741661136184
+          },
+          "calibrator_metadata": {
+            "identity": {
+              "method": "identity",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            },
+            "temperature": {
+              "method": "temperature",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12,
+              "temperature": 1.028240619129607,
+              "log_temperature_bounds": [
+                -5.0,
+                5.0
+              ]
+            },
+            "sigmoid": {
+              "method": "sigmoid",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            },
+            "isotonic": {
+              "method": "isotonic",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            }
+          },
+          "confidence_threshold": 0.6523913538721955,
+          "conformal": {
+            "lac": {
+              "method": "lac",
+              "alpha": 0.1,
+              "quantile": 0.5652570241720687,
+              "n_calibration": 380,
+              "rank": 343,
+              "positive_label": 1,
+              "tie_rule": "inclusive score <= quantile; APS includes the entire tied block"
+            },
+            "aps": {
+              "method": "aps",
+              "alpha": 0.1,
+              "quantile": 1.0,
+              "n_calibration": 380,
+              "rank": 343,
+              "positive_label": 1,
+              "tie_rule": "inclusive score <= quantile; APS includes the entire tied block"
+            }
+          },
+          "preprocessing_fit_scope": "2016 model-fit records only; 2017 excluded"
+        },
+        "raw_metrics": {
+          "roc_auc": 0.9055071419704088,
+          "average_precision": 0.7093785461730562,
+          "log_loss": 0.2864641358048984,
+          "brier": 0.08448753705851297,
+          "ece_15": 0.028735596039906393,
+          "accuracy_at_0_5": 0.8839285714285714
+        },
+        "selected_metrics": {
+          "roc_auc": 0.9055071419704088,
+          "average_precision": 0.7093785461730562,
+          "log_loss": 0.2858124729023556,
+          "brier": 0.08449323814004278,
+          "ece_15": 0.026628735903052096,
+          "accuracy_at_0_5": 0.8839285714285714
+        },
+        "weighted_selected_metrics": {
+          "roc_auc": 0.908184366114349,
+          "average_precision": 0.7062055989279518,
+          "log_loss": 0.28221926361472127,
+          "brier": 0.08393600630584871,
+          "ece_15": 0.026387181268659667,
+          "accuracy_at_0_5": 0.88496322000957,
+          "positive_rate": 0.1772069351494179
+        },
+        "all_calibrator_test_metrics": {
+          "identity": {
+            "roc_auc": 0.9055071419704088,
+            "average_precision": 0.7093785461730562,
+            "log_loss": 0.2864641358048984,
+            "brier": 0.08448753705851297,
+            "ece_15": 0.028735596039906393,
+            "accuracy_at_0_5": 0.8839285714285714
+          },
+          "temperature": {
+            "roc_auc": 0.9055071419704088,
+            "average_precision": 0.7093785461730562,
+            "log_loss": 0.2858124729023556,
+            "brier": 0.08449323814004278,
+            "ece_15": 0.026628735903052096,
+            "accuracy_at_0_5": 0.8839285714285714
+          },
+          "sigmoid": {
+            "roc_auc": 0.9055071419704088,
+            "average_precision": 0.7093785461730562,
+            "log_loss": 0.2817847389710858,
+            "brier": 0.08393441522281087,
+            "ece_15": 0.028388300808784354,
+            "accuracy_at_0_5": 0.8835565476190477
+          },
+          "isotonic": {
+            "roc_auc": 0.9032998461382198,
+            "average_precision": 0.6881422692050079,
+            "log_loss": 0.3831885443601851,
+            "brier": 0.08411540918647056,
+            "ece_15": 0.022704556045430854,
+            "accuracy_at_0_5": 0.8846726190476191
+          }
+        },
+        "conformal": {
+          "lac": {
+            "n": 2688,
+            "coverage": 0.9051339285714286,
+            "mean_set_size": 1.0453869047619047,
+            "empty_rate": 0.0,
+            "singleton_rate": 0.9546130952380952,
+            "doubleton_rate": 0.04538690476190476,
+            "n_singletons": 2566,
+            "singleton_error": 0.09937646141855028,
+            "weighted_coverage": 0.9059528960333185,
+            "per_class": {
+              "0": {
+                "n": 2206,
+                "coverage": 0.958295557570263,
+                "mean_set_size": 1.029011786038078,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.970988213961922,
+                "doubleton_rate": 0.02901178603807797,
+                "n_singletons": 2142,
+                "singleton_error": 0.04295051353874883
+              },
+              "1": {
+                "n": 482,
+                "coverage": 0.6618257261410788,
+                "mean_set_size": 1.120331950207469,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.8796680497925311,
+                "doubleton_rate": 0.12033195020746888,
+                "n_singletons": 424,
+                "singleton_error": 0.38443396226415094
+              }
+            },
+            "guarantee": "None claimed for 2016-to-2017 shift or RUNID-clustered observations."
+          },
+          "aps": {
+            "n": 2688,
+            "coverage": 1.0,
+            "mean_set_size": 2.0,
+            "empty_rate": 0.0,
+            "singleton_rate": 0.0,
+            "doubleton_rate": 1.0,
+            "n_singletons": 0,
+            "singleton_error": null,
+            "weighted_coverage": 1.0,
+            "per_class": {
+              "0": {
+                "n": 2206,
+                "coverage": 1.0,
+                "mean_set_size": 2.0,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.0,
+                "doubleton_rate": 1.0,
+                "n_singletons": 0,
+                "singleton_error": null
+              },
+              "1": {
+                "n": 482,
+                "coverage": 1.0,
+                "mean_set_size": 2.0,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.0,
+                "doubleton_rate": 1.0,
+                "n_singletons": 0,
+                "singleton_error": null
+              }
+            },
+            "guarantee": "None claimed for 2016-to-2017 shift or RUNID-clustered observations."
+          }
+        },
+        "decision": {
+          "n": 2688,
+          "accepted_count": 2408,
+          "coverage": 0.8958333333333334,
+          "review_fraction": 0.10416666666666663,
+          "accepted_error": 0.08014950166112957,
+          "accepted_errors_per_all": 0.07180059523809523,
+          "false_positive_accepted_count": 65,
+          "cost_per_record": {
+            "0.01": 0.0728422619047619,
+            "0.05": 0.07700892857142856,
+            "0.2": 0.09263392857142856,
+            "0.5": 0.12388392857142855
+          },
+          "random_at_matched_coverage_expected_error": 0.11607142857142858,
+          "random_at_matched_coverage_expected_cost": {
+            "0.01": 0.10502232142857143,
+            "0.05": 0.1091889880952381,
+            "0.2": 0.1248139880952381,
+            "0.5": 0.15606398809523808
+          },
+          "weighted_coverage": 0.8988745827356829,
+          "weighted_accepted_error": 0.08100126099856093,
+          "missed_low_rating_accepted_count": 128,
+          "missed_low_rating_fraction_all": 0.047619047619047616
+        },
+        "predict_seconds": 0.008767199993599206
+      }
+    },
+    {
+      "model": "logistic",
+      "seed": 43,
+      "fit": {
+        "algorithm": "StandardScaler + LogisticRegression",
+        "C": 1,
+        "device": "cpu",
+        "seed": 43,
+        "fit_seconds": 0.01185730000725016,
+        "tune_raw_log_loss": 0.27481687624875034
+      },
+      "evaluation": {
+        "frozen": {
+          "selected_calibrator": "temperature",
+          "tune_calibrator_nll": {
+            "identity": 0.27481687624875034,
+            "temperature": 0.2744890283958431,
+            "sigmoid": 0.27629131219985764,
+            "isotonic": 0.41925741661136184
+          },
+          "calibrator_metadata": {
+            "identity": {
+              "method": "identity",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            },
+            "temperature": {
+              "method": "temperature",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12,
+              "temperature": 1.028240619129607,
+              "log_temperature_bounds": [
+                -5.0,
+                5.0
+              ]
+            },
+            "sigmoid": {
+              "method": "sigmoid",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            },
+            "isotonic": {
+              "method": "isotonic",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            }
+          },
+          "confidence_threshold": 0.6523913538721955,
+          "conformal": {
+            "lac": {
+              "method": "lac",
+              "alpha": 0.1,
+              "quantile": 0.5652570241720687,
+              "n_calibration": 380,
+              "rank": 343,
+              "positive_label": 1,
+              "tie_rule": "inclusive score <= quantile; APS includes the entire tied block"
+            },
+            "aps": {
+              "method": "aps",
+              "alpha": 0.1,
+              "quantile": 1.0,
+              "n_calibration": 380,
+              "rank": 343,
+              "positive_label": 1,
+              "tie_rule": "inclusive score <= quantile; APS includes the entire tied block"
+            }
+          },
+          "preprocessing_fit_scope": "2016 model-fit records only; 2017 excluded"
+        },
+        "raw_metrics": {
+          "roc_auc": 0.9055071419704088,
+          "average_precision": 0.7093785461730562,
+          "log_loss": 0.2864641358048984,
+          "brier": 0.08448753705851297,
+          "ece_15": 0.028735596039906393,
+          "accuracy_at_0_5": 0.8839285714285714
+        },
+        "selected_metrics": {
+          "roc_auc": 0.9055071419704088,
+          "average_precision": 0.7093785461730562,
+          "log_loss": 0.2858124729023556,
+          "brier": 0.08449323814004278,
+          "ece_15": 0.026628735903052096,
+          "accuracy_at_0_5": 0.8839285714285714
+        },
+        "weighted_selected_metrics": {
+          "roc_auc": 0.908184366114349,
+          "average_precision": 0.7062055989279518,
+          "log_loss": 0.28221926361472127,
+          "brier": 0.08393600630584871,
+          "ece_15": 0.026387181268659667,
+          "accuracy_at_0_5": 0.88496322000957,
+          "positive_rate": 0.1772069351494179
+        },
+        "all_calibrator_test_metrics": {
+          "identity": {
+            "roc_auc": 0.9055071419704088,
+            "average_precision": 0.7093785461730562,
+            "log_loss": 0.2864641358048984,
+            "brier": 0.08448753705851297,
+            "ece_15": 0.028735596039906393,
+            "accuracy_at_0_5": 0.8839285714285714
+          },
+          "temperature": {
+            "roc_auc": 0.9055071419704088,
+            "average_precision": 0.7093785461730562,
+            "log_loss": 0.2858124729023556,
+            "brier": 0.08449323814004278,
+            "ece_15": 0.026628735903052096,
+            "accuracy_at_0_5": 0.8839285714285714
+          },
+          "sigmoid": {
+            "roc_auc": 0.9055071419704088,
+            "average_precision": 0.7093785461730562,
+            "log_loss": 0.2817847389710858,
+            "brier": 0.08393441522281087,
+            "ece_15": 0.028388300808784354,
+            "accuracy_at_0_5": 0.8835565476190477
+          },
+          "isotonic": {
+            "roc_auc": 0.9032998461382198,
+            "average_precision": 0.6881422692050079,
+            "log_loss": 0.3831885443601851,
+            "brier": 0.08411540918647056,
+            "ece_15": 0.022704556045430854,
+            "accuracy_at_0_5": 0.8846726190476191
+          }
+        },
+        "conformal": {
+          "lac": {
+            "n": 2688,
+            "coverage": 0.9051339285714286,
+            "mean_set_size": 1.0453869047619047,
+            "empty_rate": 0.0,
+            "singleton_rate": 0.9546130952380952,
+            "doubleton_rate": 0.04538690476190476,
+            "n_singletons": 2566,
+            "singleton_error": 0.09937646141855028,
+            "weighted_coverage": 0.9059528960333185,
+            "per_class": {
+              "0": {
+                "n": 2206,
+                "coverage": 0.958295557570263,
+                "mean_set_size": 1.029011786038078,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.970988213961922,
+                "doubleton_rate": 0.02901178603807797,
+                "n_singletons": 2142,
+                "singleton_error": 0.04295051353874883
+              },
+              "1": {
+                "n": 482,
+                "coverage": 0.6618257261410788,
+                "mean_set_size": 1.120331950207469,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.8796680497925311,
+                "doubleton_rate": 0.12033195020746888,
+                "n_singletons": 424,
+                "singleton_error": 0.38443396226415094
+              }
+            },
+            "guarantee": "None claimed for 2016-to-2017 shift or RUNID-clustered observations."
+          },
+          "aps": {
+            "n": 2688,
+            "coverage": 1.0,
+            "mean_set_size": 2.0,
+            "empty_rate": 0.0,
+            "singleton_rate": 0.0,
+            "doubleton_rate": 1.0,
+            "n_singletons": 0,
+            "singleton_error": null,
+            "weighted_coverage": 1.0,
+            "per_class": {
+              "0": {
+                "n": 2206,
+                "coverage": 1.0,
+                "mean_set_size": 2.0,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.0,
+                "doubleton_rate": 1.0,
+                "n_singletons": 0,
+                "singleton_error": null
+              },
+              "1": {
+                "n": 482,
+                "coverage": 1.0,
+                "mean_set_size": 2.0,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.0,
+                "doubleton_rate": 1.0,
+                "n_singletons": 0,
+                "singleton_error": null
+              }
+            },
+            "guarantee": "None claimed for 2016-to-2017 shift or RUNID-clustered observations."
+          }
+        },
+        "decision": {
+          "n": 2688,
+          "accepted_count": 2408,
+          "coverage": 0.8958333333333334,
+          "review_fraction": 0.10416666666666663,
+          "accepted_error": 0.08014950166112957,
+          "accepted_errors_per_all": 0.07180059523809523,
+          "false_positive_accepted_count": 65,
+          "cost_per_record": {
+            "0.01": 0.0728422619047619,
+            "0.05": 0.07700892857142856,
+            "0.2": 0.09263392857142856,
+            "0.5": 0.12388392857142855
+          },
+          "random_at_matched_coverage_expected_error": 0.11607142857142858,
+          "random_at_matched_coverage_expected_cost": {
+            "0.01": 0.10502232142857143,
+            "0.05": 0.1091889880952381,
+            "0.2": 0.1248139880952381,
+            "0.5": 0.15606398809523808
+          },
+          "weighted_coverage": 0.8988745827356829,
+          "weighted_accepted_error": 0.08100126099856093,
+          "missed_low_rating_accepted_count": 128,
+          "missed_low_rating_fraction_all": 0.047619047619047616
+        },
+        "predict_seconds": 0.008371999982045963
+      }
+    },
+    {
+      "model": "logistic",
+      "seed": 44,
+      "fit": {
+        "algorithm": "StandardScaler + LogisticRegression",
+        "C": 1,
+        "device": "cpu",
+        "seed": 44,
+        "fit_seconds": 0.01097279999521561,
+        "tune_raw_log_loss": 0.27481687624875034
+      },
+      "evaluation": {
+        "frozen": {
+          "selected_calibrator": "temperature",
+          "tune_calibrator_nll": {
+            "identity": 0.27481687624875034,
+            "temperature": 0.2744890283958431,
+            "sigmoid": 0.27629131219985764,
+            "isotonic": 0.41925741661136184
+          },
+          "calibrator_metadata": {
+            "identity": {
+              "method": "identity",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            },
+            "temperature": {
+              "method": "temperature",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12,
+              "temperature": 1.028240619129607,
+              "log_temperature_bounds": [
+                -5.0,
+                5.0
+              ]
+            },
+            "sigmoid": {
+              "method": "sigmoid",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            },
+            "isotonic": {
+              "method": "isotonic",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            }
+          },
+          "confidence_threshold": 0.6523913538721955,
+          "conformal": {
+            "lac": {
+              "method": "lac",
+              "alpha": 0.1,
+              "quantile": 0.5652570241720687,
+              "n_calibration": 380,
+              "rank": 343,
+              "positive_label": 1,
+              "tie_rule": "inclusive score <= quantile; APS includes the entire tied block"
+            },
+            "aps": {
+              "method": "aps",
+              "alpha": 0.1,
+              "quantile": 1.0,
+              "n_calibration": 380,
+              "rank": 343,
+              "positive_label": 1,
+              "tie_rule": "inclusive score <= quantile; APS includes the entire tied block"
+            }
+          },
+          "preprocessing_fit_scope": "2016 model-fit records only; 2017 excluded"
+        },
+        "raw_metrics": {
+          "roc_auc": 0.9055071419704088,
+          "average_precision": 0.7093785461730562,
+          "log_loss": 0.2864641358048984,
+          "brier": 0.08448753705851297,
+          "ece_15": 0.028735596039906393,
+          "accuracy_at_0_5": 0.8839285714285714
+        },
+        "selected_metrics": {
+          "roc_auc": 0.9055071419704088,
+          "average_precision": 0.7093785461730562,
+          "log_loss": 0.2858124729023556,
+          "brier": 0.08449323814004278,
+          "ece_15": 0.026628735903052096,
+          "accuracy_at_0_5": 0.8839285714285714
+        },
+        "weighted_selected_metrics": {
+          "roc_auc": 0.908184366114349,
+          "average_precision": 0.7062055989279518,
+          "log_loss": 0.28221926361472127,
+          "brier": 0.08393600630584871,
+          "ece_15": 0.026387181268659667,
+          "accuracy_at_0_5": 0.88496322000957,
+          "positive_rate": 0.1772069351494179
+        },
+        "all_calibrator_test_metrics": {
+          "identity": {
+            "roc_auc": 0.9055071419704088,
+            "average_precision": 0.7093785461730562,
+            "log_loss": 0.2864641358048984,
+            "brier": 0.08448753705851297,
+            "ece_15": 0.028735596039906393,
+            "accuracy_at_0_5": 0.8839285714285714
+          },
+          "temperature": {
+            "roc_auc": 0.9055071419704088,
+            "average_precision": 0.7093785461730562,
+            "log_loss": 0.2858124729023556,
+            "brier": 0.08449323814004278,
+            "ece_15": 0.026628735903052096,
+            "accuracy_at_0_5": 0.8839285714285714
+          },
+          "sigmoid": {
+            "roc_auc": 0.9055071419704088,
+            "average_precision": 0.7093785461730562,
+            "log_loss": 0.2817847389710858,
+            "brier": 0.08393441522281087,
+            "ece_15": 0.028388300808784354,
+            "accuracy_at_0_5": 0.8835565476190477
+          },
+          "isotonic": {
+            "roc_auc": 0.9032998461382198,
+            "average_precision": 0.6881422692050079,
+            "log_loss": 0.3831885443601851,
+            "brier": 0.08411540918647056,
+            "ece_15": 0.022704556045430854,
+            "accuracy_at_0_5": 0.8846726190476191
+          }
+        },
+        "conformal": {
+          "lac": {
+            "n": 2688,
+            "coverage": 0.9051339285714286,
+            "mean_set_size": 1.0453869047619047,
+            "empty_rate": 0.0,
+            "singleton_rate": 0.9546130952380952,
+            "doubleton_rate": 0.04538690476190476,
+            "n_singletons": 2566,
+            "singleton_error": 0.09937646141855028,
+            "weighted_coverage": 0.9059528960333185,
+            "per_class": {
+              "0": {
+                "n": 2206,
+                "coverage": 0.958295557570263,
+                "mean_set_size": 1.029011786038078,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.970988213961922,
+                "doubleton_rate": 0.02901178603807797,
+                "n_singletons": 2142,
+                "singleton_error": 0.04295051353874883
+              },
+              "1": {
+                "n": 482,
+                "coverage": 0.6618257261410788,
+                "mean_set_size": 1.120331950207469,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.8796680497925311,
+                "doubleton_rate": 0.12033195020746888,
+                "n_singletons": 424,
+                "singleton_error": 0.38443396226415094
+              }
+            },
+            "guarantee": "None claimed for 2016-to-2017 shift or RUNID-clustered observations."
+          },
+          "aps": {
+            "n": 2688,
+            "coverage": 1.0,
+            "mean_set_size": 2.0,
+            "empty_rate": 0.0,
+            "singleton_rate": 0.0,
+            "doubleton_rate": 1.0,
+            "n_singletons": 0,
+            "singleton_error": null,
+            "weighted_coverage": 1.0,
+            "per_class": {
+              "0": {
+                "n": 2206,
+                "coverage": 1.0,
+                "mean_set_size": 2.0,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.0,
+                "doubleton_rate": 1.0,
+                "n_singletons": 0,
+                "singleton_error": null
+              },
+              "1": {
+                "n": 482,
+                "coverage": 1.0,
+                "mean_set_size": 2.0,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.0,
+                "doubleton_rate": 1.0,
+                "n_singletons": 0,
+                "singleton_error": null
+              }
+            },
+            "guarantee": "None claimed for 2016-to-2017 shift or RUNID-clustered observations."
+          }
+        },
+        "decision": {
+          "n": 2688,
+          "accepted_count": 2408,
+          "coverage": 0.8958333333333334,
+          "review_fraction": 0.10416666666666663,
+          "accepted_error": 0.08014950166112957,
+          "accepted_errors_per_all": 0.07180059523809523,
+          "false_positive_accepted_count": 65,
+          "cost_per_record": {
+            "0.01": 0.0728422619047619,
+            "0.05": 0.07700892857142856,
+            "0.2": 0.09263392857142856,
+            "0.5": 0.12388392857142855
+          },
+          "random_at_matched_coverage_expected_error": 0.11607142857142858,
+          "random_at_matched_coverage_expected_cost": {
+            "0.01": 0.10502232142857143,
+            "0.05": 0.1091889880952381,
+            "0.2": 0.1248139880952381,
+            "0.5": 0.15606398809523808
+          },
+          "weighted_coverage": 0.8988745827356829,
+          "weighted_accepted_error": 0.08100126099856093,
+          "missed_low_rating_accepted_count": 128,
+          "missed_low_rating_fraction_all": 0.047619047619047616
+        },
+        "predict_seconds": 0.010141999984625727
+      }
+    },
+    {
+      "model": "catboost",
+      "seed": 42,
+      "fit": {
+        "algorithm": "CatBoost numeric42",
+        "config": {
+          "iterations": 500,
+          "depth": 5,
+          "learning_rate": 0.05,
+          "l2_leaf_reg": 3,
+          "thread_count": 4
+        },
+        "best_iteration": 314,
+        "device": "cpu",
+        "seed": 42,
+        "fit_seconds": 0.652187400002731,
+        "tune_raw_log_loss": 0.26137888666160464
+      },
+      "evaluation": {
+        "frozen": {
+          "selected_calibrator": "identity",
+          "tune_calibrator_nll": {
+            "identity": 0.26137888666160464,
+            "temperature": 0.2624434019465247,
+            "sigmoid": 0.26661914143434157,
+            "isotonic": 0.41775236624286544
+          },
+          "calibrator_metadata": {
+            "identity": {
+              "method": "identity",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            },
+            "temperature": {
+              "method": "temperature",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12,
+              "temperature": 1.1138662407074849,
+              "log_temperature_bounds": [
+                -5.0,
+                5.0
+              ]
+            },
+            "sigmoid": {
+              "method": "sigmoid",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            },
+            "isotonic": {
+              "method": "isotonic",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            }
+          },
+          "confidence_threshold": 0.6474189556590287,
+          "conformal": {
+            "lac": {
+              "method": "lac",
+              "alpha": 0.1,
+              "quantile": 0.5643365070769988,
+              "n_calibration": 380,
+              "rank": 343,
+              "positive_label": 1,
+              "tie_rule": "inclusive score <= quantile; APS includes the entire tied block"
+            },
+            "aps": {
+              "method": "aps",
+              "alpha": 0.1,
+              "quantile": 1.0,
+              "n_calibration": 380,
+              "rank": 343,
+              "positive_label": 1,
+              "tie_rule": "inclusive score <= quantile; APS includes the entire tied block"
+            }
+          },
+          "preprocessing_fit_scope": "2016 model-fit records only; 2017 excluded"
+        },
+        "raw_metrics": {
+          "roc_auc": 0.9098455551250269,
+          "average_precision": 0.7204250354559669,
+          "log_loss": 0.27450944175321074,
+          "brier": 0.0825522993668202,
+          "ece_15": 0.013183344889757634,
+          "accuracy_at_0_5": 0.8872767857142857
+        },
+        "selected_metrics": {
+          "roc_auc": 0.9098455551250269,
+          "average_precision": 0.7204250354559669,
+          "log_loss": 0.27450944175321074,
+          "brier": 0.0825522993668202,
+          "ece_15": 0.013183344889757634,
+          "accuracy_at_0_5": 0.8872767857142857
+        },
+        "weighted_selected_metrics": {
+          "roc_auc": 0.9115759983601157,
+          "average_precision": 0.7153492040873533,
+          "log_loss": 0.27263705612288874,
+          "brier": 0.08240034545339912,
+          "ece_15": 0.016395267120984283,
+          "accuracy_at_0_5": 0.8873471800587494,
+          "positive_rate": 0.1772069351494179
+        },
+        "all_calibrator_test_metrics": {
+          "identity": {
+            "roc_auc": 0.9098455551250269,
+            "average_precision": 0.7204250354559669,
+            "log_loss": 0.27450944175321074,
+            "brier": 0.0825522993668202,
+            "ece_15": 0.013183344889757634,
+            "accuracy_at_0_5": 0.8872767857142857
+          },
+          "temperature": {
+            "roc_auc": 0.9098455551250269,
+            "average_precision": 0.7204250354559669,
+            "log_loss": 0.27372640440553797,
+            "brier": 0.0824847240301858,
+            "ece_15": 0.014458610368454531,
+            "accuracy_at_0_5": 0.8872767857142857
+          },
+          "sigmoid": {
+            "roc_auc": 0.9098455551250269,
+            "average_precision": 0.7204250354559669,
+            "log_loss": 0.2734874626590749,
+            "brier": 0.08263169390834497,
+            "ece_15": 0.015723825439904447,
+            "accuracy_at_0_5": 0.8876488095238095
+          },
+          "isotonic": {
+            "roc_auc": 0.9065910399024915,
+            "average_precision": 0.6802512136357228,
+            "log_loss": 0.31674904669994525,
+            "brier": 0.0835669202702289,
+            "ece_15": 0.012257608835653846,
+            "accuracy_at_0_5": 0.8869047619047619
+          }
+        },
+        "conformal": {
+          "lac": {
+            "n": 2688,
+            "coverage": 0.9040178571428571,
+            "mean_set_size": 1.0375744047619047,
+            "empty_rate": 0.0,
+            "singleton_rate": 0.9624255952380952,
+            "doubleton_rate": 0.03757440476190476,
+            "n_singletons": 2587,
+            "singleton_error": 0.09972941631233088,
+            "weighted_coverage": 0.905233599343424,
+            "per_class": {
+              "0": {
+                "n": 2206,
+                "coverage": 0.9619220308250227,
+                "mean_set_size": 1.0249320036264733,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.9750679963735267,
+                "doubleton_rate": 0.024932003626473256,
+                "n_singletons": 2151,
+                "singleton_error": 0.03905160390516039
+              },
+              "1": {
+                "n": 482,
+                "coverage": 0.6390041493775933,
+                "mean_set_size": 1.095435684647303,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.9045643153526971,
+                "doubleton_rate": 0.0954356846473029,
+                "n_singletons": 436,
+                "singleton_error": 0.39908256880733944
+              }
+            },
+            "guarantee": "None claimed for 2016-to-2017 shift or RUNID-clustered observations."
+          },
+          "aps": {
+            "n": 2688,
+            "coverage": 1.0,
+            "mean_set_size": 2.0,
+            "empty_rate": 0.0,
+            "singleton_rate": 0.0,
+            "doubleton_rate": 1.0,
+            "n_singletons": 0,
+            "singleton_error": null,
+            "weighted_coverage": 1.0,
+            "per_class": {
+              "0": {
+                "n": 2206,
+                "coverage": 1.0,
+                "mean_set_size": 2.0,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.0,
+                "doubleton_rate": 1.0,
+                "n_singletons": 0,
+                "singleton_error": null
+              },
+              "1": {
+                "n": 482,
+                "coverage": 1.0,
+                "mean_set_size": 2.0,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.0,
+                "doubleton_rate": 1.0,
+                "n_singletons": 0,
+                "singleton_error": null
+              }
+            },
+            "guarantee": "None claimed for 2016-to-2017 shift or RUNID-clustered observations."
+          }
+        },
+        "decision": {
+          "n": 2688,
+          "accepted_count": 2461,
+          "coverage": 0.9155505952380952,
+          "review_fraction": 0.08444940476190477,
+          "accepted_error": 0.08370581064607883,
+          "accepted_errors_per_all": 0.07663690476190477,
+          "false_positive_accepted_count": 64,
+          "cost_per_record": {
+            "0.01": 0.07748139880952382,
+            "0.05": 0.08085937500000001,
+            "0.2": 0.09352678571428572,
+            "0.5": 0.11886160714285715
+          },
+          "random_at_matched_coverage_expected_error": 0.11272321428571429,
+          "random_at_matched_coverage_expected_cost": {
+            "0.01": 0.10404829998405613,
+            "0.05": 0.10742627617453232,
+            "0.2": 0.12009368688881802,
+            "0.5": 0.14542850831738946
+          },
+          "weighted_coverage": 0.9176947206854661,
+          "weighted_accepted_error": 0.08476068023362758,
+          "missed_low_rating_accepted_count": 142,
+          "missed_low_rating_fraction_all": 0.05282738095238095
+        },
+        "predict_seconds": 0.005875500006368384
+      }
+    },
+    {
+      "model": "catboost",
+      "seed": 43,
+      "fit": {
+        "algorithm": "CatBoost numeric42",
+        "config": {
+          "iterations": 500,
+          "depth": 5,
+          "learning_rate": 0.05,
+          "l2_leaf_reg": 3,
+          "thread_count": 4
+        },
+        "best_iteration": 334,
+        "device": "cpu",
+        "seed": 43,
+        "fit_seconds": 0.38604720000876114,
+        "tune_raw_log_loss": 0.260425979320842
+      },
+      "evaluation": {
+        "frozen": {
+          "selected_calibrator": "identity",
+          "tune_calibrator_nll": {
+            "identity": 0.260425979320842,
+            "temperature": 0.26126709101803774,
+            "sigmoid": 0.26434218840132495,
+            "isotonic": 0.41861527057212905
+          },
+          "calibrator_metadata": {
+            "identity": {
+              "method": "identity",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            },
+            "temperature": {
+              "method": "temperature",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12,
+              "temperature": 1.1113478088405235,
+              "log_temperature_bounds": [
+                -5.0,
+                5.0
+              ]
+            },
+            "sigmoid": {
+              "method": "sigmoid",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            },
+            "isotonic": {
+              "method": "isotonic",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            }
+          },
+          "confidence_threshold": 0.6653098652362242,
+          "conformal": {
+            "lac": {
+              "method": "lac",
+              "alpha": 0.1,
+              "quantile": 0.5640373353964909,
+              "n_calibration": 380,
+              "rank": 343,
+              "positive_label": 1,
+              "tie_rule": "inclusive score <= quantile; APS includes the entire tied block"
+            },
+            "aps": {
+              "method": "aps",
+              "alpha": 0.1,
+              "quantile": 1.0,
+              "n_calibration": 380,
+              "rank": 343,
+              "positive_label": 1,
+              "tie_rule": "inclusive score <= quantile; APS includes the entire tied block"
+            }
+          },
+          "preprocessing_fit_scope": "2016 model-fit records only; 2017 excluded"
+        },
+        "raw_metrics": {
+          "roc_auc": 0.9099631145536692,
+          "average_precision": 0.7193855298284083,
+          "log_loss": 0.2753342961798166,
+          "brier": 0.08263143618686651,
+          "ece_15": 0.015726963414993644,
+          "accuracy_at_0_5": 0.8850446428571429
+        },
+        "selected_metrics": {
+          "roc_auc": 0.9099631145536692,
+          "average_precision": 0.7193855298284083,
+          "log_loss": 0.2753342961798166,
+          "brier": 0.08263143618686651,
+          "ece_15": 0.015726963414993644,
+          "accuracy_at_0_5": 0.8850446428571429
+        },
+        "weighted_selected_metrics": {
+          "roc_auc": 0.9124484080135251,
+          "average_precision": 0.7157798923044753,
+          "log_loss": 0.27257671985305953,
+          "brier": 0.08212216923207574,
+          "ece_15": 0.018955886949345045,
+          "accuracy_at_0_5": 0.8860772538302204,
+          "positive_rate": 0.1772069351494179
+        },
+        "all_calibrator_test_metrics": {
+          "identity": {
+            "roc_auc": 0.9099631145536692,
+            "average_precision": 0.7193855298284083,
+            "log_loss": 0.2753342961798166,
+            "brier": 0.08263143618686651,
+            "ece_15": 0.015726963414993644,
+            "accuracy_at_0_5": 0.8850446428571429
+          },
+          "temperature": {
+            "roc_auc": 0.9099631145536692,
+            "average_precision": 0.7193855298284083,
+            "log_loss": 0.27426000970668907,
+            "brier": 0.08253865821854092,
+            "ece_15": 0.015370827783768203,
+            "accuracy_at_0_5": 0.8850446428571429
+          },
+          "sigmoid": {
+            "roc_auc": 0.9099631145536692,
+            "average_precision": 0.7193855298284083,
+            "log_loss": 0.2734906658844108,
+            "brier": 0.08247917782277105,
+            "ece_15": 0.015609895621850082,
+            "accuracy_at_0_5": 0.8887648809523809
+          },
+          "isotonic": {
+            "roc_auc": 0.9072789976789065,
+            "average_precision": 0.6836765070332383,
+            "log_loss": 0.31341859934619104,
+            "brier": 0.08468596439905139,
+            "ece_15": 0.02748336558351621,
+            "accuracy_at_0_5": 0.8887648809523809
+          }
+        },
+        "conformal": {
+          "lac": {
+            "n": 2688,
+            "coverage": 0.9043898809523809,
+            "mean_set_size": 1.0386904761904763,
+            "empty_rate": 0.0,
+            "singleton_rate": 0.9613095238095238,
+            "doubleton_rate": 0.03869047619047619,
+            "n_singletons": 2584,
+            "singleton_error": 0.09945820433436532,
+            "weighted_coverage": 0.9041338655297623,
+            "per_class": {
+              "0": {
+                "n": 2206,
+                "coverage": 0.9623753399818676,
+                "mean_set_size": 1.028105167724388,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.971894832275612,
+                "doubleton_rate": 0.028105167724388033,
+                "n_singletons": 2144,
+                "singleton_error": 0.03871268656716418
+              },
+              "1": {
+                "n": 482,
+                "coverage": 0.6390041493775933,
+                "mean_set_size": 1.0871369294605808,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.9128630705394191,
+                "doubleton_rate": 0.08713692946058091,
+                "n_singletons": 440,
+                "singleton_error": 0.39545454545454545
+              }
+            },
+            "guarantee": "None claimed for 2016-to-2017 shift or RUNID-clustered observations."
+          },
+          "aps": {
+            "n": 2688,
+            "coverage": 1.0,
+            "mean_set_size": 2.0,
+            "empty_rate": 0.0,
+            "singleton_rate": 0.0,
+            "doubleton_rate": 1.0,
+            "n_singletons": 0,
+            "singleton_error": null,
+            "weighted_coverage": 1.0,
+            "per_class": {
+              "0": {
+                "n": 2206,
+                "coverage": 1.0,
+                "mean_set_size": 2.0,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.0,
+                "doubleton_rate": 1.0,
+                "n_singletons": 0,
+                "singleton_error": null
+              },
+              "1": {
+                "n": 482,
+                "coverage": 1.0,
+                "mean_set_size": 2.0,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.0,
+                "doubleton_rate": 1.0,
+                "n_singletons": 0,
+                "singleton_error": null
+              }
+            },
+            "guarantee": "None claimed for 2016-to-2017 shift or RUNID-clustered observations."
+          }
+        },
+        "decision": {
+          "n": 2688,
+          "accepted_count": 2426,
+          "coverage": 0.9025297619047619,
+          "review_fraction": 0.09747023809523814,
+          "accepted_error": 0.07749381698268755,
+          "accepted_errors_per_all": 0.06994047619047619,
+          "false_positive_accepted_count": 57,
+          "cost_per_record": {
+            "0.01": 0.07091517857142857,
+            "0.05": 0.0748139880952381,
+            "0.2": 0.08943452380952382,
+            "0.5": 0.11867559523809526
+          },
+          "random_at_matched_coverage_expected_error": 0.11495535714285714,
+          "random_at_matched_coverage_expected_cost": {
+            "0.01": 0.10472533349277209,
+            "0.05": 0.10862414301658162,
+            "0.2": 0.12324467873086735,
+            "0.5": 0.15248575015943877
+          },
+          "weighted_coverage": 0.9029606870745679,
+          "weighted_accepted_error": 0.07646095557972502,
+          "missed_low_rating_accepted_count": 131,
+          "missed_low_rating_fraction_all": 0.04873511904761905
+        },
+        "predict_seconds": 0.0057413000031374395
+      }
+    },
+    {
+      "model": "catboost",
+      "seed": 44,
+      "fit": {
+        "algorithm": "CatBoost numeric42",
+        "config": {
+          "iterations": 500,
+          "depth": 5,
+          "learning_rate": 0.05,
+          "l2_leaf_reg": 3,
+          "thread_count": 4
+        },
+        "best_iteration": 145,
+        "device": "cpu",
+        "seed": 44,
+        "fit_seconds": 0.2003155999991577,
+        "tune_raw_log_loss": 0.26138251428558135
+      },
+      "evaluation": {
+        "frozen": {
+          "selected_calibrator": "temperature",
+          "tune_calibrator_nll": {
+            "identity": 0.26138251428558135,
+            "temperature": 0.2597879236440077,
+            "sigmoid": 0.26110736473805096,
+            "isotonic": 0.4067906089429067
+          },
+          "calibrator_metadata": {
+            "identity": {
+              "method": "identity",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            },
+            "temperature": {
+              "method": "temperature",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12,
+              "temperature": 0.9173271010668316,
+              "log_temperature_bounds": [
+                -5.0,
+                5.0
+              ]
+            },
+            "sigmoid": {
+              "method": "sigmoid",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            },
+            "isotonic": {
+              "method": "isotonic",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            }
+          },
+          "confidence_threshold": 0.6636833291090924,
+          "conformal": {
+            "lac": {
+              "method": "lac",
+              "alpha": 0.1,
+              "quantile": 0.548953734832437,
+              "n_calibration": 380,
+              "rank": 343,
+              "positive_label": 1,
+              "tie_rule": "inclusive score <= quantile; APS includes the entire tied block"
+            },
+            "aps": {
+              "method": "aps",
+              "alpha": 0.1,
+              "quantile": 1.0,
+              "n_calibration": 380,
+              "rank": 343,
+              "positive_label": 1,
+              "tie_rule": "inclusive score <= quantile; APS includes the entire tied block"
+            }
+          },
+          "preprocessing_fit_scope": "2016 model-fit records only; 2017 excluded"
+        },
+        "raw_metrics": {
+          "roc_auc": 0.914442599022658,
+          "average_precision": 0.7302450146706592,
+          "log_loss": 0.26774042480488136,
+          "brier": 0.08102977123064425,
+          "ece_15": 0.019641337211621306,
+          "accuracy_at_0_5": 0.8839285714285714
+        },
+        "selected_metrics": {
+          "roc_auc": 0.914442599022658,
+          "average_precision": 0.7302450146706592,
+          "log_loss": 0.2670842529437762,
+          "brier": 0.08098382633685991,
+          "ece_15": 0.015311669576748848,
+          "accuracy_at_0_5": 0.8839285714285714
+        },
+        "weighted_selected_metrics": {
+          "roc_auc": 0.9175268358997115,
+          "average_precision": 0.7287826290024607,
+          "log_loss": 0.2627346813345461,
+          "brier": 0.07973508847465305,
+          "ece_15": 0.017784370795645814,
+          "accuracy_at_0_5": 0.8861565599167232,
+          "positive_rate": 0.1772069351494179
+        },
+        "all_calibrator_test_metrics": {
+          "identity": {
+            "roc_auc": 0.914442599022658,
+            "average_precision": 0.7302450146706592,
+            "log_loss": 0.26774042480488136,
+            "brier": 0.08102977123064425,
+            "ece_15": 0.019641337211621306,
+            "accuracy_at_0_5": 0.8839285714285714
+          },
+          "temperature": {
+            "roc_auc": 0.914442599022658,
+            "average_precision": 0.7302450146706592,
+            "log_loss": 0.2670842529437762,
+            "brier": 0.08098382633685991,
+            "ece_15": 0.015311669576748848,
+            "accuracy_at_0_5": 0.8839285714285714
+          },
+          "sigmoid": {
+            "roc_auc": 0.914442599022658,
+            "average_precision": 0.7302450146706592,
+            "log_loss": 0.2670617738604249,
+            "brier": 0.0810131326171386,
+            "ece_15": 0.01656051053418921,
+            "accuracy_at_0_5": 0.8846726190476191
+          },
+          "isotonic": {
+            "roc_auc": 0.9125000470237714,
+            "average_precision": 0.7054091122817069,
+            "log_loss": 0.34329860960536623,
+            "brier": 0.08113234884237248,
+            "ece_15": 0.018541742993706783,
+            "accuracy_at_0_5": 0.8857886904761905
+          }
+        },
+        "conformal": {
+          "lac": {
+            "n": 2688,
+            "coverage": 0.9002976190476191,
+            "mean_set_size": 1.0316220238095237,
+            "empty_rate": 0.0,
+            "singleton_rate": 0.9683779761904762,
+            "doubleton_rate": 0.03162202380952381,
+            "n_singletons": 2603,
+            "singleton_error": 0.10295812524010757,
+            "weighted_coverage": 0.9023601313476686,
+            "per_class": {
+              "0": {
+                "n": 2206,
+                "coverage": 0.9610154125113327,
+                "mean_set_size": 1.0185856754306437,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.9814143245693563,
+                "doubleton_rate": 0.0185856754306437,
+                "n_singletons": 2165,
+                "singleton_error": 0.039722863741339494
+              },
+              "1": {
+                "n": 482,
+                "coverage": 0.6224066390041494,
+                "mean_set_size": 1.0912863070539418,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.9087136929460581,
+                "doubleton_rate": 0.0912863070539419,
+                "n_singletons": 438,
+                "singleton_error": 0.4155251141552511
+              }
+            },
+            "guarantee": "None claimed for 2016-to-2017 shift or RUNID-clustered observations."
+          },
+          "aps": {
+            "n": 2688,
+            "coverage": 1.0,
+            "mean_set_size": 2.0,
+            "empty_rate": 0.0,
+            "singleton_rate": 0.0,
+            "doubleton_rate": 1.0,
+            "n_singletons": 0,
+            "singleton_error": null,
+            "weighted_coverage": 1.0,
+            "per_class": {
+              "0": {
+                "n": 2206,
+                "coverage": 1.0,
+                "mean_set_size": 2.0,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.0,
+                "doubleton_rate": 1.0,
+                "n_singletons": 0,
+                "singleton_error": null
+              },
+              "1": {
+                "n": 482,
+                "coverage": 1.0,
+                "mean_set_size": 2.0,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.0,
+                "doubleton_rate": 1.0,
+                "n_singletons": 0,
+                "singleton_error": null
+              }
+            },
+            "guarantee": "None claimed for 2016-to-2017 shift or RUNID-clustered observations."
+          }
+        },
+        "decision": {
+          "n": 2688,
+          "accepted_count": 2405,
+          "coverage": 0.8947172619047619,
+          "review_fraction": 0.10528273809523814,
+          "accepted_error": 0.07525987525987526,
+          "accepted_errors_per_all": 0.06733630952380952,
+          "false_positive_accepted_count": 48,
+          "cost_per_record": {
+            "0.01": 0.06838913690476191,
+            "0.05": 0.07260044642857143,
+            "0.2": 0.08839285714285715,
+            "0.5": 0.11997767857142859
+          },
+          "random_at_matched_coverage_expected_error": 0.11607142857142858,
+          "random_at_matched_coverage_expected_cost": {
+            "0.01": 0.1049039381377551,
+            "0.05": 0.10911524766156462,
+            "0.2": 0.12490765837585034,
+            "0.5": 0.15649247980442177
+          },
+          "weighted_coverage": 0.896722374309027,
+          "weighted_accepted_error": 0.07430716333877037,
+          "missed_low_rating_accepted_count": 133,
+          "missed_low_rating_fraction_all": 0.049479166666666664
+        },
+        "predict_seconds": 0.005605200014542788
+      }
+    },
+    {
+      "model": "tabm",
+      "seed": 42,
+      "fit": {
+        "seed": 42,
+        "model": "TabM",
+        "is_tabm_dagger": false,
+        "tabm_config": {
+          "n_num_features": 42,
+          "cat_cardinalities": [],
+          "d_out": 1,
+          "num_embeddings": null,
+          "arch_type": "tabm",
+          "n_blocks": 3,
+          "d_block": 128,
+          "k": 8,
+          "dropout": 0.1,
+          "activation": "ReLU",
+          "start_scaling_init": "random-signs"
+        },
+        "versions": {
+          "tabm": "0.0.3",
+          "torch": "2.11.0+cu128",
+          "numpy": "2.5.4",
+          "pandas": "3.0.6",
+          "scikit-learn": "1.9.1",
+          "cuda": "12.8"
+        },
+        "positive_label": 1,
+        "positive_class": "low overall airport rating Q7ALL1..3",
+        "loss": "per_member_BCEWithLogitsLoss",
+        "prediction_aggregation": "mean_sigmoid",
+        "optimizer": {
+          "name": "AdamW",
+          "lr": 0.001,
+          "weight_decay": 0.0001
+        },
+        "best_epoch": 9,
+        "best_validation_log_loss": 0.2742743492126465,
+        "epochs_ran": 24,
+        "epochs_requested": 100,
+        "patience": 15,
+        "batch_size": 128,
+        "validation_log_loss_history": [
+          0.5257957577705383,
+          0.4404831826686859,
+          0.3622259497642517,
+          0.3016628324985504,
+          0.2839401662349701,
+          0.2759525775909424,
+          0.27558934688568115,
+          0.27647027373313904,
+          0.2742743492126465,
+          0.2789895832538605,
+          0.2761860191822052,
+          0.27584201097488403,
+          0.275483638048172,
+          0.27529075741767883,
+          0.27918189764022827,
+          0.2776429355144501,
+          0.2767395079135895,
+          0.2813952565193176,
+          0.27637428045272827,
+          0.2809128165245056,
+          0.2783508002758026,
+          0.28250181674957275,
+          0.2805521488189697,
+          0.28043437004089355
+        ],
+        "fit_seconds": 6.460474399995292,
+        "device": "cuda:0",
+        "device_name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+        "peak_allocated_vram_mb": 23.37109375,
+        "n_train": 1776,
+        "n_valid": 417,
+        "numeric_columns": [
+          "Q7ART",
+          "Q7FOOD",
+          "Q7STORE",
+          "Q7SIGN",
+          "Q7WALKWAYS",
+          "Q7SCREENS",
+          "Q7INFODOWN",
+          "Q7INFOUP",
+          "Q7WIFI",
+          "Q7ROADS",
+          "Q7PARK",
+          "Q7AIRTRAIN",
+          "Q7LTPARKING",
+          "Q7RENTAL",
+          "blank__Q7ART",
+          "not_applicable__Q7ART",
+          "blank__Q7FOOD",
+          "not_applicable__Q7FOOD",
+          "blank__Q7STORE",
+          "not_applicable__Q7STORE",
+          "blank__Q7SIGN",
+          "not_applicable__Q7SIGN",
+          "blank__Q7WALKWAYS",
+          "not_applicable__Q7WALKWAYS",
+          "blank__Q7SCREENS",
+          "not_applicable__Q7SCREENS",
+          "blank__Q7INFODOWN",
+          "not_applicable__Q7INFODOWN",
+          "blank__Q7INFOUP",
+          "not_applicable__Q7INFOUP",
+          "blank__Q7WIFI",
+          "not_applicable__Q7WIFI",
+          "blank__Q7ROADS",
+          "not_applicable__Q7ROADS",
+          "blank__Q7PARK",
+          "not_applicable__Q7PARK",
+          "blank__Q7AIRTRAIN",
+          "not_applicable__Q7AIRTRAIN",
+          "blank__Q7LTPARKING",
+          "not_applicable__Q7LTPARKING",
+          "blank__Q7RENTAL",
+          "not_applicable__Q7RENTAL"
+        ],
+        "categorical_columns": [],
+        "preprocessing_fit_scope": "train_only",
+        "numeric_imputation": "training_median; all-missing training columns use 0",
+        "numeric_scaling": "StandardScaler",
+        "missing_category_index": 0,
+        "unknown_category_index": 1,
+        "tune_raw_log_loss": 0.2742743492126465
+      },
+      "evaluation": {
+        "frozen": {
+          "selected_calibrator": "temperature",
+          "tune_calibrator_nll": {
+            "identity": 0.2742743356444846,
+            "temperature": 0.2741943994162777,
+            "sigmoid": 0.27600471836653406,
+            "isotonic": 0.49912700618488215
+          },
+          "calibrator_metadata": {
+            "identity": {
+              "method": "identity",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            },
+            "temperature": {
+              "method": "temperature",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12,
+              "temperature": 0.9556800536550932,
+              "log_temperature_bounds": [
+                -5.0,
+                5.0
+              ]
+            },
+            "sigmoid": {
+              "method": "sigmoid",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            },
+            "isotonic": {
+              "method": "isotonic",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            }
+          },
+          "confidence_threshold": 0.6378227918870771,
+          "conformal": {
+            "lac": {
+              "method": "lac",
+              "alpha": 0.1,
+              "quantile": 0.589480639444409,
+              "n_calibration": 380,
+              "rank": 343,
+              "positive_label": 1,
+              "tie_rule": "inclusive score <= quantile; APS includes the entire tied block"
+            },
+            "aps": {
+              "method": "aps",
+              "alpha": 0.1,
+              "quantile": 1.0,
+              "n_calibration": 380,
+              "rank": 343,
+              "positive_label": 1,
+              "tie_rule": "inclusive score <= quantile; APS includes the entire tied block"
+            }
+          },
+          "preprocessing_fit_scope": "2016 model-fit records only; 2017 excluded"
+        },
+        "raw_metrics": {
+          "roc_auc": 0.9056397490059175,
+          "average_precision": 0.7181142631680082,
+          "log_loss": 0.2784945979887669,
+          "brier": 0.08363362225917192,
+          "ece_15": 0.02252012851503033,
+          "accuracy_at_0_5": 0.8835565476190477
+        },
+        "selected_metrics": {
+          "roc_auc": 0.9056397490059175,
+          "average_precision": 0.7181142631680082,
+          "log_loss": 0.2786075852628516,
+          "brier": 0.08351232372915655,
+          "ece_15": 0.02365963497011291,
+          "accuracy_at_0_5": 0.8835565476190477
+        },
+        "weighted_selected_metrics": {
+          "roc_auc": 0.9086689217127547,
+          "average_precision": 0.7191333507196971,
+          "log_loss": 0.2739776060470593,
+          "brier": 0.08257224716399555,
+          "ece_15": 0.026408292348674745,
+          "accuracy_at_0_5": 0.8842623559751608,
+          "positive_rate": 0.1772069351494179
+        },
+        "all_calibrator_test_metrics": {
+          "identity": {
+            "roc_auc": 0.9056397490059175,
+            "average_precision": 0.7181142631680082,
+            "log_loss": 0.2784945979887669,
+            "brier": 0.08363362225917192,
+            "ece_15": 0.02252012851503033,
+            "accuracy_at_0_5": 0.8835565476190477
+          },
+          "temperature": {
+            "roc_auc": 0.9056397490059175,
+            "average_precision": 0.7181142631680082,
+            "log_loss": 0.2786075852628516,
+            "brier": 0.08351232372915655,
+            "ece_15": 0.02365963497011291,
+            "accuracy_at_0_5": 0.8835565476190477
+          },
+          "sigmoid": {
+            "roc_auc": 0.9056397490059175,
+            "average_precision": 0.7181142631680082,
+            "log_loss": 0.2771602278420918,
+            "brier": 0.08314873149341137,
+            "ece_15": 0.01965021050924879,
+            "accuracy_at_0_5": 0.8831845238095238
+          },
+          "isotonic": {
+            "roc_auc": 0.9014066690993631,
+            "average_precision": 0.6784764368037532,
+            "log_loss": 0.4046606765820036,
+            "brier": 0.08559891191059024,
+            "ece_15": 0.033534176340196994,
+            "accuracy_at_0_5": 0.8824404761904762
+          }
+        },
+        "conformal": {
+          "lac": {
+            "n": 2688,
+            "coverage": 0.9166666666666666,
+            "mean_set_size": 1.0662202380952381,
+            "empty_rate": 0.0,
+            "singleton_rate": 0.9337797619047619,
+            "doubleton_rate": 0.0662202380952381,
+            "n_singletons": 2510,
+            "singleton_error": 0.08924302788844622,
+            "weighted_coverage": 0.9163118115799015,
+            "per_class": {
+              "0": {
+                "n": 2206,
+                "coverage": 0.9637352674524026,
+                "mean_set_size": 1.043064369900272,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.956935630099728,
+                "doubleton_rate": 0.04306436990027199,
+                "n_singletons": 2111,
+                "singleton_error": 0.037896731406916156
+              },
+              "1": {
+                "n": 482,
+                "coverage": 0.7012448132780082,
+                "mean_set_size": 1.1721991701244814,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.8278008298755186,
+                "doubleton_rate": 0.17219917012448133,
+                "n_singletons": 399,
+                "singleton_error": 0.3609022556390977
+              }
+            },
+            "guarantee": "None claimed for 2016-to-2017 shift or RUNID-clustered observations."
+          },
+          "aps": {
+            "n": 2688,
+            "coverage": 1.0,
+            "mean_set_size": 2.0,
+            "empty_rate": 0.0,
+            "singleton_rate": 0.0,
+            "doubleton_rate": 1.0,
+            "n_singletons": 0,
+            "singleton_error": null,
+            "weighted_coverage": 1.0,
+            "per_class": {
+              "0": {
+                "n": 2206,
+                "coverage": 1.0,
+                "mean_set_size": 2.0,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.0,
+                "doubleton_rate": 1.0,
+                "n_singletons": 0,
+                "singleton_error": null
+              },
+              "1": {
+                "n": 482,
+                "coverage": 1.0,
+                "mean_set_size": 2.0,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.0,
+                "doubleton_rate": 1.0,
+                "n_singletons": 0,
+                "singleton_error": null
+              }
+            },
+            "guarantee": "None claimed for 2016-to-2017 shift or RUNID-clustered observations."
+          }
+        },
+        "decision": {
+          "n": 2688,
+          "accepted_count": 2428,
+          "coverage": 0.9032738095238095,
+          "review_fraction": 0.09672619047619047,
+          "accepted_error": 0.07948929159802307,
+          "accepted_errors_per_all": 0.07180059523809523,
+          "false_positive_accepted_count": 62,
+          "cost_per_record": {
+            "0.01": 0.07276785714285713,
+            "0.05": 0.07663690476190475,
+            "0.2": 0.09114583333333333,
+            "0.5": 0.12016369047619047
+          },
+          "random_at_matched_coverage_expected_error": 0.11644345238095238,
+          "random_at_matched_coverage_expected_cost": {
+            "0.01": 0.10614758273100908,
+            "0.05": 0.1100166303500567,
+            "0.2": 0.12452555892148527,
+            "0.5": 0.1535434160643424
+          },
+          "weighted_coverage": 0.9049899236740035,
+          "weighted_accepted_error": 0.07924924834111337,
+          "missed_low_rating_accepted_count": 131,
+          "missed_low_rating_fraction_all": 0.04873511904761905
+        },
+        "predict_seconds": 0.012951599986990914
+      }
+    },
+    {
+      "model": "tabm",
+      "seed": 43,
+      "fit": {
+        "seed": 43,
+        "model": "TabM",
+        "is_tabm_dagger": false,
+        "tabm_config": {
+          "n_num_features": 42,
+          "cat_cardinalities": [],
+          "d_out": 1,
+          "num_embeddings": null,
+          "arch_type": "tabm",
+          "n_blocks": 3,
+          "d_block": 128,
+          "k": 8,
+          "dropout": 0.1,
+          "activation": "ReLU",
+          "start_scaling_init": "random-signs"
+        },
+        "versions": {
+          "tabm": "0.0.3",
+          "torch": "2.11.0+cu128",
+          "numpy": "2.5.4",
+          "pandas": "3.0.6",
+          "scikit-learn": "1.9.1",
+          "cuda": "12.8"
+        },
+        "positive_label": 1,
+        "positive_class": "low overall airport rating Q7ALL1..3",
+        "loss": "per_member_BCEWithLogitsLoss",
+        "prediction_aggregation": "mean_sigmoid",
+        "optimizer": {
+          "name": "AdamW",
+          "lr": 0.001,
+          "weight_decay": 0.0001
+        },
+        "best_epoch": 8,
+        "best_validation_log_loss": 0.27248772978782654,
+        "epochs_ran": 23,
+        "epochs_requested": 100,
+        "patience": 15,
+        "batch_size": 128,
+        "validation_log_loss_history": [
+          0.5064653158187866,
+          0.42678093910217285,
+          0.3504018187522888,
+          0.29548054933547974,
+          0.2799273431301117,
+          0.2755562663078308,
+          0.2750973105430603,
+          0.27248772978782654,
+          0.2752411961555481,
+          0.2735554575920105,
+          0.27281081676483154,
+          0.2747890055179596,
+          0.27553337812423706,
+          0.27583491802215576,
+          0.27769410610198975,
+          0.2746480405330658,
+          0.2768304646015167,
+          0.2800379693508148,
+          0.27864697575569153,
+          0.28709089756011963,
+          0.2827877402305603,
+          0.2846032381057739,
+          0.28215283155441284
+        ],
+        "fit_seconds": 0.8083706999896094,
+        "device": "cuda:0",
+        "device_name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+        "peak_allocated_vram_mb": 23.37109375,
+        "n_train": 1776,
+        "n_valid": 417,
+        "numeric_columns": [
+          "Q7ART",
+          "Q7FOOD",
+          "Q7STORE",
+          "Q7SIGN",
+          "Q7WALKWAYS",
+          "Q7SCREENS",
+          "Q7INFODOWN",
+          "Q7INFOUP",
+          "Q7WIFI",
+          "Q7ROADS",
+          "Q7PARK",
+          "Q7AIRTRAIN",
+          "Q7LTPARKING",
+          "Q7RENTAL",
+          "blank__Q7ART",
+          "not_applicable__Q7ART",
+          "blank__Q7FOOD",
+          "not_applicable__Q7FOOD",
+          "blank__Q7STORE",
+          "not_applicable__Q7STORE",
+          "blank__Q7SIGN",
+          "not_applicable__Q7SIGN",
+          "blank__Q7WALKWAYS",
+          "not_applicable__Q7WALKWAYS",
+          "blank__Q7SCREENS",
+          "not_applicable__Q7SCREENS",
+          "blank__Q7INFODOWN",
+          "not_applicable__Q7INFODOWN",
+          "blank__Q7INFOUP",
+          "not_applicable__Q7INFOUP",
+          "blank__Q7WIFI",
+          "not_applicable__Q7WIFI",
+          "blank__Q7ROADS",
+          "not_applicable__Q7ROADS",
+          "blank__Q7PARK",
+          "not_applicable__Q7PARK",
+          "blank__Q7AIRTRAIN",
+          "not_applicable__Q7AIRTRAIN",
+          "blank__Q7LTPARKING",
+          "not_applicable__Q7LTPARKING",
+          "blank__Q7RENTAL",
+          "not_applicable__Q7RENTAL"
+        ],
+        "categorical_columns": [],
+        "preprocessing_fit_scope": "train_only",
+        "numeric_imputation": "training_median; all-missing training columns use 0",
+        "numeric_scaling": "StandardScaler",
+        "missing_category_index": 0,
+        "unknown_category_index": 1,
+        "tune_raw_log_loss": 0.27248772978782654
+      },
+      "evaluation": {
+        "frozen": {
+          "selected_calibrator": "temperature",
+          "tune_calibrator_nll": {
+            "identity": 0.2724877271485538,
+            "temperature": 0.27235815987134504,
+            "sigmoid": 0.27393621363136794,
+            "isotonic": 0.569530174986761
+          },
+          "calibrator_metadata": {
+            "identity": {
+              "method": "identity",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            },
+            "temperature": {
+              "method": "temperature",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12,
+              "temperature": 0.9709601580190106,
+              "log_temperature_bounds": [
+                -5.0,
+                5.0
+              ]
+            },
+            "sigmoid": {
+              "method": "sigmoid",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            },
+            "isotonic": {
+              "method": "isotonic",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            }
+          },
+          "confidence_threshold": 0.6468731303227284,
+          "conformal": {
+            "lac": {
+              "method": "lac",
+              "alpha": 0.1,
+              "quantile": 0.557056687394726,
+              "n_calibration": 380,
+              "rank": 343,
+              "positive_label": 1,
+              "tie_rule": "inclusive score <= quantile; APS includes the entire tied block"
+            },
+            "aps": {
+              "method": "aps",
+              "alpha": 0.1,
+              "quantile": 1.0,
+              "n_calibration": 380,
+              "rank": 343,
+              "positive_label": 1,
+              "tie_rule": "inclusive score <= quantile; APS includes the entire tied block"
+            }
+          },
+          "preprocessing_fit_scope": "2016 model-fit records only; 2017 excluded"
+        },
+        "raw_metrics": {
+          "roc_auc": 0.9081799731400217,
+          "average_precision": 0.723635747859361,
+          "log_loss": 0.275241222220137,
+          "brier": 0.08264782387366265,
+          "ece_15": 0.020191786981567497,
+          "accuracy_at_0_5": 0.8854166666666666
+        },
+        "selected_metrics": {
+          "roc_auc": 0.9081799731400217,
+          "average_precision": 0.723635747859361,
+          "log_loss": 0.2752137075159665,
+          "brier": 0.08256492416289873,
+          "ece_15": 0.020219371069027672,
+          "accuracy_at_0_5": 0.8854166666666666
+        },
+        "weighted_selected_metrics": {
+          "roc_auc": 0.9115899852854324,
+          "average_precision": 0.7243533156966692,
+          "log_loss": 0.2700701215507352,
+          "brier": 0.08148504153603084,
+          "ece_15": 0.022690475707091543,
+          "accuracy_at_0_5": 0.8880744245135245,
+          "positive_rate": 0.1772069351494179
+        },
+        "all_calibrator_test_metrics": {
+          "identity": {
+            "roc_auc": 0.9081799731400217,
+            "average_precision": 0.723635747859361,
+            "log_loss": 0.275241222220137,
+            "brier": 0.08264782387366265,
+            "ece_15": 0.020191786981567497,
+            "accuracy_at_0_5": 0.8854166666666666
+          },
+          "temperature": {
+            "roc_auc": 0.9081799731400217,
+            "average_precision": 0.723635747859361,
+            "log_loss": 0.2752137075159665,
+            "brier": 0.08256492416289873,
+            "ece_15": 0.020219371069027672,
+            "accuracy_at_0_5": 0.8854166666666666
+          },
+          "sigmoid": {
+            "roc_auc": 0.9081799731400217,
+            "average_precision": 0.723635747859361,
+            "log_loss": 0.27476172776717156,
+            "brier": 0.08248819160402861,
+            "ece_15": 0.019089302968534252,
+            "accuracy_at_0_5": 0.8854166666666666
+          },
+          "isotonic": {
+            "roc_auc": 0.9041674347216004,
+            "average_precision": 0.6880555206591195,
+            "log_loss": 0.3794330075517395,
+            "brier": 0.08356354865184491,
+            "ece_15": 0.028440177269462335,
+            "accuracy_at_0_5": 0.8854166666666666
+          }
+        },
+        "conformal": {
+          "lac": {
+            "n": 2688,
+            "coverage": 0.9032738095238095,
+            "mean_set_size": 1.0401785714285714,
+            "empty_rate": 0.0,
+            "singleton_rate": 0.9598214285714286,
+            "doubleton_rate": 0.04017857142857143,
+            "n_singletons": 2580,
+            "singleton_error": 0.10077519379844961,
+            "weighted_coverage": 0.9041043793365661,
+            "per_class": {
+              "0": {
+                "n": 2206,
+                "coverage": 0.9587488667271079,
+                "mean_set_size": 1.026745240253853,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.9732547597461468,
+                "doubleton_rate": 0.02674524025385313,
+                "n_singletons": 2147,
+                "singleton_error": 0.0423847228691197
+              },
+              "1": {
+                "n": 482,
+                "coverage": 0.6493775933609959,
+                "mean_set_size": 1.1016597510373445,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.8983402489626556,
+                "doubleton_rate": 0.1016597510373444,
+                "n_singletons": 433,
+                "singleton_error": 0.3903002309468822
+              }
+            },
+            "guarantee": "None claimed for 2016-to-2017 shift or RUNID-clustered observations."
+          },
+          "aps": {
+            "n": 2688,
+            "coverage": 1.0,
+            "mean_set_size": 2.0,
+            "empty_rate": 0.0,
+            "singleton_rate": 0.0,
+            "doubleton_rate": 1.0,
+            "n_singletons": 0,
+            "singleton_error": null,
+            "weighted_coverage": 1.0,
+            "per_class": {
+              "0": {
+                "n": 2206,
+                "coverage": 1.0,
+                "mean_set_size": 2.0,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.0,
+                "doubleton_rate": 1.0,
+                "n_singletons": 0,
+                "singleton_error": null
+              },
+              "1": {
+                "n": 482,
+                "coverage": 1.0,
+                "mean_set_size": 2.0,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.0,
+                "doubleton_rate": 1.0,
+                "n_singletons": 0,
+                "singleton_error": null
+              }
+            },
+            "guarantee": "None claimed for 2016-to-2017 shift or RUNID-clustered observations."
+          }
+        },
+        "decision": {
+          "n": 2688,
+          "accepted_count": 2401,
+          "coverage": 0.8932291666666666,
+          "review_fraction": 0.10677083333333337,
+          "accepted_error": 0.07871720116618076,
+          "accepted_errors_per_all": 0.0703125,
+          "false_positive_accepted_count": 53,
+          "cost_per_record": {
+            "0.01": 0.07138020833333333,
+            "0.05": 0.07565104166666667,
+            "0.2": 0.09166666666666667,
+            "0.5": 0.12369791666666669
+          },
+          "random_at_matched_coverage_expected_error": 0.11458333333333333,
+          "random_at_matched_coverage_expected_cost": {
+            "0.01": 0.10341688368055554,
+            "0.05": 0.10768771701388888,
+            "0.2": 0.12370334201388888,
+            "0.5": 0.1557345920138889
+          },
+          "weighted_coverage": 0.8978275491370467,
+          "weighted_accepted_error": 0.0791893461048542,
+          "missed_low_rating_accepted_count": 136,
+          "missed_low_rating_fraction_all": 0.050595238095238096
+        },
+        "predict_seconds": 0.012718700018012896
+      }
+    },
+    {
+      "model": "tabm",
+      "seed": 44,
+      "fit": {
+        "seed": 44,
+        "model": "TabM",
+        "is_tabm_dagger": false,
+        "tabm_config": {
+          "n_num_features": 42,
+          "cat_cardinalities": [],
+          "d_out": 1,
+          "num_embeddings": null,
+          "arch_type": "tabm",
+          "n_blocks": 3,
+          "d_block": 128,
+          "k": 8,
+          "dropout": 0.1,
+          "activation": "ReLU",
+          "start_scaling_init": "random-signs"
+        },
+        "versions": {
+          "tabm": "0.0.3",
+          "torch": "2.11.0+cu128",
+          "numpy": "2.5.4",
+          "pandas": "3.0.6",
+          "scikit-learn": "1.9.1",
+          "cuda": "12.8"
+        },
+        "positive_label": 1,
+        "positive_class": "low overall airport rating Q7ALL1..3",
+        "loss": "per_member_BCEWithLogitsLoss",
+        "prediction_aggregation": "mean_sigmoid",
+        "optimizer": {
+          "name": "AdamW",
+          "lr": 0.001,
+          "weight_decay": 0.0001
+        },
+        "best_epoch": 12,
+        "best_validation_log_loss": 0.2766999900341034,
+        "epochs_ran": 27,
+        "epochs_requested": 100,
+        "patience": 15,
+        "batch_size": 128,
+        "validation_log_loss_history": [
+          0.522655189037323,
+          0.4320604205131531,
+          0.3526903986930847,
+          0.3062779903411865,
+          0.2927028238773346,
+          0.29026859998703003,
+          0.2819690704345703,
+          0.27925971150398254,
+          0.27842655777931213,
+          0.27920427918434143,
+          0.27788621187210083,
+          0.2766999900341034,
+          0.27873530983924866,
+          0.27945178747177124,
+          0.28089818358421326,
+          0.28310123085975647,
+          0.2775052785873413,
+          0.277343213558197,
+          0.281144380569458,
+          0.2806493639945984,
+          0.2823486626148224,
+          0.2847951650619507,
+          0.2800581455230713,
+          0.28404590487480164,
+          0.2827441394329071,
+          0.28244978189468384,
+          0.2852550745010376
+        ],
+        "fit_seconds": 0.9520361000031698,
+        "device": "cuda:0",
+        "device_name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+        "peak_allocated_vram_mb": 23.37109375,
+        "n_train": 1776,
+        "n_valid": 417,
+        "numeric_columns": [
+          "Q7ART",
+          "Q7FOOD",
+          "Q7STORE",
+          "Q7SIGN",
+          "Q7WALKWAYS",
+          "Q7SCREENS",
+          "Q7INFODOWN",
+          "Q7INFOUP",
+          "Q7WIFI",
+          "Q7ROADS",
+          "Q7PARK",
+          "Q7AIRTRAIN",
+          "Q7LTPARKING",
+          "Q7RENTAL",
+          "blank__Q7ART",
+          "not_applicable__Q7ART",
+          "blank__Q7FOOD",
+          "not_applicable__Q7FOOD",
+          "blank__Q7STORE",
+          "not_applicable__Q7STORE",
+          "blank__Q7SIGN",
+          "not_applicable__Q7SIGN",
+          "blank__Q7WALKWAYS",
+          "not_applicable__Q7WALKWAYS",
+          "blank__Q7SCREENS",
+          "not_applicable__Q7SCREENS",
+          "blank__Q7INFODOWN",
+          "not_applicable__Q7INFODOWN",
+          "blank__Q7INFOUP",
+          "not_applicable__Q7INFOUP",
+          "blank__Q7WIFI",
+          "not_applicable__Q7WIFI",
+          "blank__Q7ROADS",
+          "not_applicable__Q7ROADS",
+          "blank__Q7PARK",
+          "not_applicable__Q7PARK",
+          "blank__Q7AIRTRAIN",
+          "not_applicable__Q7AIRTRAIN",
+          "blank__Q7LTPARKING",
+          "not_applicable__Q7LTPARKING",
+          "blank__Q7RENTAL",
+          "not_applicable__Q7RENTAL"
+        ],
+        "categorical_columns": [],
+        "preprocessing_fit_scope": "train_only",
+        "numeric_imputation": "training_median; all-missing training columns use 0",
+        "numeric_scaling": "StandardScaler",
+        "missing_category_index": 0,
+        "unknown_category_index": 1,
+        "tune_raw_log_loss": 0.2766999900341034
+      },
+      "evaluation": {
+        "frozen": {
+          "selected_calibrator": "identity",
+          "tune_calibrator_nll": {
+            "identity": 0.27669998966816184,
+            "temperature": 0.27694321407453437,
+            "sigmoid": 0.27895069334351147,
+            "isotonic": 0.5747551668768395
+          },
+          "calibrator_metadata": {
+            "identity": {
+              "method": "identity",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            },
+            "temperature": {
+              "method": "temperature",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12,
+              "temperature": 0.9680016970784475,
+              "log_temperature_bounds": [
+                -5.0,
+                5.0
+              ]
+            },
+            "sigmoid": {
+              "method": "sigmoid",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            },
+            "isotonic": {
+              "method": "isotonic",
+              "n_calibration": 346,
+              "positive_label": 1,
+              "logit_clip_epsilon": 1e-12
+            }
+          },
+          "confidence_threshold": 0.6452006101608276,
+          "conformal": {
+            "lac": {
+              "method": "lac",
+              "alpha": 0.1,
+              "quantile": 0.5907347798347473,
+              "n_calibration": 380,
+              "rank": 343,
+              "positive_label": 1,
+              "tie_rule": "inclusive score <= quantile; APS includes the entire tied block"
+            },
+            "aps": {
+              "method": "aps",
+              "alpha": 0.1,
+              "quantile": 1.0,
+              "n_calibration": 380,
+              "rank": 343,
+              "positive_label": 1,
+              "tie_rule": "inclusive score <= quantile; APS includes the entire tied block"
+            }
+          },
+          "preprocessing_fit_scope": "2016 model-fit records only; 2017 excluded"
+        },
+        "raw_metrics": {
+          "roc_auc": 0.9072075215462921,
+          "average_precision": 0.7190003384253789,
+          "log_loss": 0.2796480161981516,
+          "brier": 0.08437099510568091,
+          "ece_15": 0.027464449278736106,
+          "accuracy_at_0_5": 0.8824404761904762
+        },
+        "selected_metrics": {
+          "roc_auc": 0.9072075215462921,
+          "average_precision": 0.7190003384253789,
+          "log_loss": 0.2796480161981516,
+          "brier": 0.08437099510568091,
+          "ece_15": 0.027464449278736106,
+          "accuracy_at_0_5": 0.8824404761904762
+        },
+        "weighted_selected_metrics": {
+          "roc_auc": 0.9089602258119538,
+          "average_precision": 0.7179030763044817,
+          "log_loss": 0.2772038278529759,
+          "brier": 0.0840641266035759,
+          "ece_15": 0.03223986885879338,
+          "accuracy_at_0_5": 0.882694649077313,
+          "positive_rate": 0.1772069351494179
+        },
+        "all_calibrator_test_metrics": {
+          "identity": {
+            "roc_auc": 0.9072075215462921,
+            "average_precision": 0.7190003384253789,
+            "log_loss": 0.2796480161981516,
+            "brier": 0.08437099510568091,
+            "ece_15": 0.027464449278736106,
+            "accuracy_at_0_5": 0.8824404761904762
+          },
+          "temperature": {
+            "roc_auc": 0.9072075215462921,
+            "average_precision": 0.7190003384253789,
+            "log_loss": 0.27997099825444716,
+            "brier": 0.08436194584536776,
+            "ece_15": 0.029828422059816322,
+            "accuracy_at_0_5": 0.8824404761904762
+          },
+          "sigmoid": {
+            "roc_auc": 0.9072075215462921,
+            "average_precision": 0.7190003384253789,
+            "log_loss": 0.27610623275320667,
+            "brier": 0.08309266045045555,
+            "ece_15": 0.015936344254499208,
+            "accuracy_at_0_5": 0.8843005952380952
+          },
+          "isotonic": {
+            "roc_auc": 0.8976165531199332,
+            "average_precision": 0.6626067400189796,
+            "log_loss": 0.3917066070721805,
+            "brier": 0.08744981935865091,
+            "ece_15": 0.025299049062684147,
+            "accuracy_at_0_5": 0.8835565476190477
+          }
+        },
+        "conformal": {
+          "lac": {
+            "n": 2688,
+            "coverage": 0.9103422619047619,
+            "mean_set_size": 1.0628720238095237,
+            "empty_rate": 0.0,
+            "singleton_rate": 0.9371279761904762,
+            "doubleton_rate": 0.06287202380952381,
+            "n_singletons": 2519,
+            "singleton_error": 0.09567288606589916,
+            "weighted_coverage": 0.9084036589166554,
+            "per_class": {
+              "0": {
+                "n": 2206,
+                "coverage": 0.956029011786038,
+                "mean_set_size": 1.043517679057117,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.956482320942883,
+                "doubleton_rate": 0.043517679057116954,
+                "n_singletons": 2110,
+                "singleton_error": 0.04597156398104266
+              },
+              "1": {
+                "n": 482,
+                "coverage": 0.7012448132780082,
+                "mean_set_size": 1.1514522821576763,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.8485477178423236,
+                "doubleton_rate": 0.15145228215767634,
+                "n_singletons": 409,
+                "singleton_error": 0.35207823960880197
+              }
+            },
+            "guarantee": "None claimed for 2016-to-2017 shift or RUNID-clustered observations."
+          },
+          "aps": {
+            "n": 2688,
+            "coverage": 1.0,
+            "mean_set_size": 2.0,
+            "empty_rate": 0.0,
+            "singleton_rate": 0.0,
+            "doubleton_rate": 1.0,
+            "n_singletons": 0,
+            "singleton_error": null,
+            "weighted_coverage": 1.0,
+            "per_class": {
+              "0": {
+                "n": 2206,
+                "coverage": 1.0,
+                "mean_set_size": 2.0,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.0,
+                "doubleton_rate": 1.0,
+                "n_singletons": 0,
+                "singleton_error": null
+              },
+              "1": {
+                "n": 482,
+                "coverage": 1.0,
+                "mean_set_size": 2.0,
+                "empty_rate": 0.0,
+                "singleton_rate": 0.0,
+                "doubleton_rate": 1.0,
+                "n_singletons": 0,
+                "singleton_error": null
+              }
+            },
+            "guarantee": "None claimed for 2016-to-2017 shift or RUNID-clustered observations."
+          }
+        },
+        "decision": {
+          "n": 2688,
+          "accepted_count": 2409,
+          "coverage": 0.8962053571428571,
+          "review_fraction": 0.1037946428571429,
+          "accepted_error": 0.08177667081776671,
+          "accepted_errors_per_all": 0.07328869047619048,
+          "false_positive_accepted_count": 73,
+          "cost_per_record": {
+            "0.01": 0.0743266369047619,
+            "0.05": 0.07847842261904762,
+            "0.2": 0.09404761904761906,
+            "0.5": 0.12518601190476192
+          },
+          "random_at_matched_coverage_expected_error": 0.11755952380952381,
+          "random_at_matched_coverage_expected_cost": {
+            "0.01": 0.10639542144982993,
+            "0.05": 0.11054720716411565,
+            "0.2": 0.12611640359268708,
+            "0.5": 0.15725479644982995
+          },
+          "weighted_coverage": 0.8977077562331484,
+          "weighted_accepted_error": 0.08353872789015812,
+          "missed_low_rating_accepted_count": 124,
+          "missed_low_rating_fraction_all": 0.046130952380952384
+        },
+        "predict_seconds": 0.012779999990016222
+      }
+    }
+  ],
+  "aggregate": [
+    {
+      "model": "logistic",
+      "n_seeds": 3,
+      "roc_auc_mean": 0.9055071419704088,
+      "roc_auc_seed_std": 0.0,
+      "average_precision_mean": 0.7093785461730562,
+      "average_precision_seed_std": 0.0,
+      "log_loss_mean": 0.2858124729023556,
+      "log_loss_seed_std": 0.0,
+      "brier_mean": 0.08449323814004278,
+      "brier_seed_std": 0.0,
+      "ece_15_mean": 0.026628735903052096,
+      "ece_15_seed_std": 0.0,
+      "accuracy_at_0_5_mean": 0.8839285714285715,
+      "accuracy_at_0_5_seed_std": 1.3597399555105182e-16,
+      "weighted_roc_auc_mean": 0.908184366114349,
+      "weighted_log_loss_mean": 0.28221926361472127,
+      "weighted_brier_mean": 0.0839360063058487,
+      "coverage_mean": 0.8958333333333334,
+      "accepted_error_mean": 0.08014950166112957,
+      "lac_coverage_mean": 0.9051339285714285,
+      "cluster_intervals": {
+        "log_loss": {
+          "mean": 0.2858124729023556,
+          "ci95": [
+            0.2616732299783185,
+            0.3099875026505004
+          ],
+          "resamples": 500,
+          "clusters": 212,
+          "scope": "RUNID cluster bootstrap conditional on fitted models/observed year; not official survey-design inference."
+        },
+        "log_loss_weighted": {
+          "mean": 0.28221926361472127,
+          "ci95": [
+            0.25526529061863357,
+            0.31050634879444017
+          ],
+          "resamples": 500,
+          "clusters": 212,
+          "scope": "RUNID cluster bootstrap conditional on fitted models/observed year; not official survey-design inference."
+        },
+        "brier": {
+          "mean": 0.08449323814004277,
+          "ci95": [
+            0.07708335147573381,
+            0.09153701891824313
+          ],
+          "resamples": 500,
+          "clusters": 212,
+          "scope": "RUNID cluster bootstrap conditional on fitted models/observed year; not official survey-design inference."
+        },
+        "brier_weighted": {
+          "mean": 0.08393600630584871,
+          "ci95": [
+            0.07537834428982226,
+            0.09243642977108327
+          ],
+          "resamples": 500,
+          "clusters": 212,
+          "scope": "RUNID cluster bootstrap conditional on fitted models/observed year; not official survey-design inference."
+        }
+      }
+    },
+    {
+      "model": "catboost",
+      "n_seeds": 3,
+      "roc_auc_mean": 0.911417089567118,
+      "roc_auc_seed_std": 0.00262082728427249,
+      "average_precision_mean": 0.7233518599850116,
+      "average_precision_seed_std": 0.005992230730506931,
+      "log_loss_mean": 0.27230933029226784,
+      "log_loss_seed_std": 0.004543805803460706,
+      "brier_mean": 0.08205585396351554,
+      "brier_seed_std": 0.0009292459756740601,
+      "ece_15_mean": 0.014740659293833376,
+      "ece_15_seed_std": 0.0013645652633265145,
+      "accuracy_at_0_5_mean": 0.8854166666666666,
+      "accuracy_at_0_5_seed_std": 0.0017048272674686903,
+      "weighted_roc_auc_mean": 0.9138504140911174,
+      "weighted_log_loss_mean": 0.2693161524368315,
+      "weighted_brier_mean": 0.08141920105337597,
+      "coverage_mean": 0.904265873015873,
+      "accepted_error_mean": 0.07881983429621388,
+      "lac_coverage_mean": 0.9029017857142857,
+      "cluster_intervals": {
+        "log_loss": {
+          "mean": 0.27230933029226784,
+          "ci95": [
+            0.25108258694808405,
+            0.29395465703822987
+          ],
+          "resamples": 500,
+          "clusters": 212,
+          "scope": "RUNID cluster bootstrap conditional on fitted models/observed year; not official survey-design inference."
+        },
+        "log_loss_weighted": {
+          "mean": 0.26931615243683144,
+          "ci95": [
+            0.2455401774966666,
+            0.2944427688450988
+          ],
+          "resamples": 500,
+          "clusters": 212,
+          "scope": "RUNID cluster bootstrap conditional on fitted models/observed year; not official survey-design inference."
+        },
+        "brier": {
+          "mean": 0.08205585396351553,
+          "ci95": [
+            0.07512802631127385,
+            0.08884102160556162
+          ],
+          "resamples": 500,
+          "clusters": 212,
+          "scope": "RUNID cluster bootstrap conditional on fitted models/observed year; not official survey-design inference."
+        },
+        "brier_weighted": {
+          "mean": 0.08141920105337597,
+          "ci95": [
+            0.07384419386246302,
+            0.08978857189528798
+          ],
+          "resamples": 500,
+          "clusters": 212,
+          "scope": "RUNID cluster bootstrap conditional on fitted models/observed year; not official survey-design inference."
+        }
+      }
+    },
+    {
+      "model": "tabm",
+      "n_seeds": 3,
+      "roc_auc_mean": 0.9070090812307438,
+      "roc_auc_seed_std": 0.0012816858359198774,
+      "average_precision_mean": 0.7202501164842493,
+      "average_precision_seed_std": 0.0029653258162529845,
+      "log_loss_mean": 0.27782310299232327,
+      "log_loss_seed_std": 0.002318907651633742,
+      "brier_mean": 0.08348274766591207,
+      "brier_seed_std": 0.0009033986496715103,
+      "ece_15_mean": 0.02378115177262556,
+      "ece_15_seed_std": 0.0036240673719134505,
+      "accuracy_at_0_5_mean": 0.8838045634920636,
+      "accuracy_at_0_5_seed_std": 0.0015035163260146383,
+      "weighted_roc_auc_mean": 0.9097397109367137,
+      "weighted_log_loss_mean": 0.2737505184835901,
+      "weighted_brier_mean": 0.0827071384345341,
+      "coverage_mean": 0.8975694444444445,
+      "accepted_error_mean": 0.07999438786065685,
+      "lac_coverage_mean": 0.910094246031746,
+      "cluster_intervals": {
+        "log_loss": {
+          "mean": 0.27782310299232327,
+          "ci95": [
+            0.25663467359415654,
+            0.2999793024529498
+          ],
+          "resamples": 500,
+          "clusters": 212,
+          "scope": "RUNID cluster bootstrap conditional on fitted models/observed year; not official survey-design inference."
+        },
+        "log_loss_weighted": {
+          "mean": 0.27375051848359017,
+          "ci95": [
+            0.24950430959160957,
+            0.29880870214757954
+          ],
+          "resamples": 500,
+          "clusters": 212,
+          "scope": "RUNID cluster bootstrap conditional on fitted models/observed year; not official survey-design inference."
+        },
+        "brier": {
+          "mean": 0.08348274766591207,
+          "ci95": [
+            0.07637069296433306,
+            0.09006272953914612
+          ],
+          "resamples": 500,
+          "clusters": 212,
+          "scope": "RUNID cluster bootstrap conditional on fitted models/observed year; not official survey-design inference."
+        },
+        "brier_weighted": {
+          "mean": 0.0827071384345341,
+          "ci95": [
+            0.07515146278048397,
+            0.09094912584904655
+          ],
+          "resamples": 500,
+          "clusters": 212,
+          "scope": "RUNID cluster bootstrap conditional on fitted models/observed year; not official survey-design inference."
+        }
+      }
+    }
+  ],
+  "finished_at_utc": "2026-12-03T08:13:32.762733+00:00",
+  "verification": {
+    "passed": true,
+    "scalar_and_identity_checks": 449,
+    "scope": "Reloaded official source hashes, row IDs, RUNID partitions, weights, predictions, metrics, decision masks, conformal quantiles, per-class coverage and aggregate arithmetic; regenerated cluster intervals.",
+    "limitations": "Internal consistency only; not a claim of source-independent respondents or future-year guarantees."
+  },
+  "raw_summary_sha256": "b7c6d3f99ee2a9e71994d662cd7f1089c7a7a8525bf7cb9e195d4a8e60d5adcd",
+  "notes": [
+    "Airport overall rating task. Q7ALL<=3 is a research threshold, not an official dissatisfaction category.",
+    "Each seed uses the same2016 partition and2017 annual test; logistic regression is deterministic and its repeated seed runs are identical.",
+    "Weights are used for secondary evaluation, not training. Codebook does not provide a complete survey-design variance specification.",
+    "90% marginal coverage cannot imply90% coverage for the low-rating class. APS variant may be wholly uninformative.",
+    "Tuning log_loss uses sklearn endpoint clipping; displayed reporting NLL clips p to1e-12. Chosen calibrators in this run are identity/temperature, not isotonic.",
+    "Only two old annual surveys, not prospective business performance; no intervention, causality or universal model ranking."
+  ]
+}

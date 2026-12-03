@@ -51,7 +51,37 @@ Always read coverage alongside conditional accepted error. If no records are acc
 accepted error is NA, not zero. Costs assume perfect human review and are not currency or
 measured staffing costs.
 
-## 4. Tests
+## 4. Official annual SFO surveys
+
+This is a separate airport-rating task, not a direct external score for the old airline model.
+The source downloader validates official metadata, file schemas and pinned historical CSV hashes.
+
+```bash
+python -m airline_satisfaction.research.cli fetch-sfo --out data/external/sfo
+python -m airline_satisfaction.research.cli fetch-sfo --offline --out data/external/sfo
+python -m airline_satisfaction.research.cli sfo-study --out artifacts/my_sfo_run
+python -m airline_satisfaction.research.cli sfo-report --run artifacts/my_sfo_run --out reports/my_sfo_report
+```
+
+If your network requires it, pass your own --proxy URL explicitly to fetch-sfo. The tool never
+starts a proxy, changes system settings, or stores that address. An endpoint failure is not
+proof the official data are universally unavailable. See [source details](../research/sfo_transfer/README.md).
+A source version/hash change requires audit, not disabling checks to force a run.
+
+## 5. Synthetic mechanism data
+
+```bash
+python -m airline_satisfaction.research.cli synthetic-suite --out artifacts/my_synthetic_suite
+python -m airline_satisfaction.research.synthetic --rows 5000 --seed 42 --regime shifted --missingness MNAR --rate 0.3 --out artifacts/my_mnar
+```
+
+These are fictional mathematical data, not a source-data-trained generator or real passengers.
+The suite exports9,500 unique simulation IDs in18,500 rows, because test missingness variants
+are paired. All rows/manifests are explicitly marked synthetic; true_probability, identifiers,
+provenance and target must be excluded from model inputs. Use only feature_columns.
+The SFO annual test contains no synthetic data. [Generator details](../research/synthetic_mechanisms/README.md).
+
+## 6. Tests
 
 ```bash
 python -m pytest -q
@@ -66,5 +96,7 @@ small synthetic tests; no large dataset is put into CI.
 
 The airline-satisfaction CLI, api.main, Dockerfile and artifacts/model remain the archived
 competition demo. Their positive label is satisfied=1 and they use 21 raw predictors.
-Research uses neutral OR dissatisfied=1 and the original 22 predictors. Do not mix models,
-calibrators, input contracts or claims between them. See [legacy notes](legacy/INDEX.md).
+The first research track uses neutral OR dissatisfied=1 with22 source predictors. The official
+SFO track instead uses low overall airport rating=1 and42 encoded Q7 fields. Synthetic records
+have their own explicit mechanism. Do not mix models, calibrators, input contracts or claims
+between these tasks. See [legacy notes](legacy/INDEX.md).

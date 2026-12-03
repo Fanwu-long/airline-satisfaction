@@ -1,6 +1,6 @@
 PYTHON ?= python
 
-.PHONY: help research-install quality-demo study study-smoke study-report test lint format install data train stack export figures demo api smoke clean
+.PHONY: help research-install quality-demo study study-smoke study-report sfo-data sfo-study sfo-report synthetic-data test lint format install data train stack export figures demo api smoke clean
 
 help:
 	@echo "Independent research: make research-install, quality-demo, study, study-report"
@@ -20,6 +20,18 @@ study-smoke:
 
 study-report:
 	$(PYTHON) -m airline_satisfaction.research.cli report
+
+sfo-data:
+	$(PYTHON) -m airline_satisfaction.research.cli fetch-sfo
+
+sfo-study:
+	$(PYTHON) -m airline_satisfaction.research.cli sfo-study
+
+sfo-report:
+	$(PYTHON) -m airline_satisfaction.research.cli sfo-report
+
+synthetic-data:
+	$(PYTHON) -m airline_satisfaction.research.cli synthetic-suite
 
 test:
 	$(PYTHON) -m pytest -q

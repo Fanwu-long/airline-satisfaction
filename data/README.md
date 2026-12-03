@@ -28,11 +28,28 @@ never loads it, but new same-source splits cannot be described as historically u
 external validation. Exact duplicate audits do not prove absence of near duplicates or
 collection dependence.
 
-## External candidate
+## Official annual survey track — acquired
 
-Official SFO annual airport surveys have catalogue metadata, with PDDL1.0 declared there;
-sampled API access did not succeed in this environment. Airport experience is not the same
-construct as airline satisfaction. See [access audit](../research/experience_reliability/EXTERNAL_DATA_AUDIT.md).
+The official SFO2016/2017 CSVs, metadata and matching PDF codebooks have been downloaded
+from DataSF and verified:3,087 and2,831 records, respectively. Data-set metadata declares
+PDDL1.0, not CC0; attachments retain their applicable terms. Sources and hashes are in
+[the manifest](../research/sfo_transfer/source_manifest.json). Raw files remain in ignored
+data/external/sfo. A proxy was needed for the recorded download; the downloader accepts
+an explicit optional proxy and never starts one itself.
+
+Airport experience is a different construct from airline satisfaction. A separate
+[2016-to-2017 task](../research/sfo_transfer/README.md) uses low Q7ALL overall ratings and
+14 common component questions. It is not an external score for the prior airline model.
+[The audit history](../research/experience_reliability/EXTERNAL_DATA_AUDIT.md) preserves both
+failed direct requests and the later successful official download.
+
+## Mechanistic synthetic track — explicitly fictional
+
+A separate [synthetic suite](../research/synthetic_mechanisms/README.md) contains9,500 unique
+fictional observations in18,500 rows including paired mask versions. It uses no source
+survey or learned generator. Reference/shifted mechanisms and MCAR/MAR/MNAR missingness are
+explicit and reproducible. Oracle probabilities and provenance columns are never inputs.
+This track is for mechanism tests, not real passenger evidence or external validation.
 
 ## Legacy data
 

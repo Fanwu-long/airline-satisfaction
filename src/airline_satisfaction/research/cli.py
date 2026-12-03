@@ -93,6 +93,27 @@ def main() -> None:
     report.add_argument(
         "--out", type=Path, default=Path("research/experience_reliability/controlled_results")
     )
+    fetch = sub.add_parser("fetch-sfo", help="Download or validate official SFO annual surveys")
+    fetch.add_argument("--out", type=Path, default=Path("data/external/sfo"))
+    fetch.add_argument("--proxy", help="Optional user-configured proxy; not stored in the manifest")
+    fetch.add_argument("--offline", action="store_true")
+    transfer = sub.add_parser(
+        "sfo-study", help="Train on 2016 SFO and evaluate the separate 2017 airport task"
+    )
+    transfer.add_argument(
+        "--config", type=Path, default=Path("research/sfo_transfer/protocol.json")
+    )
+    transfer.add_argument("--out", type=Path, default=Path("artifacts/sfo_transfer_v1"))
+    sfo_report = sub.add_parser(
+        "sfo-report", help="Verify annual source identities and export SFO metrics"
+    )
+    sfo_report.add_argument("--run", type=Path, default=Path("artifacts/sfo_transfer_v1"))
+    sfo_report.add_argument("--out", type=Path, default=Path("research/sfo_transfer/results"))
+    synthetic = sub.add_parser(
+        "synthetic-suite",
+        help="Create explicitly fictional mechanism data; not external validation",
+    )
+    synthetic.add_argument("--out", type=Path, default=Path("artifacts/synthetic_suite_v1"))
     args = parser.parse_args()
     if args.command == "inspect-quality":
         result = inspect_quality(pd.read_csv(args.input), args.max_missing)
@@ -105,10 +126,27 @@ def main() -> None:
         from .controlled import run
 
         run(args.config, args.out, args.smoke)
-    else:
+    elif args.command == "report":
         from .controlled_report import build_report
 
         build_report(args.run, args.out)
+    elif args.command == "fetch-sfo":
+        from .sfo_sources import fetch_and_audit
+
+        summary = fetch_and_audit(args.out, proxy=args.proxy, offline=args.offline)
+        print(json.dumps(summary, indent=2))
+    elif args.command == "sfo-study":
+        from .sfo_run import run
+
+        run(args.config, args.out)
+    elif args.command == "sfo-report":
+        from .sfo_report import build_report
+
+        build_report(args.run, args.out)
+    else:
+        from .synthetic_suite import build_suite
+
+        print(json.dumps(build_suite(args.out), indent=2))
 
 
 if __name__ == "__main__":

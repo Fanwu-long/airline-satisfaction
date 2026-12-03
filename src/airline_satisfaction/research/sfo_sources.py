@@ -26,6 +26,13 @@ SOURCES = {
     "codebook_2017.pdf": "https://data.sf.gov/download/gzw8-ycea/application/pdf",
 }
 DATASET_IDS = {2016: "t3vr-buhp", 2017: "nnh5-5rwz"}
+# Historical data/codebooks are pinned; live metadata may change independently.
+EXPECTED_ASSET_SHA256 = {
+    "survey_2016.csv": "731ea430d8ab64c0e1cced851b629f7a2e15b0ed0f5a51632b3947ac8fa19f8c",
+    "survey_2017.csv": "171423b74247f1c0144a93104ef19265975be6a78c6665a7319d8efbc7d1493e",
+    "codebook_2016.pdf": "faddebdab5bdec6c75e2c736b501bfb92f17a10a74269050ea2fd563c09aa945",
+    "codebook_2017.pdf": "7ba89ece6c7126600c69538a39cdc6bf8df76ffe3d71d72e9ecf2a87722d9e6c",
+}
 Q7_FEATURES = [
     "Q7ART",
     "Q7FOOD",
@@ -119,6 +126,11 @@ def fetch_and_audit(out: Path, *, proxy: str | None = None, offline: bool = Fals
                 )
             acquired = True
         info = validate_file(path)
+        expected = EXPECTED_ASSET_SHA256.get(name)
+        if expected and sha256(path) != expected:
+            raise ValueError(
+                f"Historical asset hash changed: {name}; audit source version or incomplete download before retry"
+            )
         entries.append(
             {
                 "file": name,

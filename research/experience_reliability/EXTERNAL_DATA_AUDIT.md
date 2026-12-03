@@ -1,5 +1,24 @@
 # External data access audit
 
+## Update: official files obtained, 2026-12-02
+
+The access problem was network/client-dependent. Using the user's existing local proxy,
+the official DataSF metadata, 2016/2017 CSV exports and both PDF codebooks were successfully
+retrieved. The temporary proxy was then stopped; no system proxy setting was changed.
+Source metadata itself declares PDDL1.0. See [source hashes and URLs](../sfo_transfer/source_manifest.json),
+[semantic/data audit](../sfo_transfer/data_audit.json), and [the separate annual-transfer study](../sfo_transfer/README.md).
+
+Observed rows:2016=3,087 (2,919 valid overall ratings),2017=2,831 (2,688 valid).
+Q7ALL=airport as a whole, endpoints1 unacceptable/5 outstanding;0/Blank unanswered and6
+not applicable are handled distinctly. The airport task is not the old airline label.
+The cross-year experiment was completed under a separately frozen protocol; it is not
+transfer of the old classifier or proof of future-year reliability.
+
+The earlier failures below remain part of the provenance record. They are no longer the
+current data-availability status, and do not imply the untested endpoints never work.
+
+## Initial access attempts (historical)
+
 Audit performed during the controlled-study preparation, 2026-12-02. Only metadata and
 one-row endpoints were requested; no dataset or codebook body was downloaded. This does
 not establish data validity or compatibility with the airline survey target.

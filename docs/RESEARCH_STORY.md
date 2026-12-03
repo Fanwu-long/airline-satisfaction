@@ -58,10 +58,30 @@ The project makes those choices inspectable; it does not certify one gate for de
 See the [controlled report](../research/experience_reliability/controlled_results/REPORT.zh-CN.md)
 and [offline evidence](../research/experience_reliability/controlled_results/evidence.html).
 
+## Official annual data add a different failure mode
+
+The official SFO2016/2017 surveys and codebooks are now acquired. They define airport
+experience, not the old airline label, so we built a separate low-overall-rating task.
+Training and calibration use2016 RUNID-separated batches;2017 is held out. Fixed-model
+AUROC is about0.906–0.911, not directly comparable to the earlier task's0.994.
+
+The more important result is class-conditional: CatBoost LAC coverage is90.29% overall
+but63.35% for low ratings; TabM is91.01% overall but68.40% for low ratings. The prespecified
+non-random APS variant returns both labels for every record. Its100% coverage carries
+no useful singleton decision. No test-driven algorithm swap is used to improve the story.
+See [annual results](../research/sfo_transfer/results/REPORT.zh-CN.md) and
+[official provenance](../research/sfo_transfer/source_manifest.json).
+
+A separate [mechanistic synthetic suite](../research/synthetic_mechanisms/README.md) supports
+controlled MCAR/MAR/MNAR tests. Those records are fictional and not trained from source
+passengers; they never enter the official annual validation.
+
 ## Where the story must stop
 
 The source survey has unresolved collection provenance and redistribution terms. A legacy
 competition teacher historically used its labels. The new study never loads those weights,
-but must not advertise historically unexposed or cross-airline validation. The SFO catalogue
-is an external-data candidate, not a finished validation set. Human review is idealised in
-cost calculations; no staff time, currency or actual error correction has been measured.
+but must not advertise historically unexposed or cross-airline validation of that source.
+Official SFO data now support a separate annual task, not deployment validation: only two
+historical years, incomplete survey-design information and excluded unanswered targets remain.
+Human review is idealised in cost calculations; no staff time, currency or actual error
+correction has been measured.

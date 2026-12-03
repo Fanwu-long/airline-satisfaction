@@ -57,8 +57,22 @@ def main():
                 and r["review_cost"] == 0.05
             )
             assert f"{row['cost_per_record_mean']:.5f}" in text
+    annual = json.loads(
+        (ROOT / "research/sfo_transfer/results/metrics.json").read_text(encoding="utf-8")
+    )
+    for name in ["README.md", "README.zh-CN.md"]:
+        text = (ROOT / name).read_text(encoding="utf-8")
+        for row in annual["aggregate"]:
+            assert f"{row['roc_auc_mean']:.4f}" in text
+            assert f"{row['log_loss_mean']:.5f}" in text
+        for model in annual["config"]["models"]:
+            runs = [r for r in annual["runs"] if r["model"] == model]
+            coverage = sum(
+                r["evaluation"]["conformal"]["lac"]["per_class"]["1"]["coverage"] for r in runs
+            ) / len(runs)
+            assert f"{coverage:.2%}" in text
     print(
-        f"Checked {len(files)} markdown files: local links resolve; headline NLL/cost values match generated metrics."
+        f"Checked {len(files)} markdown files: links resolve; controlled and annual headline values match generated metrics."
     )
 
 

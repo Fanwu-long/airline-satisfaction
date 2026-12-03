@@ -89,3 +89,26 @@ def test_cli_refuses_to_overwrite_and_marks_files(tmp_path):
 def test_invalid_parameters(kwargs):
     with pytest.raises(ValueError):
         generate_survey(**kwargs)
+
+
+def test_full_suite_keeps_paired_conditions_and_distinct_cohorts(tmp_path):
+    from airline_satisfaction.research.synthetic_suite import build_suite
+
+    manifest = build_suite(tmp_path / "suite")
+    assert manifest["csv_rows_total_including_paired_versions"] == 18500
+    assert manifest["unique_simulation_ids"] == 9500
+    assert len(manifest["files"]) == 10
+    train = pd.read_csv(tmp_path / "suite/train.csv")
+    valid = pd.read_csv(tmp_path / "suite/validation.csv")
+    assert not set(train.synthetic_id) & set(valid.synthetic_id)
+    for regime in ["reference", "shifted"]:
+        complete = pd.read_csv(tmp_path / f"suite/test_{regime}_none.csv")
+        assert not set(train.synthetic_id) & set(complete.synthetic_id)
+        assert not set(valid.synthetic_id) & set(complete.synthetic_id)
+        for mask in ["mcar", "mar", "mnar"]:
+            partial = pd.read_csv(tmp_path / f"suite/test_{regime}_{mask}.csv")
+            np.testing.assert_array_equal(complete.synthetic_id, partial.synthetic_id)
+            np.testing.assert_array_equal(complete[TARGET], partial[TARGET])
+            assert partial.is_synthetic.all()
+    with pytest.raises(FileExistsError):
+        build_suite(tmp_path / "suite")

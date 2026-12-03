@@ -25,6 +25,9 @@ gate is not automatically cost-effective. Read all arms/scenarios, not a selecte
 
 ## Remaining evidence gap
 
-[Official external-data access audit](EXTERNAL_DATA_AUDIT.md). Raw records, identifiers and
-per-row predictions stay private/ignored. Collection provenance, license, realistic missingness
-and independent validation remain unresolved. No production, causal-service or SOTA claim.
+[Official-source access history](EXTERNAL_DATA_AUDIT.md) now records successful SFO downloads.
+The [separate annual airport task](../sfo_transfer/README.md) uses documented labels and years,
+not the old airline target. The [synthetic track](../synthetic_mechanisms/README.md) is explicitly
+fictional. Raw records/identifiers/predictions stay ignored. The original survey provenance
+remains unresolved; neither annual transfer nor simulation establishes production, causal
+service effects or SOTA.
