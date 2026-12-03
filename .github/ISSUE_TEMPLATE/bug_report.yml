@@ -1,0 +1,58 @@
+name: Bug report
+description: Report a reproducible problem with code, installation, or tooling.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. For research interpretation or protocol proposals, use the Research question form.
+        **Do not report vulnerabilities or suspected data exposure here.** See the repository's Security policy for private reporting.
+        Do not attach raw data, real survey rows, respondent IDs (including RUNID or hashed IDs), per-person predictions, credentials, or weights. Use a small fictional example or safe aggregate output.
+  - type: dropdown
+    id: track
+    attributes:
+      label: Affected track
+      options:
+        - Installation, CLI, or tooling
+        - Controlled airline missingness study
+        - Official SFO annual-transfer study
+        - Synthetic mechanism suite
+        - Legacy competition CLI, API, or notebooks
+        - Documentation or other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version or commit
+      description: Include the commit SHA if you are testing from a checkout.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include OS, Python version, installed extras and relevant dependencies or CPU/GPU details.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Give the exact sanitized commands and, if needed, a tiny fictional input.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+      description: Include a sanitized error or safe aggregate output if it helps.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Sharing check
+      options:
+        - label: I removed sensitive data, identifiers, row-level predictions, and secrets from this report and all attachments.
+          required: true

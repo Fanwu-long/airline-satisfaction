@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="350" viewBox="0 0 1440 350" role="img" aria-labelledby="title desc">
+<title id="title">Passenger Experience Reliability</title>
+<desc id="desc">Incomplete surveys. Explicit review decisions. A controlled study of missing data, calibration and the cost of abstention.</desc>
+<rect width="1440" height="350" fill="#f5f4ef"/>
+<path d="M64 56H164" stroke="#007f74" stroke-width="4"/>
+<text x="64" y="96" font-family="Arial,sans-serif" font-size="16" letter-spacing="3" fill="#4e6569">RESEARCH NOTES / CONTROLLED STUDY</text>
+<text x="64" y="172" font-family="Georgia,serif" font-size="52" fill="#173547">Passenger Experience Reliability</text>
+<text x="64" y="224" font-family="Arial,sans-serif" font-size="24" fill="#37505d">Incomplete surveys. Explicit review decisions.</text>
+<line x1="64" y1="274" x2="1376" y2="274" stroke="#cad4d2"/>
+<text x="64" y="314" font-family="Arial,sans-serif" font-size="17" fill="#536873">OBSERVE THE FAILURE</text>
+<path d="M316 307H350" stroke="#007f74" stroke-width="2"/>
+<text x="374" y="314" font-family="Arial,sans-serif" font-size="17" fill="#536873">CONTROL THE COMPARISON</text>
+<path d="M685 307H719" stroke="#007f74" stroke-width="2"/>
+<text x="743" y="314" font-family="Arial,sans-serif" font-size="17" fill="#536873">ACCOUNT FOR THE COST</text>
+</svg>

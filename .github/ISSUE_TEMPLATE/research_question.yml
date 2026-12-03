@@ -1,0 +1,48 @@
+name: Research question
+description: Ask about an interpretation, protocol, result, or limitation.
+title: "[Research] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Start with the repository's Evidence map, applicable protocol, and report/QA. Use Bug report for reproducible implementation failures.
+        Keep the controlled airline, official SFO, synthetic, and legacy tasks distinct. Do not use final-test results to retune a completed run; identify proposals motivated by those results as post-hoc.
+        Share only fictional examples or safe aggregates. No raw data, real survey rows, IDs (including RUNID or hashed IDs), private split manifests, row-level predictions, credentials, or weights. Report vulnerabilities and suspected exposure privately using the Security policy.
+  - type: dropdown
+    id: track
+    attributes:
+      label: Research track
+      options:
+        - Controlled airline missingness study
+        - Official SFO annual-transfer study
+        - Synthetic mechanism suite
+        - Historical pilot or legacy competition material
+        - Cross-track methodology or other
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question or proposed change
+      description: State the specific interpretation, limitation, or protocol question and why it matters.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and version
+      description: Link the relevant protocol/config, aggregate report or QA section and give the affected commit or version if known.
+    validations:
+      required: true
+  - type: textarea
+    id: implications
+    attributes:
+      label: Evaluation implications (if proposing a change)
+      description: Note post-hoc motivation, affected partitions, and what a separate evaluation would need. Report only checks actually run.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Sharing check
+      options:
+        - label: I removed sensitive data, identifiers, row-level predictions, and secrets from this report and all attachments.
+          required: true

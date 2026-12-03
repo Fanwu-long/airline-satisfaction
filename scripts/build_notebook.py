@@ -70,7 +70,7 @@ dataset = load_competition_data("data")
 df = dataset.train
 print(f"train: {df.shape}  test: {dataset.test.shape}")
 print(f"positive rate: {df[TARGET].mean():.4f}")
-df.head(3)"""
+df.dtypes.astype(str).value_counts().rename("column_count")"""
         )
     )
 )

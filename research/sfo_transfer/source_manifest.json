@@ -1,0 +1,148 @@
+{
+  "origin": "official_sfo_annual_airport_customer_surveys",
+  "is_synthetic": false,
+  "observed_at_utc": "2026-12-02T12:01:50.410403+00:00",
+  "files": [
+    {
+      "file": "metadata_2016.json",
+      "official_source_url": "https://data.sf.gov/api/views/t3vr-buhp",
+      "sha256": "426693c8a77f0dd8c58b7cb6ac6adc09eec77ba74b365239230d96dcb876894b",
+      "bytes": 109480,
+      "status": "existing_local_file_validated",
+      "inspection": {
+        "kind": "official_socrata_metadata",
+        "id": "t3vr-buhp",
+        "name": "2016 SFO Customer Survey",
+        "attribution": null,
+        "licenseId": "PDDL",
+        "license": {
+          "name": "Open Data Commons Public Domain Dedication and License",
+          "termsLink": "http://opendatacommons.org/licenses/pddl/1.0/"
+        },
+        "attachments": [
+          {
+            "filename": "DataDictionary_SFO_2016_code_list_and_field_guide_final.pdf",
+            "assetId": "848d0ae9-ec15-4b21-aeb9-b354dac09c00",
+            "name": "DataDictionary_SFO_2016_code_list_and_field_guide_final.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "file": "metadata_2017.json",
+      "official_source_url": "https://data.sf.gov/api/views/nnh5-5rwz",
+      "sha256": "ef3dac964b565a71f8beafc7f96a06e53aa4e36143bc7286164b9661286e8288",
+      "bytes": 111597,
+      "status": "existing_local_file_validated",
+      "inspection": {
+        "kind": "official_socrata_metadata",
+        "id": "nnh5-5rwz",
+        "name": "2017 SFO Customer Survey",
+        "attribution": "San Francisco Internaitonal Airport",
+        "licenseId": "PDDL",
+        "license": {
+          "name": "Open Data Commons Public Domain Dedication and License",
+          "termsLink": "http://opendatacommons.org/licenses/pddl/1.0/"
+        },
+        "attachments": [
+          {
+            "filename": "DataDictionary_SFO_2017_code_list_and_field_guide.pdf",
+            "assetId": "b4c754c6-842f-4128-bee1-e704bac102d0",
+            "name": "DataDictionary_SFO_2017_code_list_and_field_guide.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "file": "survey_2016.csv",
+      "official_source_url": "https://data.sf.gov/api/views/t3vr-buhp/rows.csv?accessType=DOWNLOAD",
+      "sha256": "731ea430d8ab64c0e1cced851b629f7a2e15b0ed0f5a51632b3947ac8fa19f8c",
+      "bytes": 864801,
+      "status": "existing_local_file_validated",
+      "inspection": {
+        "kind": "official_survey_csv",
+        "rows": 3087,
+        "columns": 97,
+        "unique_respondent_ids_within_year": true,
+        "run_groups": 225,
+        "shared_rating_fields": [
+          "Q7ART",
+          "Q7FOOD",
+          "Q7STORE",
+          "Q7SIGN",
+          "Q7WALKWAYS",
+          "Q7SCREENS",
+          "Q7INFODOWN",
+          "Q7INFOUP",
+          "Q7WIFI",
+          "Q7ROADS",
+          "Q7PARK",
+          "Q7AIRTRAIN",
+          "Q7LTPARKING",
+          "Q7RENTAL"
+        ]
+      }
+    },
+    {
+      "file": "survey_2017.csv",
+      "official_source_url": "https://data.sf.gov/api/views/nnh5-5rwz/rows.csv?accessType=DOWNLOAD",
+      "sha256": "171423b74247f1c0144a93104ef19265975be6a78c6665a7319d8efbc7d1493e",
+      "bytes": 734802,
+      "status": "existing_local_file_validated",
+      "inspection": {
+        "kind": "official_survey_csv",
+        "rows": 2831,
+        "columns": 97,
+        "unique_respondent_ids_within_year": true,
+        "run_groups": 212,
+        "shared_rating_fields": [
+          "Q7ART",
+          "Q7FOOD",
+          "Q7STORE",
+          "Q7SIGN",
+          "Q7WALKWAYS",
+          "Q7SCREENS",
+          "Q7INFODOWN",
+          "Q7INFOUP",
+          "Q7WIFI",
+          "Q7ROADS",
+          "Q7PARK",
+          "Q7AIRTRAIN",
+          "Q7LTPARKING",
+          "Q7RENTAL"
+        ]
+      }
+    },
+    {
+      "file": "codebook_2016.pdf",
+      "official_source_url": "https://data.sf.gov/api/views/t3vr-buhp/files/848d0ae9-ec15-4b21-aeb9-b354dac09c00?download=true",
+      "sha256": "faddebdab5bdec6c75e2c736b501bfb92f17a10a74269050ea2fd563c09aa945",
+      "bytes": 190061,
+      "status": "existing_local_file_validated",
+      "inspection": {
+        "kind": "official_codebook_pdf"
+      }
+    },
+    {
+      "file": "codebook_2017.pdf",
+      "official_source_url": "https://data.sf.gov/download/gzw8-ycea/application/pdf",
+      "sha256": "7ba89ece6c7126600c69538a39cdc6bf8df76ffe3d71d72e9ecf2a87722d9e6c",
+      "bytes": 198712,
+      "status": "existing_local_file_validated",
+      "inspection": {
+        "kind": "official_codebook_pdf"
+      }
+    }
+  ],
+  "catalogue_urls": [
+    "https://catalog.data.gov/dataset/2016-sfo-customer-survey",
+    "https://catalog.data.gov/dataset/2017-sfo-customer-survey"
+  ],
+  "license_scope": "Official dataset metadata declares PDDL; codebook/source attachments retain their own applicable terms. Not CC0.",
+  "limitations": [
+    "Airport experience, not the prior airline satisfaction label.",
+    "RESPNUM is year-scoped, not a cross-year person identifier.",
+    "RUNID is survey administration/distribution session; dependencies may remain.",
+    "Download access does not by itself validate a model, sampling design, or future population."
+  ]
+}

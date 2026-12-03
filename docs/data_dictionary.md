@@ -1,5 +1,11 @@
 # Data dictionary
 
+> **Historical competition-era documentation.** This page describes the retained legacy
+> pipeline, not the independent reliability study. Its scores, target direction and
+> provenance claims must not be transferred to the new study.
+> See [research entry](../research/experience_reliability/README.md) and
+> [legacy scope notes](legacy/INDEX.md).
+
 The competition data is synthetic, generated from the original **Invistico Airlines**
 passenger-satisfaction survey. The training set has **699,635 rows** and the test set
 **299,844 rows**. The original dataset adds **129,880** independently collected rows.

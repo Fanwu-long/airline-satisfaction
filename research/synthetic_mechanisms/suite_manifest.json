@@ -1,0 +1,153 @@
+{
+  "suite": "mechanistic-survey-suite-v1",
+  "is_synthetic": true,
+  "not_external_validation": true,
+  "source_data_used": false,
+  "llm_labels_used": false,
+  "feature_columns": [
+    "Age",
+    "Flight Distance",
+    "Inflight wifi service",
+    "Departure/Arrival time convenient",
+    "Ease of Online booking",
+    "Gate location",
+    "Food and drink",
+    "Online boarding",
+    "Seat comfort",
+    "Inflight entertainment",
+    "On-board service",
+    "Leg room service",
+    "Baggage handling",
+    "Checkin service",
+    "Inflight service",
+    "Cleanliness",
+    "Departure Delay in Minutes",
+    "Arrival Delay in Minutes",
+    "Gender",
+    "Customer Type",
+    "Type of Travel",
+    "Class"
+  ],
+  "target": "target_non_satisfied",
+  "csv_rows_total_including_paired_versions": 18500,
+  "unique_simulation_ids": 9500,
+  "files": [
+    {
+      "name": "train",
+      "rows": 5000,
+      "seed": 20261208,
+      "regime": "reference",
+      "missingness": "none",
+      "actual_missing_rate": 0.0,
+      "positive_rate": 0.3582,
+      "csv_sha256": "4b1d72d117b40cc217ceb2bcdef4e9cd705938b9642dd231363005c63e50423f",
+      "metadata_sha256": "30af5bd11c3b496756a071a59ec9c4a415803d3e6ed6c2e25866b8683e647c07"
+    },
+    {
+      "name": "validation",
+      "rows": 1500,
+      "seed": 20261209,
+      "regime": "reference",
+      "missingness": "none",
+      "actual_missing_rate": 0.0,
+      "positive_rate": 0.362,
+      "csv_sha256": "d05b8ce2046249c799bac28c9b6b9f338205620b914ba9b30de869e3b007e972",
+      "metadata_sha256": "78231bbcaa07bc8ad7dd962b3b12249e60765b4511d54a3a3cbd32497976b23e"
+    },
+    {
+      "name": "test_reference_none",
+      "rows": 1500,
+      "seed": 20261210,
+      "regime": "reference",
+      "missingness": "none",
+      "actual_missing_rate": 0.0,
+      "positive_rate": 0.36533333333333334,
+      "csv_sha256": "d7d8274f9684fc704fa7998ff5d9c29c93c3558710df73a42fcc9d0fa7ca8302",
+      "metadata_sha256": "8438a4cbde08547eb8315717f8db563b00362d75c945a9af519330a8106df2e9"
+    },
+    {
+      "name": "test_reference_mcar",
+      "rows": 1500,
+      "seed": 20261210,
+      "regime": "reference",
+      "missingness": "MCAR",
+      "actual_missing_rate": 0.3006666666666667,
+      "positive_rate": 0.36533333333333334,
+      "csv_sha256": "f1d1775b356a683679ac2545f3d4b55330addce5ba71746877feaf434b850938",
+      "metadata_sha256": "d3e72d55425f71df23758f92166052dda35f008cc9318c22cd9e0e1e0c069eba"
+    },
+    {
+      "name": "test_reference_mar",
+      "rows": 1500,
+      "seed": 20261210,
+      "regime": "reference",
+      "missingness": "MAR",
+      "actual_missing_rate": 0.30128571428571427,
+      "positive_rate": 0.36533333333333334,
+      "csv_sha256": "c2945ac16dd533385b7319bb3bb47bb6cbf049e91cec2d7e1c01e56b98aba7b1",
+      "metadata_sha256": "c44fa4f64a17b85e45ea71b46b3c5bd79941b3d045a151ab4f0ba1cc2d730fd3"
+    },
+    {
+      "name": "test_reference_mnar",
+      "rows": 1500,
+      "seed": 20261210,
+      "regime": "reference",
+      "missingness": "MNAR",
+      "actual_missing_rate": 0.3017619047619048,
+      "positive_rate": 0.36533333333333334,
+      "csv_sha256": "9dc124359caba1ee14c77e2d53a21c4b2627c00ca70983e2263974ab6e133134",
+      "metadata_sha256": "44d224b71d627aad05b813305a0d7707ca8b370ec4255ec295ba8ee088795ab8"
+    },
+    {
+      "name": "test_shifted_none",
+      "rows": 1500,
+      "seed": 20261211,
+      "regime": "shifted",
+      "missingness": "none",
+      "actual_missing_rate": 0.0,
+      "positive_rate": 0.6046666666666667,
+      "csv_sha256": "efd514c39007053838b69d65229bcec40aa6a77c4e6096e131702c82f795963d",
+      "metadata_sha256": "ec6a8160d79b76abfe4eb442f52b5a6514dde902ace35b45eeee90574d6c0711"
+    },
+    {
+      "name": "test_shifted_mcar",
+      "rows": 1500,
+      "seed": 20261211,
+      "regime": "shifted",
+      "missingness": "MCAR",
+      "actual_missing_rate": 0.3006666666666667,
+      "positive_rate": 0.6046666666666667,
+      "csv_sha256": "5b1002f8c1f6a9d06f673dd609ef14f59c2e0a96c5927fa0fadf4f0215b46ad1",
+      "metadata_sha256": "2afd595063fda3624f6b118afef52d7399e75fd4607801b11d997237276651e3"
+    },
+    {
+      "name": "test_shifted_mar",
+      "rows": 1500,
+      "seed": 20261211,
+      "regime": "shifted",
+      "missingness": "MAR",
+      "actual_missing_rate": 0.30014285714285716,
+      "positive_rate": 0.6046666666666667,
+      "csv_sha256": "02ac69f0357653a3171eb627c463453e3aff672d589a199c7c2984b17225f184",
+      "metadata_sha256": "0ffd7224e723264d7b7ca7715585a5668641fb98f263ac9a92995e53e814b5bb"
+    },
+    {
+      "name": "test_shifted_mnar",
+      "rows": 1500,
+      "seed": 20261211,
+      "regime": "shifted",
+      "missingness": "MNAR",
+      "actual_missing_rate": 0.30157142857142855,
+      "positive_rate": 0.6046666666666667,
+      "csv_sha256": "c684de9f345258265836fd7d1fc31623f89c7c607ee9f4ee12429824f96b54f9",
+      "metadata_sha256": "a7d8382b6d4f46aacf9425c12c685e62754beac20ce86e3e1aaa48e6b478a733"
+    }
+  ],
+  "usage": [
+    "Train on train only; tune on validation only.",
+    "Four masks share complete features and labels within each test regime; they are paired conditions, not independent cohorts.",
+    "Reference/shifted data-generating regimes are hand-specified, not learned from SFO or Kaggle.",
+    "Exclude true_probability and all provenance/audit/target columns from model inputs; use exactly feature_columns.",
+    "Never merge this suite with official survey validation or call it real passengers."
+  ]
+}

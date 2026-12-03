@@ -2,30 +2,93 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'release/**']
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  core:
+    name: Core / Python ${{ matrix.python-version }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.12"]
+        include:
+          - os: ubuntu-latest
+            python-version: '3.10'
+          - os: windows-latest
+            python-version: '3.14'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-      - name: Install
+      - name: Build and install wheel (no GPU or legacy extras)
         run: |
-          python -m pip install --upgrade pip
-          pip install -e ".[dev,api]"
-      - name: Lint
+          python -m pip install build
+          python -m build --wheel
+          python -c "from pathlib import Path; import subprocess, sys; wheel = next(Path('dist').glob('*.whl')); subprocess.check_call([sys.executable, '-m', 'pip', 'install', str(wheel) + '[dev]'])"
+          python -m pip check
+      - name: Inspect fictional inputs from the installed wheel
         run: |
-          ruff check src tests api scripts
-          ruff format --check src tests api scripts
-      - name: Test
-        run: pytest -q
+          experience-reliability --version
+          experience-reliability inspect-quality --input examples/reliability_inputs.csv
+      - name: Core research tests
+        run: python -c "from pathlib import Path; import subprocess, sys; files = sorted(str(p) for p in Path('tests').glob('test_research*.py') if p.name != 'test_research_models.py'); sys.exit(subprocess.call([sys.executable, '-m', 'pytest', *files]))"
+
+  complete:
+    name: Full suite / Python 3.12 CPU
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '4'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install research and optional legacy dependencies
+        run: |
+          python -m pip install 'torch>=2.5,<3' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e '.[research,dev,legacy,api]'
+          python -m pip check
+          python -c "import fastapi, lightgbm, tabm, torch, xgboost"
+      - name: Code, tests and evidence
+        run: |
+          python -m ruff check src tests api scripts
+          python -m ruff format --check src tests api scripts
+          python -m pytest --junitxml=artifacts/ci-tests.xml
+          python -c "import xml.etree.ElementTree as E; assert not list(E.parse('artifacts/ci-tests.xml').iter('skipped')), 'Full CI suite must not skip tests'"
+          python scripts/check_research_docs.py
+          node scripts/check_evidence_page.mjs
+          python scripts/audit_release_tree.py
+
+  container:
+    name: CPU container smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: docker build --tag experience-reliability:ci .
+      - run: docker run --rm --network none experience-reliability:ci

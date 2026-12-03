@@ -1,0 +1,200 @@
+{
+  "status": "posthoc diagnostic, not primary confirmatory evidence",
+  "seed": 42,
+  "replication_max_absolute_difference": 0,
+  "train_only_rating_medians": {
+    "Inflight wifi service": 3,
+    "Departure/Arrival time convenient": 3,
+    "Ease of Online booking": 3,
+    "Gate location": 3,
+    "Food and drink": 3,
+    "Online boarding": 3,
+    "Seat comfort": 4,
+    "Inflight entertainment": 4,
+    "On-board service": 4,
+    "Leg room service": 4,
+    "Baggage handling": 4,
+    "Checkin service": 3,
+    "Inflight service": 4,
+    "Cleanliness": 3
+  },
+  "fit": {
+    "seed": 42,
+    "settings": {
+      "iterations": 600,
+      "depth": 6,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 3,
+      "thread_count": 8
+    },
+    "early_stopping_rounds": 50,
+    "best_iteration": 599,
+    "trees": 600,
+    "fit_seconds": 38.80990740000561,
+    "best_validation_log_loss": 0.10154397438867581,
+    "device": "cpu",
+    "peak_allocated_vram_mb": null
+  },
+  "comparison": {
+    "clean": {
+      "native": {
+        "roc_auc": 0.9940798822963031,
+        "average_precision": 0.9952561740908776,
+        "log_loss": 0.09545635210667436,
+        "brier": 0.028831034733419338,
+        "ece_15": 0.006320363035501381,
+        "accuracy_at_0_5": 0.9612334462580844
+      },
+      "median": {
+        "roc_auc": 0.9940798822963031,
+        "average_precision": 0.9952561740908776,
+        "log_loss": 0.09545635210667436,
+        "brier": 0.028831034733419338,
+        "ece_15": 0.006320363035501381,
+        "accuracy_at_0_5": 0.9612334462580844
+      },
+      "native_threshold90": {
+        "confidence_threshold": 0.8446097240405832,
+        "n_accepted": 23714,
+        "accepted_fraction": 0.9129196181090237,
+        "review_fraction": 0.08708038189097629,
+        "accepted_error": 0.013072446655983807,
+        "missed_non_satisfied_fraction_all": 0.0024638127502309825,
+        "missed_fraction_of_all_non_satisfied": 0.004391683249845605,
+        "note": "Tune-fitted threshold; empirical test diagnostics, no conditional risk guarantee."
+      },
+      "median_threshold90": {
+        "confidence_threshold": 0.8446097240405832,
+        "n_accepted": 23714,
+        "accepted_fraction": 0.9129196181090237,
+        "review_fraction": 0.08708038189097629,
+        "accepted_error": 0.013072446655983807,
+        "missed_non_satisfied_fraction_all": 0.0024638127502309825,
+        "missed_fraction_of_all_non_satisfied": 0.004391683249845605,
+        "note": "Tune-fitted threshold; empirical test diagnostics, no conditional risk guarantee."
+      },
+      "native_lac90": 0.8963658761934093,
+      "median_lac90": 0.8963658761934093
+    },
+    "missing_10pct": {
+      "native": {
+        "roc_auc": 0.956008956989731,
+        "average_precision": 0.9714378004446083,
+        "log_loss": 0.37076036091083264,
+        "brier": 0.08485813602761348,
+        "ece_15": 0.0635245620885478,
+        "accuracy_at_0_5": 0.9001770865414228
+      },
+      "median": {
+        "roc_auc": 0.9867845292313383,
+        "average_precision": 0.9873010257064454,
+        "log_loss": 0.1444892684138815,
+        "brier": 0.038940618123437375,
+        "ece_15": 0.015483146120470479,
+        "accuracy_at_0_5": 0.9487218971358177
+      },
+      "native_threshold90": {
+        "confidence_threshold": 0.8446097240405832,
+        "n_accepted": 23483,
+        "accepted_fraction": 0.9040267939636588,
+        "review_fraction": 0.09597320603634124,
+        "accepted_error": 0.0737980666865392,
+        "missed_non_satisfied_fraction_all": 0.053202956575300275,
+        "missed_fraction_of_all_non_satisfied": 0.09483291017635354,
+        "note": "Tune-fitted threshold; empirical test diagnostics, no conditional risk guarantee."
+      },
+      "median_threshold90": {
+        "confidence_threshold": 0.8446097240405832,
+        "n_accepted": 23394,
+        "accepted_fraction": 0.9006005543578688,
+        "review_fraction": 0.0993994456421312,
+        "accepted_error": 0.021159271608104643,
+        "missed_non_satisfied_fraction_all": 0.002617801047120419,
+        "missed_fraction_of_all_non_satisfied": 0.004666163452960955,
+        "note": "Tune-fitted threshold; empirical test diagnostics, no conditional risk guarantee."
+      },
+      "native_lac90": 0.8329226978749615,
+      "median_lac90": 0.8760779180782261
+    },
+    "missing_30pct": {
+      "native": {
+        "roc_auc": 0.8622175936334072,
+        "average_precision": 0.9077483856854843,
+        "log_loss": 0.8182356775029308,
+        "brier": 0.19780885497056888,
+        "ece_15": 0.18124728801504228,
+        "accuracy_at_0_5": 0.7637049584231599
+      },
+      "median": {
+        "roc_auc": 0.9674729826527994,
+        "average_precision": 0.9665583815430743,
+        "log_loss": 0.2591395883009036,
+        "brier": 0.06275871417521658,
+        "ece_15": 0.03313669971401122,
+        "accuracy_at_0_5": 0.9191176470588235
+      },
+      "native_threshold90": {
+        "confidence_threshold": 0.8446097240405832,
+        "n_accepted": 22443,
+        "accepted_fraction": 0.8639898367724053,
+        "review_fraction": 0.1360101632275947,
+        "accepted_error": 0.1979236287483848,
+        "missed_non_satisfied_fraction_all": 0.13912842623960578,
+        "missed_fraction_of_all_non_satisfied": 0.247992863514719,
+        "note": "Tune-fitted threshold; empirical test diagnostics, no conditional risk guarantee."
+      },
+      "median_threshold90": {
+        "confidence_threshold": 0.8446097240405832,
+        "n_accepted": 22680,
+        "accepted_fraction": 0.8731136433631044,
+        "review_fraction": 0.1268863566368956,
+        "accepted_error": 0.043738977072310406,
+        "missed_non_satisfied_fraction_all": 0.004427163535571297,
+        "missed_fraction_of_all_non_satisfied": 0.00789130583956632,
+        "note": "Tune-fitted threshold; empirical test diagnostics, no conditional risk guarantee."
+      },
+      "native_lac90": 0.6881736987988912,
+      "median_lac90": 0.828688019710502
+    },
+    "digital_ratings_outage": {
+      "native": {
+        "roc_auc": 0.9064586367655353,
+        "average_precision": 0.8941728408266669,
+        "log_loss": 3.429791101376555,
+        "brier": 0.5527268625404332,
+        "ece_15": 0.5563729312304544,
+        "accuracy_at_0_5": 0.4389821373575608
+      },
+      "median": {
+        "roc_auc": 0.9165593180802568,
+        "average_precision": 0.8978762104268665,
+        "log_loss": 0.6656891836494999,
+        "brier": 0.12513809687312452,
+        "ece_15": 0.138449369513797,
+        "accuracy_at_0_5": 0.8549045272559286
+      },
+      "native_threshold90": {
+        "confidence_threshold": 0.8446097240405832,
+        "n_accepted": 25924,
+        "accepted_fraction": 0.9979981521404373,
+        "review_fraction": 0.0020018478595626734,
+        "accepted_error": 0.5602144730751427,
+        "missed_non_satisfied_fraction_all": 0.5590930089313212,
+        "missed_fraction_of_all_non_satisfied": 0.9965689974610581,
+        "note": "Tune-fitted threshold; empirical test diagnostics, no conditional risk guarantee."
+      },
+      "median_threshold90": {
+        "confidence_threshold": 0.8446097240405832,
+        "n_accepted": 23012,
+        "accepted_fraction": 0.8858946720049277,
+        "review_fraction": 0.11410532799507238,
+        "accepted_error": 0.11580914305579698,
+        "missed_non_satisfied_fraction_all": 0.001539882968894364,
+        "missed_fraction_of_all_non_satisfied": 0.002744802031153503,
+        "note": "Tune-fitted threshold; empirical test diagnostics, no conditional risk guarantee."
+      },
+      "native_lac90": 0.43886664613489373,
+      "median_lac90": 0.7759085309516477
+    }
+  }
+}

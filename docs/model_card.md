@@ -1,5 +1,11 @@
 # Model card
 
+> **Historical competition-era documentation.** This page describes the retained legacy
+> pipeline, not the independent reliability study. Its scores, target direction and
+> provenance claims must not be transferred to the new study.
+> See [research entry](../research/experience_reliability/README.md) and
+> [legacy scope notes](legacy/INDEX.md).
+
 ## Model
 
 CatBoost on leakage-safe original-data features, optionally stacked with LightGBM,

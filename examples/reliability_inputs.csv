@@ -1,0 +1,7 @@
+id,Age,Flight Distance,Inflight wifi service,Departure/Arrival time convenient,Ease of Online booking,Gate location,Food and drink,Online boarding,Seat comfort,Inflight entertainment,On-board service,Leg room service,Baggage handling,Checkin service,Inflight service,Cleanliness,Departure Delay in Minutes,Arrival Delay in Minutes,Gender,Customer Type,Type of Travel,Class,satisfaction
+complete,36,694,4,4,4,4,4,4,4,4,4,4,4,4,4,4,0,0,Female,Loyal Customer,Business travel,Business,
+two-unanswered,41,1200,4,4,4,4,4,4,,4,4,4,4,4,4,,0,0,Female,Loyal Customer,Business travel,Business,
+digital-outage,52,2500,,4,,4,4,,4,4,4,4,4,4,4,4,0,0,Female,Loyal Customer,Business travel,Business,
+answer-already-known,28,800,4,4,4,4,4,4,4,4,4,4,4,4,4,4,0,0,Female,Loyal Customer,Business travel,Business,satisfied
+not-applicable-zero,47,1600,0,4,4,4,4,4,4,4,4,4,4,4,4,4,0,0,Female,Loyal Customer,Business travel,Business,
+invalid-rating,33,540,8,4,4,4,4,4,4,4,4,4,4,4,4,4,0,0,Female,Loyal Customer,Business travel,Business,

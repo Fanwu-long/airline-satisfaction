@@ -1,5 +1,11 @@
 # Competition notes
 
+> **Historical competition-era documentation.** This page describes the retained legacy
+> pipeline, not the independent reliability study. Its scores, target direction and
+> provenance claims must not be transferred to the new study.
+> See [research entry](../research/experience_reliability/README.md) and
+> [legacy scope notes](legacy/INDEX.md).
+
 The project ran from 2026-10-12 to 2026-10-16; the competition closed on 2026-10-31.
 
 ## Timeline
