@@ -7,6 +7,7 @@ The repository is an offline research project, not a hosted prediction service.
 
 | You want to… | Read / run |
 |---|---|
+| Understand available functions and input/output contracts | [Feature guide](FEATURES.md) with commands and prerequisites |
 | Inspect fictional questionnaire inputs | [Examples](../examples/README.md); no data or model needed |
 | Install, choose CPU/GPU, or reproduce | [Usage](RESEARCH_USAGE.md) and [environments](ENVIRONMENTS.md) |
 | Understand the research story | [English](RESEARCH_STORY.md) / [中文](RESEARCH_STORY.zh-CN.md) |

@@ -14,6 +14,7 @@ def main():
     files = [ROOT / "README.md", ROOT / "README.zh-CN.md"]
     files += list((ROOT / "docs").rglob("*.md"))
     files += list((ROOT / "research").rglob("*.md"))
+    files += list((ROOT / "reports/figures/readme").glob("*.md"))
     files += [
         ROOT / "examples/README.md",
         ROOT / "data/README.md",
