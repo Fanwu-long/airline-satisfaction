@@ -6,6 +6,8 @@ authors:
     given-names: "Fanwu"
 repository-code: "https://github.com/Fanwu-long/airline-satisfaction"
 license: MIT
+version: 2.0.0
+date-released: "2026-12-03"
 keywords:
   - passenger experience
   - missing data

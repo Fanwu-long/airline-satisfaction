@@ -4,10 +4,11 @@ PYTHON ?= python
 
 help:
 	@echo "Independent research: make research-install, quality-demo, study, study-report"
-	@echo "Legacy competition: train, stack, export, figures, demo, api (not research deployment)"
+	@echo "Official data: make sfo-data, sfo-study, sfo-report; fictional data: make synthetic-data"
+	@echo "Legacy competition: make install first; then train, stack, export or api"
 
 research-install:
-	$(PYTHON) -m pip install -e ".[research,dev,api]"
+	$(PYTHON) -m pip install -e ".[research,dev]"
 
 quality-demo:
 	$(PYTHON) -m airline_satisfaction.research.cli inspect-quality --input examples/reliability_inputs.csv --output reports/predictions/quality_demo.csv
@@ -45,7 +46,7 @@ format:
 
 # Retained competition-era commands: see docs/legacy/INDEX.md.
 install:
-	$(PYTHON) -m pip install -e ".[dev,api]"
+	$(PYTHON) -m pip install -e ".[legacy,api,dev]"
 
 data:
 	airline-satisfaction data --download

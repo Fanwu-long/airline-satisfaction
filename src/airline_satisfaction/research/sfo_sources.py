@@ -12,6 +12,7 @@ import hashlib
 import json
 import shutil
 import subprocess
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -93,13 +94,22 @@ def validate_file(path: Path) -> dict:
     }
 
 
+def inspect_asset(path: Path) -> tuple[dict, str]:
+    info = validate_file(path)
+    digest = sha256(path)
+    expected = EXPECTED_ASSET_SHA256.get(path.name)
+    if expected and digest != expected:
+        raise ValueError(f"Historical asset hash changed: {path.name}; audit the source version")
+    return info, digest
+
+
 def fetch_and_audit(out: Path, *, proxy: str | None = None, offline: bool = False) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     entries = []
     for name, url in SOURCES.items():
         path = out / name
-        acquired = False
-        if not path.exists():
+        acquired = not path.exists()
+        if acquired:
             if offline:
                 raise FileNotFoundError(f"Missing cached file: {path}")
             curl = shutil.which("curl.exe") or shutil.which("curl")
@@ -118,24 +128,24 @@ def fetch_and_audit(out: Path, *, proxy: str | None = None, offline: bool = Fals
             ]
             if proxy:
                 args += ["--proxy", proxy]
-            args += [url, "--output", str(path)]
-            result = subprocess.run(args, check=False)
-            if result.returncode:
-                raise RuntimeError(
-                    f"Public download failed ({result.returncode}): {url}; inspect any partial file before retry"
-                )
-            acquired = True
-        info = validate_file(path)
-        expected = EXPECTED_ASSET_SHA256.get(name)
-        if expected and sha256(path) != expected:
-            raise ValueError(
-                f"Historical asset hash changed: {name}; audit source version or incomplete download before retry"
-            )
+            # Validate in a temporary directory before publishing the cache entry. The
+            # official filename is retained so validate_file can verify type and year.
+            with tempfile.TemporaryDirectory(prefix=".sfo-", dir=out) as temporary:
+                staged = Path(temporary) / name
+                args += [url, "--output", str(staged)]
+                result = subprocess.run(args, check=False)
+                if result.returncode:
+                    raise RuntimeError(f"Public download failed ({result.returncode}): {url}")
+                info, digest = inspect_asset(staged)
+                # A concurrent writer must not be overwritten, even after validation.
+                path.hardlink_to(staged)
+        else:
+            info, digest = inspect_asset(path)
         entries.append(
             {
                 "file": name,
                 "official_source_url": url,
-                "sha256": sha256(path),
+                "sha256": digest,
                 "bytes": path.stat().st_size,
                 "status": "downloaded_this_invocation"
                 if acquired

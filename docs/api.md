@@ -6,7 +6,10 @@
 > See [research entry](../research/experience_reliability/README.md) and
 > [legacy scope notes](legacy/INDEX.md).
 
-The service loads an exported model bundle. Build one first:
+This optional historical service is not the v2 research interface. Install `.[legacy,api]`
+and obtain/fit a trusted compatible bundle separately; no model is included in the v2 tree.
+Responses shown below are illustrative, not a model score for the hand-written example.
+Build a legacy model first:
 
 ```bash
 airline-satisfaction train --model catboost
@@ -42,7 +45,7 @@ curl -X POST "http://127.0.0.1:8000/predict" \
 
 ```json
 {
-  "satisfaction_probability": 0.271119,
+  "satisfaction_probability": 0.42,
   "satisfied": false,
   "threshold": 0.5,
   "model": "catboost"
@@ -58,7 +61,7 @@ non-negative, and `travel_class` is one of `Eco`, `Eco Plus`, `Business`.
 ```json
 {
   "passengers": [
-    {"age": 36, "flight_distance": 694, "...": "..."},
+    {"age": 47, "flight_distance": 1234, "...": "..."},
     {"age": 52, "flight_distance": 3500, "...": "..."}
   ]
 }

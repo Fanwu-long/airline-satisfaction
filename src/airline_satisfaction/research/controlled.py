@@ -139,7 +139,7 @@ def evaluate_decisions(evaluation, directory: Path, partitions, config: dict) ->
     return result
 
 
-def run(config_path: Path, output: Path, smoke: bool = False) -> dict:
+def run(config_path: Path, output: Path, smoke: bool = False, device: str | None = None) -> dict:
     config = json.loads(config_path.read_text(encoding="utf-8"))
     pilot = json.loads(Path(config["pilot_config"]).read_text(encoding="utf-8"))
     if smoke:
@@ -148,6 +148,11 @@ def run(config_path: Path, output: Path, smoke: bool = False) -> dict:
         config.update(holdout_rows=256, training_seeds=[42])
         config["catboost"].update(iterations=25, depth=4, early_stopping_rounds=10)
         config["tabm"].update(epochs=2, patience=2, k=4, d_block=32)
+        config["device"] = "cpu"
+    if device is not None:
+        if device not in {"cpu", "cuda"}:
+            raise ValueError("device must be cpu or cuda")
+        config["device"] = device
     if (output / "summary.json").exists():
         raise FileExistsError("Run exists. Choose a new output directory; no silent overwrite.")
     output.mkdir(parents=True, exist_ok=True)
@@ -251,8 +256,13 @@ def main():
     )
     parser.add_argument("--out", type=Path, default=Path("artifacts/reliability_controlled_v2"))
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument(
+        "--device",
+        choices=["cpu", "cuda"],
+        help="Override and record the protocol device; smoke defaults to CPU",
+    )
     args = parser.parse_args()
-    run(args.config, args.out, args.smoke)
+    run(args.config, args.out, args.smoke, args.device)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
 # Virtual environments
 .venv/
+.venv-*/
 venv/
 env/
 
@@ -28,7 +29,8 @@ artifacts_smoke/
 artifacts/*
 !artifacts/.gitkeep
 !artifacts/model/
-!artifacts/model/**
+artifacts/model/*
+!artifacts/model/README.md
 
 # Local reports
 reports/predictions/

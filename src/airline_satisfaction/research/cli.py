@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from .. import __version__
 from .data import FEATURES, LABELS, RATINGS
 
 
@@ -73,6 +74,7 @@ def inspect_quality(frame: pd.DataFrame, max_missing: int = 2) -> pd.DataFrame:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
     inspect = sub.add_parser(
         "inspect-quality", help="Inspect survey inputs without loading a prediction model"
@@ -86,6 +88,9 @@ def main() -> None:
     )
     study.add_argument("--out", type=Path, default=Path("artifacts/reliability_controlled_v2"))
     study.add_argument("--smoke", action="store_true")
+    study.add_argument(
+        "--device", choices=["cpu", "cuda"], help="Override protocol device; smoke defaults to CPU"
+    )
     report = sub.add_parser(
         "report", help="Verify predictions and rebuild the controlled-study report"
     )
@@ -104,6 +109,7 @@ def main() -> None:
         "--config", type=Path, default=Path("research/sfo_transfer/protocol.json")
     )
     transfer.add_argument("--out", type=Path, default=Path("artifacts/sfo_transfer_v1"))
+    transfer.add_argument("--device", choices=["cpu", "cuda"], help="Override protocol device")
     sfo_report = sub.add_parser(
         "sfo-report", help="Verify annual source identities and export SFO metrics"
     )
@@ -125,7 +131,7 @@ def main() -> None:
     elif args.command == "study":
         from .controlled import run
 
-        run(args.config, args.out, args.smoke)
+        run(args.config, args.out, args.smoke, args.device)
     elif args.command == "report":
         from .controlled_report import build_report
 
@@ -138,7 +144,7 @@ def main() -> None:
     elif args.command == "sfo-study":
         from .sfo_run import run
 
-        run(args.config, args.out)
+        run(args.config, args.out, args.device)
     elif args.command == "sfo-report":
         from .sfo_report import build_report
 

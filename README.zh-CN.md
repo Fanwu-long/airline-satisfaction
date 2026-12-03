@@ -2,140 +2,115 @@
 
 # 乘客体验可靠性分析
 
+[![CI](https://github.com/Fanwu-long/airline-satisfaction/actions/workflows/ci.yml/badge.svg)](https://github.com/Fanwu-long/airline-satisfaction/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/Python-3.10–3.14-356C8C)](pyproject.toml)
+[![MIT](https://img.shields.io/badge/Code-MIT-00877e)](LICENSE)
+
 **一份不完整的问卷，什么时候不该被模型自动判定？**
 
-项目研究体验问卷缺题、概率校准与转人工的代价。航空问卷控制实验预测“中立或不满意”；
-官方SFO年度试验另行预测“较低总体机场评级”，不把登机前机场体验混叫飞行后航空满意度。
-两条任务都假设总评不可用；总评已经填写时直接读答案，模型估计不能冒充受访者真实回答。
+项目研究缺题、概率校准与复核成本，严格区分三条证据：航空问卷受控实验、官方 SFO 年度机场调查、
+机制已知的虚构数据。总评已有时直接读取答案；模型估计不能冒充受访者的真实回答。
 
-[English](README.md) · [研究故事](docs/RESEARCH_STORY.zh-CN.md) ·
-[受控协议](research/experience_reliability/CONTROLLED_V2.md) ·
-[离线证据页面](research/experience_reliability/controlled_results/evidence.html)
+[English](README.md) · [文档导航](docs/INDEX.md) · [研究故事](docs/RESEARCH_STORY.zh-CN.md) · [版本变化](CHANGELOG.md)
 
-> 当前是本地研究分支，不是生产服务。比赛版本保留在[历史说明](docs/legacy/INDEX.md)，
-> 不再用排行榜定义项目价值，也不把旧模型当作新实验的部署模型。
+## 两分钟开始
 
-## 让项目转向的不是更高分，而是一次失效
+克隆仓库后，使用 Python 3.10–3.14：
 
-首轮完整问卷AUROC约0.994，但同时缺失wifi、在线预订、在线登机评分后，原始CatBoost流程
-仍自动接受99.81%的记录，其中56.02%判断错误。高置信度没有提醒系统停下来。
+```bash
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -e .
+experience-reliability inspect-quality --input examples/reliability_inputs.csv
+```
 
-最初TabM看似更抗缺题，但一项事后诊断发现：给CatBoost加上训练中位数填补，就恢复了大部分差距。
-因此不能把结果讲成“先进架构击败传统模型”。我们保留了这一反转，再做共同预处理的受控实验。
+不需要 GPU、真实数据、账号或模型。六条手写示例区分缺题、非法评分、不适用 0 和总评已知。
+这只是**输入检查**，不是准确率或可靠性保证。
 
-[首轮探索](research/experience_reliability/results/REPORT.zh-CN.md)、
-[事后诊断](research/experience_reliability/POSTHOC_DIAGNOSTIC.md)、
-[第二轮预声明协议](research/experience_reliability/CONTROLLED_V2.md)三类证据分别保留。
+**浏览已完成的实验：**[下载离线证据页](https://github.com/Fanwu-long/airline-satisfaction/releases/download/v2.0.0/evidence.html)，
+用浏览器打开即可切换模型、缺题场景、策略与复核成本。只有聚合数据，不上传问卷、不启动服务器、无需联网。
+[页面源码](research/experience_reliability/controlled_results/evidence.html)。
 
-## 控制条件后，改善仍有代价
+[![离线证据页预览](reports/figures/explorer_preview.png)](https://github.com/Fanwu-long/airline-satisfaction/releases/download/v2.0.0/evidence.html)
 
-两个模型共享训练中位数填补和14项缺题指示；分别比较两份完整视图与“完整+15%缺题”视图。
-四组、三个训练种子，在pilot未使用的20,000条同来源留出记录上评估。
-训练、调参、概率校准、保形校准、测试用途隔离，不使用比赛数据、旧teacher或外部OOF。
+## 改变项目方向的发现
 
-| 流程 | 完整问卷NLL ↓ | 30%缺题NLL ↓ |
+首轮完整问卷 AUROC 约 0.994，但模拟三项关键评分缺失后，原始流程仍自动接受 **99.81%** 的记录，
+其中 **56.02%** 判断错误。最初 TabM 看似更稳健；事后诊断发现，中位数填补就能让 CatBoost 恢复大部分差距。
+因此，我们先控制预处理混杂，而不是直接宣称新架构获胜。
+
+### 缺题增强有用，但不是免费提升
+
+四组实验共享训练中位数与 14 项缺题指示，三个训练种子使用同一份 20,000 条同来源留出。
+不使用旧 teacher 或外部 OOF。
+
+| 流程 | 完整问卷 NLL ↓ | 30% 缺题 NLL ↓ |
 |---|---:|---:|
-| CatBoost，无缺题增强 | 0.09976 | 0.24971 |
-| CatBoost，有缺题增强 | 0.10758 | 0.16818 |
-| TabM，无缺题增强 | 0.09542 | 0.25520 |
-| TabM，有缺题增强 | 0.09674 | 0.15657 |
+| CatBoost，无增强 | 0.09976 | 0.24971 |
+| CatBoost，有增强 | 0.10758 | 0.16818 |
+| TabM，无增强 | 0.09542 | 0.25520 |
+| TabM，有增强 | 0.09674 | 0.15657 |
 
-以上为固定划分下三个训练种子的均值。增强改善了模拟缺题情况，但完整问卷表现略有退化。
-不是任一模型的最优性能，也不代表跨数据集验证。
+增强改善了模拟缺题，却使完整问卷表现略降。简单质量门也未必划算：TabM 增强流程在 30% 缺题时，
+质量加置信度只接受 14.24%，单纯置信度接受 85.77%。假设自动错误代价为 1、完美人工复核代价为 0.05，
+两者每条成本分别 **0.04496** 与 **0.02613**。这不是实测金额或经营收益。
+全部转人工意味着复核率 100%、接受错误率 **NA**，不是“零错误模型”。
 
-## “更安全”的规则也可能不划算
+[受控结果](research/experience_reliability/controlled_results/REPORT.zh-CN.md) ·
+[冻结协议](research/experience_reliability/CONTROLLED_V2.md) ·
+[首轮探索](research/experience_reliability/results/REPORT.zh-CN.md) ·
+[事后诊断](research/experience_reliability/POSTHOC_DIAGNOSTIC.md)
 
-预先设定：14项评分至少回答12项，并通过调参集确定的置信度阈值才自动接受。
-规则容易解释，但在30%缺题时，以TabM增强流程为例：
+### 总体覆盖率可能掩盖最关心的人群
 
-| 策略 | 自动接受率 | 接受记录错误率 |
-|---|---:|---:|
-| 冻结置信度阈值 | 85.77% | 2.22% |
-| 质量规则＋置信度 | 14.24% | 1.46% |
-| 同接受数量的置信度排序对照* | 14.24% | 0.012% |
+官方 SFO 任务按 2016 年调查批次隔离训练和校准，以 2017 年 2,688 条有效总评测试。
+目标另行定义为**低总体机场评级（Q7ALL 1–3）**，不是航空公司“不满意”。0 未答与 6 不适用分别编码。
 
-*最后一行是回看测试置信度的等接受量诊断，不是可直接部署的固定阈值，不用于反调质量规则。*
-
-若假设自动错误代价为1、完美人工复核代价为0.05，质量联合规则每条成本0.04496，
-高于置信度策略的0.02613。它减少了自动错误，却可能花掉更多复核成本；这些并非实测金额或经营收益。
-
-三项数字服务全缺时，质量规则按定义把全部记录转人工：**复核率100%，接受错误率NA，不是0。**
-
-因此我们把输入检查、模型补强与是否自动判断拆开研究，而不是用一个分数或阈值替代所有问题。
-
-## 官方数据：另外做一项真正跨年的机场调查试验
-
-已从DataSF取得官方SFO2016/2017 CSV、元数据和两年码本，分别3,087/2,831条，
-有效总体评分2,919/2,688条。元数据声明PDDL1.0，不是CC0。两年共有14个同义Q7分项。
-重新定义任务为“低总体机场评级（Q7ALL1..3）”，不把它混叫航空公司“不满意”。0未答与6不适用分开编码。
-
-2016按调查批次隔离训练/调参/校准，2017只测试，未使用旧模型、比赛数据或合成记录：
-
-| 模型 | 2017 AUROC | NLL ↓ | LAC总体覆盖 | LAC低评级类覆盖 |
+| 模型 | 2017 AUROC | NLL ↓ | LAC 总体覆盖 | LAC 低评级类覆盖 |
 |---|---:|---:|---:|---:|
-| 逻辑回归 |0.9055 |0.28581 |90.51% |66.18% |
-| CatBoost |0.9114 |0.27231 |90.29% |63.35% |
-| TabM |0.9070 |0.27782 |91.01% |68.40% |
+| 逻辑回归 | 0.9055 | 0.28581 | 90.51% | 66.18% |
+| CatBoost | 0.9114 | 0.27231 | 90.29% | 63.35% |
+| TabM | 0.9070 | 0.27782 | 91.01% | 68.40% |
 
-**总体覆盖接近90%，并不代表低评级人群也有90%覆盖。**预设非随机APS变体则全部返回两个类别，
-覆盖100%但没有单标签区分力。这些负结果没有被事后换方法掩盖。
-详见[年度研究](research/sfo_transfer/README.md)、[报告](research/sfo_transfer/results/REPORT.zh-CN.md)
-和[官方来源清单](research/sfo_transfer/source_manifest.json)。
+**总体接近 90%，不代表低评级类也有 90% 覆盖。**预设非随机 APS 变体全部返回两个类别：覆盖 100%，
+但没有单标签区分力。全部负结果保留，不根据测试结果重新选方法，也不宣称 SOTA。
 
-另提供[明确合成的机制数据](research/synthetic_mechanisms/README.md)，支持MCAR/MAR/MNAR压力测试。
-它们是虚构样本，不是生成真实旅客，也未混入官方年度验证。
+[官方年度研究](research/sfo_transfer/README.md) · [完整报告](research/sfo_transfer/results/REPORT.zh-CN.md) ·
+[来源、许可和哈希](research/sfo_transfer/source_manifest.json)
 
-## 无需数据或模型，先检查一张问卷
+## 复现、查看或扩展
 
-```bash
-pip install -e .
-python -m airline_satisfaction.research.cli inspect-quality --input examples/reliability_inputs.csv
-```
-
-示例覆盖完整、两项缺题、数字服务全缺、总评已知、不适用0和非法评分。
-工具只说明输入原因，不加载预测模型，不输出概率，也不承诺可靠性。[示例说明](examples/README.md)
-
-## 复现实验
+| 目的 | 入口 |
+|---|---|
+| CPU 冒烟或完整实验 | [使用指南](docs/RESEARCH_USAGE.md)：安装 `.[research]`，冒烟默认 CPU，完整实验支持 `--device cpu` |
+| 获取官方 SFO 数据 | `experience-reliability fetch-sfo`：固定文件哈希，可显式指定代理，无隐式下载 |
+| 自主生成机制数据 | [合成机制](research/synthetic_mechanisms/README.md)：9,500 个独立虚构 ID，含配对版本共 18,500 行 |
+| 检查证据链 | [证据地图](docs/EVIDENCE_MAP.md)与[协议导航](docs/INDEX.md#protocols-and-results) |
+| 贡献或维护 | [贡献指南](CONTRIBUTING.md)、[维护政策](MAINTENANCE.md)、[安全说明](SECURITY.md) |
 
 ```bash
-# 先安装与硬件兼容的PyTorch，再安装研究依赖
-pip install -e ".[research,dev,api]"
-python -m airline_satisfaction.research.cli study --smoke --out artifacts/my_smoke
-python -m airline_satisfaction.research.cli study --out artifacts/my_controlled_run
-python -m airline_satisfaction.research.cli report --run artifacts/my_controlled_run --out reports/my_report
+# 先安装与硬件兼容的 PyTorch，再安装研究依赖：
+python -m pip install -e ".[research,dev]"
+experience-reliability study --smoke --device cpu --out artifacts/my_smoke
+# 已准备源数据时，完整运行需新输出目录：
+experience-reliability study --device cpu --out artifacts/my_controlled_run
 ```
 
-需要data/original下的源问卷，校验源文件哈希；不需要参加比赛或提交榜单。
-原始记录与逐行预测保持gitignored，已完成结果不静默覆盖。[详细使用](docs/RESEARCH_USAGE.md)
+在仓库根目录运行。原始问卷、ID、逐人预测和下载权重不进入发布树；有效配置会记录在新运行目录，
+已完成结果不静默覆盖。公开指标属于当时的环境，升级依赖不等于逐位复现。[环境说明](docs/ENVIRONMENTS.md)
 
-打开生成的evidence.html即可切换场景、模型、策略和复核成本。它展示的是**已经完成实验的汇总**，
-不是伪实时推理界面，也不会把问卷传到外部服务器。
+## 方法与边界
 
-## 论文依据
+基于 [CatBoost（NeurIPS 2018）](https://arxiv.org/abs/1706.09516)、
+[普通 TabM（ICLR 2025）](https://arxiv.org/abs/2410.24210)、
+[温度校准（ICML 2017）](https://proceedings.mlr.press/v70/guo17a.html)及
+[LAC／明确标注的非随机 APS 变体（NeurIPS 2020）](https://arxiv.org/abs/2006.02544)。
+这是受控应用与失效分析，不是新分类器或新定理。
 
-- [CatBoost，NeurIPS 2018](https://arxiv.org/abs/1706.09516)：强树模型基线。
-- [TabM，ICLR 2025](https://arxiv.org/abs/2410.24210)：官方实现的小配置，非TabM†、非完整论文预算复现。
-- [Guo等，ICML 2017](https://proceedings.mlr.press/v70/guo17a.html)：温度校准，并与sigmoid/isotonic/identity比较。
-- [Romano等，NeurIPS 2020](https://arxiv.org/abs/2006.02544)：LAC与明确标注的非随机inclusive-score APS变体。
+航空问卷采集来源仍未独立核实；SFO 有官方出处，但只有两个历史年份、研究者定义的阈值和不完整抽样设计。
+两项研究都不证明因果服务改善、未来年份可靠性、生产安全或真实运营收益。合成记录不是真实旅客，
+从未混入官方年度测试。[数据权利与限制](data/README.md)
 
-本项目没有提出新分类器或新保形理论。目前的贡献是受控失效分析、可复查对比和明确的决策账本。
-边际集合覆盖不等于接受子集准确率；缺题变化也会破坏交换性条件。
-
-## 证据与边界
-
-- [第二轮结果报告](research/experience_reliability/controlled_results/REPORT.zh-CN.md)
-- [离线证据页面](research/experience_reliability/controlled_results/evidence.html)
-- [完整研究故事](docs/RESEARCH_STORY.zh-CN.md) / [证据地图](docs/EVIDENCE_MAP.md)
-- [冻结协议](research/experience_reliability/CONTROLLED_V2.md) / [配置](research/experience_reliability/controlled_v2.json)
-- [外部数据访问审计](research/experience_reliability/EXTERNAL_DATA_AUDIT.md)
-- [比赛历史](docs/legacy/INDEX.md)
-
-数据采集机构、年份、航空公司未独立核实。新留出集对pilot是新的，但同来源且旧比赛teacher历史上
-使用过该来源标签；本轮完全不加载旧模型，也不能称之为历史未暴露的外部验证。
-缺题是模拟，人工复核准确率、时间和金额未实测。
-
-SFO官方数据现已取得，完成了单独定义的机场评级跨年任务，不是旧航空模型外测。
-只有两个历史年份，批次bootstrap不等于完整调查设计方差；排除无效总评后的非应答偏差、
-未来年份及低评级群体的可靠性仍未得到保证。先前403与后续成功下载过程均有记录。
-
-代码[MIT许可](LICENSE)，数据遵循各自条款。没有因果服务优化、经营收益、跨航司泛化或SOTA承诺。
+保留仓库和包名以兼容历史。[比赛版本](docs/legacy/INDEX.md)有明确边界；旧二进制模型与原始行输出
+已从当前发布树移除，Git 历史和原标签保持不变。代码使用 [MIT](LICENSE) 许可。

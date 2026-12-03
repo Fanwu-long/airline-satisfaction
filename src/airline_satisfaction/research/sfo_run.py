@@ -223,8 +223,12 @@ def evaluate_model(predictor, train_year, test_year, splits, preprocessor, confi
     return result
 
 
-def run(config_path: Path, out: Path):
+def run(config_path: Path, out: Path, device: str | None = None):
     config = json.loads(config_path.read_text(encoding="utf-8"))
+    if device is not None:
+        if device not in {"cpu", "cuda"}:
+            raise ValueError("device must be cpu or cuda")
+        config["device"] = device
     if (out / "summary.json").exists():
         raise FileExistsError("Completed run exists; choose a new output directory")
     out.mkdir(parents=True, exist_ok=True)
@@ -242,6 +246,9 @@ def run(config_path: Path, out: Path):
         test_2017_ids=test.raw.RESPNUM.to_numpy(),
     )
     baseline = np.full(len(test.y), y_train.mean())
+    packages = ["numpy", "pandas", "scikit-learn", "catboost"]
+    if "tabm" in config["models"]:
+        packages.extend(["torch", "tabm"])
     result = {
         "protocol": config["protocol"],
         "config": config,
@@ -250,10 +257,7 @@ def run(config_path: Path, out: Path):
         "started_at_utc": datetime.now(timezone.utc).isoformat(),
         "environment": {
             "python": platform.python_version(),
-            "packages": {
-                m: importlib.metadata.version(m)
-                for m in ["numpy", "pandas", "scikit-learn", "catboost", "torch", "tabm"]
-            },
+            "packages": {name: importlib.metadata.version(name) for name in packages},
         },
         "training_prevalence_baseline": {
             "probability": float(y_train.mean()),
@@ -335,8 +339,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path("research/sfo_transfer/protocol.json"))
     parser.add_argument("--out", type=Path, default=Path("artifacts/sfo_transfer_v1"))
+    parser.add_argument(
+        "--device", choices=["cpu", "cuda"], help="Override and record the protocol device"
+    )
     args = parser.parse_args()
-    run(args.config, args.out)
+    run(args.config, args.out, args.device)
 
 
 if __name__ == "__main__":

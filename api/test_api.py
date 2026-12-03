@@ -26,15 +26,14 @@ class _FakePredictor:
 
 @pytest.fixture(autouse=True)
 def fake_model(monkeypatch):
-    main._PREDICTOR = _FakePredictor()
     monkeypatch.setattr(main, "get_predictor", lambda: _FakePredictor())
     yield
 
 
 def _payload():
     return {
-        "age": 36,
-        "flight_distance": 694,
+        "age": 47,
+        "flight_distance": 1234,
         "inflight_wifi_service": 4,
         "departure_arrival_time_convenient": 4,
         "ease_of_online_booking": 4,

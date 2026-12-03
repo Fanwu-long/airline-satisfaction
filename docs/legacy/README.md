@@ -116,7 +116,7 @@ curl -X POST "http://127.0.0.1:8000/predict" \
 
 ```json
 {
-  "satisfaction_probability": 0.271119,
+  "satisfaction_probability": 0.42,
   "satisfied": false,
   "threshold": 0.5,
   "model": "catboost"

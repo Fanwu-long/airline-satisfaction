@@ -2,7 +2,7 @@
 
 The study is independent of the competition pipeline. Keep the repository/package name
 for compatibility; use the experience-reliability command or its Python module.
-The published main branch may still show the older release: this work is local until reviewed.
+Use a clone of the v2 release or current main branch. The old release remains available in Git history.
 
 ## 1. Inspect example inputs — no model or private data
 
@@ -17,12 +17,12 @@ scoring, not a guarantee of accuracy or proof of deployment readiness.
 
 ## 2. Run the controlled study
 
-Install a PyTorch build compatible with the local hardware first, then:
+Install a PyTorch build compatible with the local hardware first (CPU is sufficient), then:
 
 ```bash
-pip install -e ".[research,dev,api]"
-python -m airline_satisfaction.research.cli study --smoke --out artifacts/my_smoke
-python -m airline_satisfaction.research.cli study --out artifacts/my_controlled_run
+pip install -e ".[research,dev]"
+python -m airline_satisfaction study --smoke --device cpu --out artifacts/my_smoke
+python -m airline_satisfaction study --device cpu --out artifacts/my_controlled_run
 python -m airline_satisfaction.research.cli report --run artifacts/my_controlled_run --out reports/my_controlled_report
 ```
 
@@ -35,6 +35,8 @@ remove that check to make incompatible data appear reproducible.
 Download the survey only from its [documented source](https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction),
 check the applicable terms, and retain its supplied file boundary. No competition data,
 API token or downloaded model is required by the study. Raw data are not redistributed.
+
+The examples above explicitly choose CPU. Omit the override only to use the published config’s CUDA setting; smoke defaults to CPU. The effective device is recorded.
 
 Existing runs are not overwritten. Use a new output directory. Raw predictions, ids and
 partition manifests remain under ignored artifacts. The public-style report contains
@@ -59,7 +61,7 @@ The source downloader validates official metadata, file schemas and pinned histo
 ```bash
 python -m airline_satisfaction.research.cli fetch-sfo --out data/external/sfo
 python -m airline_satisfaction.research.cli fetch-sfo --offline --out data/external/sfo
-python -m airline_satisfaction.research.cli sfo-study --out artifacts/my_sfo_run
+python -m airline_satisfaction sfo-study --device cpu --out artifacts/my_sfo_run
 python -m airline_satisfaction.research.cli sfo-report --run artifacts/my_sfo_run --out reports/my_sfo_report
 ```
 
@@ -94,8 +96,9 @@ small synthetic tests; no large dataset is put into CI.
 
 ## Legacy isolation
 
-The airline-satisfaction CLI, api.main, Dockerfile and artifacts/model remain the archived
-competition demo. Their positive label is satisfied=1 and they use 21 raw predictors.
+The airline-satisfaction CLI and api.main remain explicit historical interfaces requiring
+legacy/API extras and separately obtained compatible artifacts. The current Dockerfile
+runs only the model-free research CLI; no legacy model ships in the release tree. Their positive label is satisfied=1 and they use 21 raw predictors.
 The first research track uses neutral OR dissatisfied=1 with22 source predictors. The official
 SFO track instead uses low overall airport rating=1 and42 encoded Q7 fields. Synthetic records
 have their own explicit mechanism. Do not mix models, calibrators, input contracts or claims

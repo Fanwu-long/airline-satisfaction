@@ -70,7 +70,6 @@ def test_2017_labels_cannot_change_calibration_or_thresholds(tmp_path, tiny_prot
 
 
 def test_end_to_end_verifier_rejects_tampered_result(tmp_path, tiny_protocol):
-    pytest.importorskip("tabm")  # run metadata records the research environment.
     config_path = tmp_path / "config.json"
     config_path.write_text(json.dumps(tiny_protocol), encoding="utf-8")
     output = tmp_path / "run"

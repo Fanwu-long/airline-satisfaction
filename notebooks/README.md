@@ -1,6 +1,6 @@
 # Notebooks
 
-The executed 01_eda.ipynb is the retained competition-era exploratory notebook. It uses
+The sanitized 01_eda.ipynb is the retained competition-era exploratory notebook; execution outputs are removed. It uses
 competition data and old modelling context; it is not the independent reliability study.
 Its historical prose or figures are not source-provenance or deployment evidence.
 

@@ -1,11 +1,10 @@
-"""Leakage-safe airline passenger satisfaction pipeline.
+"""Passenger-experience reliability research and separately retained legacy modules.
 
-This package reproduces the core modelling work for Kaggle Playground S6E10:
-raw-feature baselines, target-rate features from the original airline dataset,
-an original-only teacher model, tree ensembles, and OOF stacking.
+The default entry point is experience-reliability. See docs/legacy/INDEX.md before
+using the competition-era modules: their target and inputs differ from the studies.
 """
 
 from __future__ import annotations
 
-__version__ = "1.0.0"
+__version__ = "2.0.0"
 __all__ = ["__version__"]

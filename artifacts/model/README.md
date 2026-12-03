@@ -1,12 +1,14 @@
-# Legacy competition bundle
+# Legacy model location — not a bundled model
 
-These binary artifacts reproduce the old 21-feature competition demo. They are NOT fitted
-for the independent survey reliability study, its missingness indicators, probability
-calibration or review decisions. Positive label here is satisfied=1, opposite to research.
-Do not use this bundle to demonstrate the new study or claim calibrated refusal behaviour.
+The v2 release tree deliberately contains no CatBoost/joblib model bundle here. The old
+21-feature competition artifacts remain available through the original Git history;
+they are not compatible evidence for the new reliability study. Local ignored copies,
+if present, do not mean that a fresh clone or release includes them.
 
-The independent study fits fresh models locally and reports aggregate evidence under
-[research/experience_reliability](../../research/experience_reliability/README.md).
-The retained bundle's source teacher historically used both original source partitions;
-it is never loaded by research modules. Joblib/pickle can execute code: load only trusted
-local artifacts, never an arbitrary upload.
+The old positive label was satisfied=1, opposite to the controlled airline research task.
+The official SFO annual task has another target and42 encoded fields. Never mix their
+models, input contracts, probabilities, calibrators or claims.
+
+For historical context see [legacy notes](../../docs/legacy/INDEX.md). Fit new research
+models through the documented commands. Pickle/joblib can execute code; load only trusted
+artifacts in a reviewed, compatible and isolated environment.
