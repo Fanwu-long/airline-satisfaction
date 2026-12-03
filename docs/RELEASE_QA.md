@@ -28,7 +28,10 @@ CPU suite on Linux/Python 3.12 with no skipped tests, and builds/runs the non-ro
 image. Run URLs and outcomes are recorded in the GitHub release after completion;
 configuration alone does not prove success.
 
-No local Docker engine was available. Its actual build/run result must come from hosted CI.
+Candidate [CI run 47080294319](https://github.com/Fanwu-long/airline-satisfaction/actions/runs/47080294319)
+has completed the Linux/Python 3.10 wheel/core job, the Linux/Python 3.12 full suite and
+the CPU container smoke successfully. Windows/Python 3.14 was still running at this
+checkpoint; consult the run for its final status. No local Docker engine was used.
 No PyPI publication or hosted inference deployment is part of this release.
 
 ## Limits carried into the release

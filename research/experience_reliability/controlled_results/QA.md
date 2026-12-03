@@ -30,16 +30,17 @@ and predictions remain ignored and are not embedded in the public-style report.
   no external script/style libraries. CSP prohibits connections; the report is not a server
   or an inference demo.
 
-## Presentation checks not completed
+## Presentation checks and release update
 
-The current assistant model does not support image input, so no visual inspection of plots
-or typography is claimed. An isolated headless Edge attempt returned no DOM output; no
-browser layout or real-browser rendering success is asserted. Selector logic was checked
-in Node, not a substitute for a browser visual review. Please open evidence.html locally
-before publishing and inspect desktop/mobile layout.
+The initial Edge attempt returned no DOM. The v2 release later completed actual Chromium
+checks at 1440px desktop and 390px mobile widths: controls and NA/full-review states worked,
+images loaded, there was no horizontal page overflow, JavaScript error or HTTP(S) request.
+The release preview is a real aggregate-only capture. Pixel-level aesthetic inspection
+is not claimed because the assistant cannot consume images. See [release QA](../../../docs/RELEASE_QA.md).
 
 ## Publication status
 
-Everything is on the local research branch. No GitHub push or main-branch overwrite was
-performed. The new research CI job is configured for a future push, not claimed to have run
-on GitHub. The retained legacy main remains unchanged.
+The scientific run was completed locally before publication. The v2 release candidate is
+now tracked through GitHub review and CI, without rewriting legacy history. Refer to the
+[release QA](../../../docs/RELEASE_QA.md), release page and Actions for the final publication
+state; this study record does not equate a CI result with external research validity.
