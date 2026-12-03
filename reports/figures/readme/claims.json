@@ -1,0 +1,123 @@
+{
+  "source_sha256": {
+    "research/experience_reliability/controlled_results/metrics.json": "1c424934365b98a3a57c2b48e073a1d2f2ae786fbca4e2241aed2fce3c87a76f",
+    "research/sfo_transfer/results/metrics.json": "8cf889bc10ed43b6364511437245159a4399007d54daa4125a3d5f32ee42906d",
+    "examples/reliability_inputs.csv": "3298f4db2ab1e3427ef2c1fbbe70d887282e49c5408d6fe4b0ba97ac81eb7a96"
+  },
+  "augmentation": {
+    "catboost": {
+      "clean_plain": 0.09976097751177138,
+      "clean_augmented": 0.10758157632865695,
+      "missing30_plain": 0.24970759483009294,
+      "missing30_augmented": 0.16818474570613617,
+      "missing30_nll_reduction_pct": 32.64732463561106,
+      "clean_nll_increase_pct": 7.839336594273822
+    },
+    "tabm": {
+      "clean_plain": 0.09541809905869332,
+      "clean_augmented": 0.09673640264318538,
+      "missing30_plain": 0.2552002985498328,
+      "missing30_augmented": 0.1565722733351657,
+      "missing30_nll_reduction_pct": 38.64730009138608,
+      "clean_nll_increase_pct": 1.3816074701730827
+    }
+  },
+  "policies": {
+    "confidence_only": {
+      "accepted_fraction": 0.8576833333333335,
+      "accepted_error": 0.0221674635970978,
+      "errors_per_1000": 19.016666666666666,
+      "reviews_per_1000": 142.31666666666663,
+      "cost_per_record_c005": 0.0261325
+    },
+    "quality_and_confidence": {
+      "accepted_fraction": 0.14243333333333333,
+      "accepted_error": 0.01462532890184825,
+      "errors_per_1000": 2.0833333333333335,
+      "reviews_per_1000": 857.5666666666666,
+      "cost_per_record_c005": 0.04496166666666668
+    }
+  },
+  "annual_coverage": [
+    {
+      "model": "logistic",
+      "auc": 0.9055071419704088,
+      "overall": 0.9051339285714285,
+      "low_rating": 0.6618257261410788
+    },
+    {
+      "model": "catboost",
+      "auc": 0.911417089567118,
+      "overall": 0.9029017857142857,
+      "low_rating": 0.6334716459197787
+    },
+    {
+      "model": "tabm",
+      "auc": 0.9070090812307438,
+      "overall": 0.910094246031746,
+      "low_rating": 0.6839557399723374
+    }
+  ],
+  "fictional_input_example": [
+    {
+      "id": "complete",
+      "action": "eligible_for_research_scoring",
+      "missing_rating_count": 0,
+      "missing_ratings": "",
+      "invalid_ratings": "",
+      "reason": "Input rule passed; this is not a reliability guarantee or a model prediction."
+    },
+    {
+      "id": "two-unanswered",
+      "action": "eligible_for_research_scoring",
+      "missing_rating_count": 2,
+      "missing_ratings": "Seat comfort; Cleanliness",
+      "invalid_ratings": "",
+      "reason": "Input rule passed; this is not a reliability guarantee or a model prediction."
+    },
+    {
+      "id": "digital-outage",
+      "action": "review_or_recollect",
+      "missing_rating_count": 3,
+      "missing_ratings": "Inflight wifi service; Ease of Online booking; Online boarding",
+      "invalid_ratings": "",
+      "reason": "Too many unanswered service questions for the declared envelope."
+    },
+    {
+      "id": "answer-already-known",
+      "action": "use_observed_answer",
+      "missing_rating_count": 0,
+      "missing_ratings": "",
+      "invalid_ratings": "",
+      "reason": "Overall answer is available; do not infer it."
+    },
+    {
+      "id": "not-applicable-zero",
+      "action": "eligible_for_research_scoring",
+      "missing_rating_count": 0,
+      "missing_ratings": "",
+      "invalid_ratings": "",
+      "reason": "Input rule passed; this is not a reliability guarantee or a model prediction."
+    },
+    {
+      "id": "invalid-rating",
+      "action": "review_or_recollect",
+      "missing_rating_count": 0,
+      "missing_ratings": "",
+      "invalid_ratings": "Inflight wifi service",
+      "reason": "Ratings outside declared input schema."
+    }
+  ],
+  "scope": "Published three-seed means on fixed held-out data; no new experiment. Input example is hand-written, model-free, not a prediction or risk guarantee.",
+  "input_example_render": {
+    "w": 1200,
+    "sw": 1200,
+    "h": 850
+  },
+  "figure_semantics": {
+    "missingness_gain.png": "Published model pipeline NLL, before/after augmentation; clean penalty visible; linear zero-origin axes.",
+    "review_tradeoff.png": "Same experiment, fixed policies; errors and reviews per total records, not conditional percentages; assumed cost0.05.",
+    "annual_coverage_gap.png": "Separate airport-rating task; marginal coverage vs low-rating class; not classifier accuracy.",
+    "input_output.png": "Rendered actual input-quality function outputs on hand-written examples, not raw survey data or a prediction app."
+  }
+}

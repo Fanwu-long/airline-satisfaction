@@ -6,74 +6,111 @@
 [![Python](https://img.shields.io/badge/Python-3.10–3.14-356C8C)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-00877e)](LICENSE)
 
-**When should an incomplete questionnaire stop being an automatic prediction?**
+**Inspect incomplete survey answers, compare robust models, and see the cost of automatic decisions.**
 
-This repository studies missing answers, probability calibration and the cost of review.
-It keeps three evidence tracks separate: a controlled airline-survey experiment, an official
-SFO annual airport-survey transfer, and fictional data with known missingness mechanisms.
-If an overall answer is already available, use it—an inferred label is not an observed response.
+A local research toolkit with a CSV input checker, reproducible CatBoost/TabM experiments,
+an offline results explorer, official annual-survey evaluation and a synthetic-data generator.
+It helps answer three practical questions: **what is missing, what changes the prediction
+quality, and how much review does a decision policy require?**
 
-[中文](README.zh-CN.md) · [Documentation](docs/INDEX.md) · [Research story](docs/RESEARCH_STORY.md) · [Changelog](CHANGELOG.md)
+[中文](README.zh-CN.md) · [Feature guide](docs/FEATURES.md) · [Documentation](docs/INDEX.md) · [Methods and evidence](#where-the-method-helps)
 
-## Start in two minutes
+> This is an offline research toolkit, not a deployed passenger-risk service. The input
+> checker does not load a prediction model. Experiments fit their own models; no pretrained
+> research model is bundled. If an overall survey answer exists, use it rather than infer it.
 
-From a repository clone, with Python 3.10–3.14:
+## What you can do
+
+| Capability | Input → output | How to use it |
+|---|---|---|
+| **Check questionnaire inputs** | CSV → one action per row, missing-rating count/names and invalid-rating reasons | `inspect-quality`; works immediately, no survey download or GPU |
+| **Compare models and missingness handling** | Source survey + fixed config → CatBoost/TabM fits, clean/missing-input metrics, calibration and prediction-set diagnostics | `study`, then `report`; source data and `.[research]` required |
+| **Explore the decision trade-off visually** | Completed aggregate results → actual acceptance, errors/reviews per 1,000 and assumed cost | Download the HTML below; no installation, upload or server |
+| **Evaluate on an official later-year survey** | SFO 2016 training/calibration + 2017 test → separate airport-rating metrics, weighted checks and class coverage | `fetch-sfo` → `sfo-study` → `sfo-report` |
+| **Generate controlled stress-test data** | Seed + known mechanism → fictional CSVs and provenance/parameter manifests | `synthetic-suite`; MCAR/MAR/MNAR and shifted mechanisms, no real source data |
+
+The checker examines **14 service ratings and an available overall answer**, not every
+possible questionnaire field. “Eligible” means an input rule passed—not a prediction,
+certified reliability or out-of-distribution detection. [Inputs, outputs and prerequisites](docs/FEATURES.md).
+
+## See an input become an explicit action
+
+![Actual input checker actions on hand-written fictional examples; no model predictions](reports/figures/readme/input_output.png)
+
+This table is rendered from the actual checker function on [six hand-written examples](examples/reliability_inputs.csv).
+Missing ratings, an out-of-range value and an already known answer produce different actions;
+a not-applicable zero is not silently treated as a blank. No real survey row is displayed.
 
 ```bash
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -e .
-experience-reliability inspect-quality --input examples/reliability_inputs.csv
+experience-reliability inspect-quality --input examples/reliability_inputs.csv --output artifacts/input_checks.csv
 ```
 
-No GPU, survey download, credentials or prediction model is needed. The six hand-written
-examples distinguish missing answers, invalid ratings, not-applicable zero and an already
-known overall answer. This is an **input check**, not an accuracy guarantee.
+### Explore without installing anything
 
-**Explore the completed experiments:** [download the offline explorer](https://github.com/Fanwu-long/airline-satisfaction/releases/download/v2.0.0/evidence.html)
-and open it in a browser. It contains aggregate results only; no upload, server or network
-connection is required. [Explorer source](research/experience_reliability/controlled_results/evidence.html).
+[Download the offline explorer](https://github.com/Fanwu-long/airline-satisfaction/releases/download/v2.0.0/evidence.html)
+and open it in your browser. Choose a model, missingness scenario, policy and review cost;
+the cards update from **completed experiments**, not a live model prediction.
 
-[![Offline explorer preview](reports/figures/explorer_preview.png)](https://github.com/Fanwu-long/airline-satisfaction/releases/download/v2.0.0/evidence.html)
+[![Offline explorer showing acceptance, automatic errors, review burden and assumed cost](reports/figures/explorer_preview.png)](https://github.com/Fanwu-long/airline-satisfaction/releases/download/v2.0.0/evidence.html)
 
-## The finding that changed the project
+The file contains only aggregates, runs offline and sends no questionnaire to a server.
+GitHub displays HTML source; download the file to interact with it. [Explorer source](research/experience_reliability/controlled_results/evidence.html).
 
-The first pilot reached about **0.994 AUROC** on complete questionnaires. Under a simulated
-three-question outage, the original pipeline still accepted **99.81%** of records, but
-**56.02% of accepted predictions were wrong**. A post-hoc train-median imputation check
-closed much of the apparent gap between model families. We therefore controlled the
-preprocessing before attributing robustness to a newer architecture.
+## Where the method helps
 
-### Missingness augmentation helps—but is not free
+### 1. Train for missing answers—not just complete records
 
-Four prespecified arms share train-only imputation and 14 missingness indicators. Three
-training seeds use the same 20,000-record same-source holdout; no legacy teacher or public OOF.
+Both model families share train-only median filling and explicit missingness indicators.
+The augmented arm sees a clean view and a 15%-masked view of each training record; the plain
+arm sees two clean copies. This controls preprocessing and training-row count.
 
-| Pipeline | Complete NLL ↓ | 30% ratings missing NLL ↓ |
+![Three-seed mean NLL before and after missingness augmentation; missing-input improvement and clean-input penalty are both shown](reports/figures/readme/missingness_gain.png)
+
+On the **same fixed 20,000-record holdout with 30% simulated missing ratings**, the mean NLL
+falls **32.6% for CatBoost** and **38.6% for TabM** relative to their unaugmented pipelines.
+NLL measures probability quality; these are **not accuracy gains** or a universal model ranking.
+Complete-input NLL rises by 7.8% and 1.4%, respectively, so the improvement is not free.
+
+| Pipeline | Complete NLL ↓ | 30% missing NLL ↓ |
 |---|---:|---:|
 | CatBoost, plain | 0.09976 | 0.24971 |
 | CatBoost, augmented | 0.10758 | 0.16818 |
 | TabM, plain | 0.09542 | 0.25520 |
 | TabM, augmented | 0.09674 | 0.15657 |
 
-The benefit under simulated missingness comes with a small complete-data penalty.
-A simple completeness gate was **not** a universal improvement: for augmented TabM under
-30% missingness, quality+confidence accepted only 14.24% of records, versus 85.77% for
-confidence alone. At assumed review cost 0.05 per automatic-error cost of 1, the gate cost
-**0.04496 per record**, versus **0.02613**. Perfect human review is an assumption, not a
-measured business result. Rejecting everything means 100% review and accepted error **NA**.
+Means of three training seeds on one same-source split, with frozen calibration selection.
+No legacy teacher, public OOF or test-driven seed selection. [Protocol](research/experience_reliability/CONTROLLED_V2.md) · [Full results](research/experience_reliability/controlled_results/REPORT.zh-CN.md).
 
-[Controlled report](research/experience_reliability/controlled_results/REPORT.zh-CN.md) ·
-[Frozen protocol](research/experience_reliability/CONTROLLED_V2.md) ·
-[First pilot](research/experience_reliability/results/REPORT.zh-CN.md) ·
-[Post-hoc diagnostic](research/experience_reliability/POSTHOC_DIAGNOSTIC.md)
+### 2. Compare errors and review work together
 
-### Overall coverage can hide the people you care about
+A lower accepted error rate can simply mean that a policy rejects more records. The toolkit
+keeps **automatic errors, actual acceptance and review load on the same denominator**, adds
+same-count confidence diagnostics, and makes the assumed review cost explicit.
 
-The separate official SFO task trains/calibrates on 2016 RUNID-separated batches and tests
-on 2,688 valid 2017 responses. It predicts **low overall airport rating (Q7ALL 1–3)**, not
-“airline dissatisfaction.” Blank 0 and not-applicable 6 are encoded separately.
+![Measured automatic errors, reviews and illustrative cost for two fixed policies on the same records](reports/figures/readme/review_tradeoff.png)
+
+For augmented TabM with 30% missing ratings, confidence alone accepts 85.77%; quality plus
+confidence accepts 14.24%. The latter reduces automatic errors but sends far more records
+to review. At error cost 1 and perfect-review cost 0.05, its cost is **0.04496 per record**,
+versus **0.02613** for confidence alone. **The advantage is inspectable decision accounting,
+not proof that the quality gate is better.** Review costs are hypothetical, not measured savings.
+If nothing is accepted, conditional error is **NA**, never “zero-error automation.”
+
+### 3. Reveal reliability gaps that an overall score hides
+
+The official SFO task fits/calibrates on 2016 survey batches and tests on 2,688 valid 2017
+responses. It estimates a **low overall airport rating (Q7ALL 1–3)**, not the airline-survey
+“neutral or dissatisfied” label. Blank 0 and not-applicable 6 remain distinct.
+
+![Official annual airport-survey LAC coverage showing the gap between all respondents and the low-rating class](reports/figures/readme/annual_coverage_gap.png)
+
+Class-specific reporting reveals a gap that marginal coverage misses. It **detects a
+limitation; it does not solve it**. The prespecified non-random APS variant returns both
+classes for every record—100% coverage, but no useful single-label answer.
 
 | Model | 2017 AUROC | NLL ↓ | LAC overall coverage | LAC low-rating coverage |
 |---|---:|---:|---:|---:|
@@ -81,50 +118,48 @@ on 2,688 valid 2017 responses. It predicts **low overall airport rating (Q7ALL 1
 | CatBoost | 0.9114 | 0.27231 | 90.29% | 63.35% |
 | TabM | 0.9070 | 0.27782 | 91.01% | 68.40% |
 
-Marginal coverage near 90% is **not** 90% coverage for low ratings. The prespecified
-non-random APS variant returned both classes for every record: 100% coverage, no useful
-single-label decision. These are fixed small configurations, not SOTA claims.
+[Annual report](research/sfo_transfer/results/REPORT.zh-CN.md) · [Official sources and hashes](research/sfo_transfer/source_manifest.json).
 
-[Annual study](research/sfo_transfer/README.md) · [Results](research/sfo_transfer/results/REPORT.zh-CN.md) ·
-[Official sources and hashes](research/sfo_transfer/source_manifest.json)
+### 4. Make results auditable, not dependent on a leaderboard
 
-## Reproduce, inspect, or extend
+Fixed protocols isolate fitting, tuning, probability calibration, conformal calibration
+and testing. Source/split hashes, seeds, effective configs, raw/selected aggregate metrics
+and numerical verifiers make each headline traceable. Negative arms and costs remain visible.
+This improves **inspection and reproducibility**, not external validity by itself.
 
-| Goal | Entry point |
-|---|---|
-| Run a CPU smoke / full study | [Research usage](docs/RESEARCH_USAGE.md) — install `.[research]`; smoke defaults to CPU, full runs accept `--device cpu` |
-| Get official SFO files | `experience-reliability fetch-sfo` — pinned files, optional explicit proxy, no hidden downloads |
-| Generate fictional MCAR/MAR/MNAR data | [Synthetic mechanisms](research/synthetic_mechanisms/README.md) — 9,500 unique IDs, 18,500 rows including paired variants |
-| Understand the evidence | [Evidence map](docs/EVIDENCE_MAP.md) and [protocols](docs/INDEX.md#protocols-and-results) |
-| Contribute or maintain | [Contributing](CONTRIBUTING.md), [maintenance](MAINTENANCE.md), [security](SECURITY.md) |
+The separate [synthetic suite](research/synthetic_mechanisms/README.md) has **9,500 unique
+fictional IDs / 18,500 rows including paired masks**. It lets you vary MCAR/MAR/MNAR and
+mechanism shift without relabelling invented people as real evidence. None enters SFO validation.
+
+## Reproduce or extend
 
 ```bash
-# Install a compatible PyTorch build first, then:
+# Install a hardware-compatible PyTorch build first, then:
 python -m pip install -e ".[research,dev]"
+# Requires the documented source survey; smoke is not a source-data-free simulation:
 experience-reliability study --smoke --device cpu --out artifacts/my_smoke
-# With source data present; preserves the published configuration in a new run:
-experience-reliability study --device cpu --out artifacts/my_controlled_run
+# Generate fictional fixtures without source-survey data:
+experience-reliability synthetic-suite --out artifacts/my_synthetic_suite
 ```
 
-Run commands from the clone root. Raw surveys, IDs, per-row predictions and downloaded
-weights are excluded. New runs record effective configuration and refuse to overwrite
-completed runs. Published metrics describe their recorded environment; dependency updates
-do not retroactively reproduce the same bits. [Environment notes](docs/ENVIRONMENTS.md).
+Run from the clone root. See [feature-specific commands](docs/FEATURES.md),
+[installation and data setup](docs/RESEARCH_USAGE.md), [environment contract](docs/ENVIRONMENTS.md)
+and [documentation index](docs/INDEX.md). The report command exports machine metrics, CSVs,
+plots and HTML; the narrative research reports are separately authored interpretations.
 
-## Methods and scope
+## Methods, evidence and limits
 
-[CatBoost (NeurIPS 2018)](https://arxiv.org/abs/1706.09516),
-[ordinary TabM (ICLR 2025)](https://arxiv.org/abs/2410.24210),
-[temperature scaling (ICML 2017)](https://proceedings.mlr.press/v70/guo17a.html), and
-[LAC / an explicit non-random inclusive APS variant (NeurIPS 2020)](https://arxiv.org/abs/2006.02544).
-This is a controlled application and failure analysis, not a new classifier or theorem.
+Built on [CatBoost, NeurIPS 2018](https://arxiv.org/abs/1706.09516),
+[ordinary TabM, ICLR 2025](https://arxiv.org/abs/2410.24210),
+[temperature scaling, ICML 2017](https://proceedings.mlr.press/v70/guo17a.html), and
+[LAC / a documented non-random inclusive APS variant, NeurIPS 2020](https://arxiv.org/abs/2006.02544).
+This is a controlled application and failure-analysis toolkit, **not a new classifier or theorem**.
 
-The airline survey has unresolved collection provenance; its holdout was new to the pilot,
-not a new population. SFO has official sources but only two historical years, an investigator-defined
-label threshold and incomplete sampling-design information. Neither study establishes causal
-service improvement, future-year reliability, production safety or real operating savings.
-Synthetic records are fictional and never mixed into annual validation. [Data rights](data/README.md).
-
-The repository name is retained for compatibility. Competition-era code is explicitly
-[legacy](docs/legacy/INDEX.md); old binaries and raw notebook outputs are absent from this
-release tree, while Git history and the original tag remain intact. Code: [MIT](LICENSE).
+- [Research story](docs/RESEARCH_STORY.md), [evidence map](docs/EVIDENCE_MAP.md), [protocols and reports](docs/INDEX.md#protocols-and-results).
+- [Contributing](CONTRIBUTING.md), [maintenance](MAINTENANCE.md), [security](SECURITY.md), [changelog](CHANGELOG.md).
+- The airline source has unresolved provenance; the SFO task has only two historical years,
+  an investigator-defined target threshold and incomplete sampling design. No causal service,
+  production safety, future-year, subgroup-coverage or business-return guarantee is made.
+- The [legacy competition interface](docs/legacy/INDEX.md) remains separate. Current tree:
+  no raw surveys, per-record predictions or legacy model blobs; existing Git history is retained.
+  Code [MIT](LICENSE); [data retain source terms](data/README.md).
