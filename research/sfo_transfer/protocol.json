@@ -1,0 +1,60 @@
+{
+  "protocol": "sfo-2016-to-2017-low-rating-v1",
+  "data_dir": "data/external/sfo",
+  "expected_sha256": {
+    "survey_2016.csv": "731ea430d8ab64c0e1cced851b629f7a2e15b0ed0f5a51632b3947ac8fa19f8c",
+    "survey_2017.csv": "171423b74247f1c0144a93104ef19265975be6a78c6665a7319d8efbc7d1493e"
+  },
+  "source_year": 2016,
+  "test_year": 2017,
+  "target": "Q7ALL<=3 among codes1..5; low_overall_airport_rating=1",
+  "group": "RUNID",
+  "split_seed": 20261206,
+  "group_fractions": {
+    "train": 0.6,
+    "tune": 0.15,
+    "probability_calibration": 0.125,
+    "conformal_calibration": 0.125
+  },
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "models": [
+    "logistic",
+    "catboost",
+    "tabm"
+  ],
+  "catboost": {
+    "iterations": 500,
+    "depth": 5,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 3,
+    "thread_count": 4,
+    "early_stopping_rounds": 50
+  },
+  "tabm": {
+    "epochs": 100,
+    "batch_size": 128,
+    "patience": 15,
+    "k": 8,
+    "d_block": 128
+  },
+  "device": "cuda",
+  "calibrators": [
+    "identity",
+    "temperature",
+    "sigmoid",
+    "isotonic"
+  ],
+  "conformal_methods": [
+    "lac",
+    "aps"
+  ],
+  "alphas": [
+    0.1
+  ],
+  "decision_nominal_coverage": 0.9,
+  "cluster_bootstrap_resamples": 500
+}

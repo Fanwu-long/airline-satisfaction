@@ -20,6 +20,7 @@ htmlcov/
 # Data - never publish competition data
 data/raw/
 data/original/*.csv
+data/external/
 !data/README.md
 
 # Large generated artifacts
