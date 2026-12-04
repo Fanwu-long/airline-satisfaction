@@ -81,6 +81,8 @@ jobs:
           python scripts/check_research_docs.py
           node scripts/check_evidence_page.mjs
           python scripts/audit_release_tree.py
+          python scripts/fetch_banking77.py
+          python scripts/verify_reviewflow.py
 
   container:
     name: CPU container smoke
