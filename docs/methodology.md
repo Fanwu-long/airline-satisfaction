@@ -98,4 +98,4 @@ the library is present.
 * Exact equality across BLAS/CPU/GPU versions is not guaranteed. CatBoost variation is
   typically within ±0.0002 AUC.
 * Prediction arrays are not committed. Run `train --model catboost` to regenerate
-  them; reference metrics are in `reports/results.json`.
+  them; the archived competition snapshot is `docs/legacy/v1_leaderboard_snapshot.json`.

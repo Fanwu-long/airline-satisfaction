@@ -1,6 +1,7 @@
 # ReviewFlow
 
 [![CI](https://github.com/Fanwu-long/airline-satisfaction/actions/workflows/ci.yml/badge.svg)](https://github.com/Fanwu-long/airline-satisfaction/actions/workflows/ci.yml)
+[![Verified numbers](https://img.shields.io/badge/numbers-recomputed%20in%20CI-00877e)](https://github.com/Fanwu-long/airline-satisfaction/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.10–3.14-356C8C)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-00877e)](LICENSE)
 

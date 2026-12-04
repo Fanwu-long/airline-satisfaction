@@ -132,7 +132,7 @@ airline-satisfaction/
 ├── tests/                 # 单元测试
 ├── notebooks/01_eda.ipynb # 已执行的 EDA
 ├── docs/                  # 方法、结果、模型卡、CLI、API
-├── reports/               # 图表与 results.json
+├── reports/               # 图表
 └── artifacts/model/       # 导出的 CatBoost 模型包
 ```
 

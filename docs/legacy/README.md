@@ -144,7 +144,7 @@ airline-satisfaction/
 ├── tests/                 # 22 unit tests
 ├── notebooks/01_eda.ipynb # executed exploratory analysis
 ├── docs/                  # methodology, results, model card, CLI, API
-├── reports/               # figures and results.json
+├── reports/               # figures
 └── artifacts/model/       # exported CatBoost bundle
 ```
 

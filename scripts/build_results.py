@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 METRICS = ROOT / "artifacts" / "metrics"
-OUT = ROOT / "reports" / "results.json"
+OUT = ROOT / "docs" / "legacy" / "v1_leaderboard_snapshot.json"
 
 FIELDS = [
     "auc",
