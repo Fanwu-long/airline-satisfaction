@@ -31,6 +31,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+          fetch-tags: true
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
@@ -59,6 +60,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+          fetch-tags: true
           fetch-tags: true
       - uses: actions/setup-python@v6
         with:
@@ -93,5 +95,6 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+          fetch-tags: true
       - run: docker build --tag experience-reliability:ci .
       - run: docker run --rm --network none experience-reliability:ci

@@ -9,7 +9,8 @@ Neither is a hosted prediction service.
 
 | You want to… | Read / run |
 |---|---|
-| Route model scores with a finite review budget | [ReviewFlow story](REVIEWFLOW.md) / [中文](REVIEWFLOW.zh-CN.md); `reviewflow serve` |
+| Route model scores with a finite review budget | [ReviewFlow story](REVIEWFLOW.md) / [中文](REVIEWFLOW.zh-CN.md); [quick start](QUICKSTART.md); `reviewflow serve` |
+| Review the full held-back queue | [Pilot protocol](../research/reviewflow/human_pilot/PROTOCOL.md) |
 | Read the frozen BANKING77 measurement | [Protocol](reviewflow/BENCHMARK_PROTOCOL.md), [aggregates](../research/reviewflow/benchmark_summary.txt) |
 | Understand available research functions and contracts | [Feature guide](FEATURES.md) with commands and prerequisites |
 | Inspect fictional questionnaire inputs | [Examples](../examples/README.md); no data or model needed |
