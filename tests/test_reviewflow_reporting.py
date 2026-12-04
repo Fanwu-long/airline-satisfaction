@@ -43,6 +43,30 @@ def test_report_separates_agreement_from_accuracy(tmp_path):
     assert "not unbiased" in report["agreement_note"]
 
 
+def test_replay_keeps_revision_after_capacity_promotion():
+    events = [
+        {"event": "batch_created", "item_id": None, "payload": {"review_capacity": 1}},
+        {
+            "event": "capacity_added",
+            "item_id": None,
+            "payload": {"review_capacity": 2, "promoted_item_ids": ["b"]},
+        },
+        {
+            "event": "review_approve",
+            "item_id": "b",
+            "payload": {
+                "previous_revision": 1,
+                "revision": 2,
+                "predicted_label": "alpha",
+                "final_label": "alpha",
+            },
+        },
+    ]
+    replayed = replay_events(events)
+    assert replayed["items"]["b"]["revision"] == 2
+    assert replayed["review_capacity"] == 2
+
+
 def test_replay_detects_a_broken_revision():
     events = [
         {"event": "batch_created", "item_id": None, "payload": {"review_capacity": 1}},

@@ -677,8 +677,11 @@ def verify_results(path: Path) -> dict:
         > 1e-12
     ):
         raise ValueError("Accepted error does not match its count")
-    if interval[1] <= result["threshold"]["primary"]["target"]:
-        raise ValueError("Exact Wilson bound must retain the disclosed over-target result")
+    recomputed = wilson_interval(test["accepted_error_count"], test["accepted_records"])
+    if recomputed is None or any(
+        abs(left - right) > 1e-12 for left, right in zip(interval, recomputed, strict=True)
+    ):
+        raise ValueError("Stored Wilson interval does not match the accepted-error count")
     if (
         review["held_back_count"] + test["accepted_records"]
         != result["always_auto"]["test"]["temperature"]["records"]

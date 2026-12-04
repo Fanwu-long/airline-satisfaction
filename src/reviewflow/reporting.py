@@ -61,8 +61,9 @@ def replay_events(events: list[dict]) -> dict:
         elif kind == "capacity_added":
             capacity = payload["review_capacity"]
             for item_id in payload["promoted_item_ids"]:
-                items.setdefault(item_id, {"revision": 0, "status": "pending"})
-                items[item_id]["status"] = "review_queued"
+                current = items.setdefault(item_id, {"revision": 0, "status": "pending"})
+                current["status"] = "review_queued"
+                current["revision"] = current.get("revision", 0) + 1
         else:
             raise ValueError(f"Unknown event: {kind}")
     return {"review_capacity": capacity, "items": items, "events": len(events)}
