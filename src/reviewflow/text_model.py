@@ -109,7 +109,8 @@ def temperature_probabilities(logits: np.ndarray, temperature: float = 1.0) -> n
     values = np.asarray(logits, dtype=float)
     if values.ndim != 2 or values.shape[1] < 2 or not np.all(np.isfinite(values)):
         raise ValueError("logits must be a finite two-dimensional multiclass array")
-    scaled = values / temperature
+    # Keep the benchmark and workbench on the same clipped temperature scale.
+    scaled = np.clip(values, -60.0, 60.0) / temperature
     if not np.all(np.isfinite(scaled)):
         raise ValueError("Temperature scaling overflowed")
     return softmax(scaled, axis=1)

@@ -1088,6 +1088,41 @@
       "accepted_error": 0.0495,
       "coverage": 0.8754,
       "feasible": true,
+      "held_back_review": {
+        "accepted_error_count": 112,
+        "held_back_count": 399,
+        "held_back_error_count": 194,
+        "rows": [
+          {
+            "assumption": "hypothetical perfect correction of opened records; not a measured reviewer",
+            "held_back_errors_captured": 0,
+            "residual_error_count": 306,
+            "residual_error_rate": 0.0994,
+            "review_size": 0
+          },
+          {
+            "assumption": "hypothetical perfect correction of opened records; not a measured reviewer",
+            "held_back_errors_captured": 67,
+            "residual_error_count": 239,
+            "residual_error_rate": 0.0776,
+            "review_size": 100
+          },
+          {
+            "assumption": "hypothetical perfect correction of opened records; not a measured reviewer",
+            "held_back_errors_captured": 122,
+            "residual_error_count": 184,
+            "residual_error_rate": 0.0597,
+            "review_size": 200
+          },
+          {
+            "assumption": "hypothetical perfect correction of opened records; not a measured reviewer",
+            "held_back_errors_captured": 194,
+            "residual_error_count": 112,
+            "residual_error_rate": 0.0364,
+            "review_size": 399
+          }
+        ]
+      },
       "policy": {
         "accepted_error": 0.0495,
         "accepted_records": 1314,
@@ -1105,11 +1140,17 @@
       "tau": 0.685,
       "test": {
         "accepted_error": 0.0418,
+        "accepted_error_count": 112,
+        "accepted_error_exact": 0.04177545691906005,
         "accepted_records": 2681,
         "coverage": 0.8705,
         "error_wilson95": [
           0.0348,
           0.05
+        ],
+        "error_wilson95_exact": [
+          0.03483458747688188,
+          0.05002762562351108
         ],
         "review_volume": 0.1295,
         "tau": 0.685

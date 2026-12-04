@@ -305,19 +305,27 @@ def routing_metrics(probabilities: np.ndarray, y: np.ndarray, tau: float) -> dic
             "tau": _rate(tau),
             "coverage": 0.0,
             "accepted_error": None,
+            "accepted_error_exact": None,
             "review_volume": 1.0,
             "accepted_records": 0,
+            "accepted_error_count": 0,
             "error_wilson95": None,
+            "error_wilson95_exact": None,
         }
     correct = probabilities.argmax(axis=1) == y
     errors = int((~correct[accepted]).sum())
+    exact_error = errors / int(accepted.sum())
+    exact_interval = wilson_interval(errors, int(accepted.sum()))
     return {
         "tau": _rate(tau),
         "coverage": _rate(coverage),
-        "accepted_error": _rate(errors / accepted.sum()),
+        "accepted_error": _rate(exact_error),
+        "accepted_error_exact": exact_error,
         "review_volume": _rate(1.0 - coverage),
         "accepted_records": int(accepted.sum()),
-        "error_wilson95": [_rate(v) for v in wilson_interval(errors, int(accepted.sum())) or ()],
+        "accepted_error_count": errors,
+        "error_wilson95": [_rate(value) for value in exact_interval or ()],
+        "error_wilson95_exact": list(exact_interval or ()),
     }
 
 
@@ -334,6 +342,35 @@ def _queue(
         rng = np.random.default_rng(seed)
         return rng.choice(len(confidences), size=size, replace=False)
     raise ValueError(f"Unknown queue strategy: {strategy}")
+
+
+def held_back_review(confidences: np.ndarray, correct: np.ndarray, tau: float) -> dict:
+    """Staffing choices inside the records rejected by one frozen threshold."""
+    held = np.flatnonzero(confidences < tau)
+    order = np.lexsort((held, confidences[held]))
+    ordered = held[order]
+    held_errors = int((~correct[ordered]).sum())
+    total_errors = int((~correct).sum())
+    total = len(confidences)
+    sizes = [0, *sorted({size for size in (100, 200, len(ordered)) if 0 < size <= len(ordered)})]
+
+    def row(size: int) -> dict:
+        captured = int((~correct[ordered[:size]]).sum()) if size else 0
+        residual = total_errors - captured
+        return {
+            "review_size": size,
+            "held_back_errors_captured": captured,
+            "residual_error_count": residual,
+            "residual_error_rate": _rate(residual / total),
+            "assumption": "hypothetical perfect correction of opened records; not a measured reviewer",
+        }
+
+    return {
+        "held_back_count": int(len(ordered)),
+        "held_back_error_count": held_errors,
+        "accepted_error_count": total_errors - held_errors,
+        "rows": [row(size) for size in sizes],
+    }
 
 
 def review_budget_metrics(
@@ -503,6 +540,7 @@ def evaluate(
                 **primary,
                 "policy": routing_metrics(policy_probabilities, policy_y, primary["tau"]),
                 "test": routing_metrics(test_probabilities, test_y, primary["tau"]),
+                "held_back_review": held_back_review(test_confidence, test_correct, primary["tau"]),
             },
             "sensitivity": {
                 **sensitivity,

@@ -37,7 +37,7 @@ estimate of 112 wrong. Of the 399 held back, 194 are actual model errors.
 
 The left panel answers how many messages leave automatically: 2,681 need not be opened,
 and the point estimate says 112 of them are wrong (4.18%). Its exact 95% Wilson interval is
-3.483%–5.003%. Rounding the bound to 5.00% hides that it is just above the target, so the
+3.483%–5.003%. The stored four-decimal bound rounds this to 5.00%, so the
 result does not prove the pre-registered 5% limit. The right panel answers a different
 question: reviewing the least certain 20% of all 3,080 messages reaches 84% of model errors.
 It is not the queue created by the left panel, and the two numbers must not be multiplied.
@@ -47,7 +47,7 @@ The evidence is a frozen TF-IDF baseline on [BANKING77](https://aclanthology.org
 The test split was not used to fit the model, the temperature or the threshold.
 [Protocol](docs/reviewflow/BENCHMARK_PROTOCOL.md).
 
-![A 5% accepted-error target, chosen off the test split, accepts 87% of test messages at 4.2% error](reports/figures/reviewflow/risk_coverage.png)
+![A 5% accepted-error target, chosen on a held-out policy split, accepts 87% of test messages at 4.2% error](reports/figures/reviewflow/risk_coverage.png)
 
 A threshold selected for at most 5% accepted error on a held-out policy split has a test
 point estimate of **4.18%** (112 / 2,681) while sending **87.05%** automatically. The exact

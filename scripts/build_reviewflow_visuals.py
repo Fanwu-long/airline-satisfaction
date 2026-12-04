@@ -506,7 +506,7 @@ def outcome_comparison(results: dict, out: Path) -> Path:
         "#E5F4EE",
         [
             (f"{accepted:,}", "messages leave without review"),
-            (f"{accepted_errors}", "of those are still wrong (4.18%)"),
+            (f"{accepted_errors}", f"of those are still wrong ({routed['accepted_error']:.2%})"),
             (f"{reviewed}", "uncertain messages stay for people"),
         ],
     )
@@ -517,7 +517,7 @@ def outcome_comparison(results: dict, out: Path) -> Path:
         [
             (f"{queue}", "messages a person would open"),
             (f"{captured}", f"of all {total_errors} model errors are in them"),
-            ("4.2x", "more errors than reviewing at random"),
+            (f"{budget['confidence_lift_vs_random']:.1f}x", "more errors than reviewing at random"),
         ],
     )
     figure.text(
@@ -537,16 +537,27 @@ def outcome_comparison(results: dict, out: Path) -> Path:
 
 def threshold_review(results: dict, out: Path) -> Path:
     """Show staffing for the records the frozen threshold actually holds back."""
-    routed = results["threshold"]["primary"]["test"]
     total = results["always_auto"]["test"]["temperature"]["records"]
-    if total != 3080 or routed["accepted_records"] != 2681 or routed["tau"] != 0.685:
-        raise ValueError("Joint review figure is pinned to the frozen 3,080-row evaluation")
-    rows = [
-        ("Review all 399 held-back messages", "399", "194 / 194", "112 / 3,080 = 3.64%"),
-        ("Review the least certain half", "200", "122 / 194", "184 / 3,080 = 5.97%"),
-        ("Review the least certain quarter", "100", "67 / 194", "239 / 3,080 = 7.76%"),
-        ("Review none of them", "0", "0 / 194", "306 / 3,080 = 9.94%"),
-    ]
+    review = results["threshold"]["primary"]["held_back_review"]
+    held = review["held_back_count"]
+    held_errors = review["held_back_error_count"]
+    labels = {
+        0: "Review none of them",
+        100: "Review the least certain quarter",
+        200: "Review the least certain half",
+        held: "Review every held-back message",
+    }
+    rows = []
+    for row in reversed(review["rows"]):
+        size = row["review_size"]
+        rows.append(
+            (
+                labels.get(size, f"Review {size:,}"),
+                f"{size:,}",
+                f"{row['held_back_errors_captured']:,} / {held_errors:,}",
+                f"{row['residual_error_count']:,} / {total:,} = {row['residual_error_rate']:.2%}",
+            )
+        )
     figure, ax = framed_figure(10.4, 5.5, bottom=0.18)
     ax.axis("off")
     ax.set_xlim(0, 1)
@@ -563,12 +574,17 @@ def threshold_review(results: dict, out: Path) -> Path:
     ax.text(
         0,
         1.005,
-        "The frozen rule holds back 399 of 3,080 test messages. This is not the separate 20% budget.",
+        f"The frozen rule holds back {held:,} of {total:,} test messages. This is not the separate 20% budget.",
         fontsize=9.5,
         color=BRAND["muted"],
         transform=ax.transAxes,
     )
-    headers = ["Choice", "People open", "Held-back errors found", "Errors still left in all 3,080"]
+    headers = [
+        "Choice",
+        "People open",
+        "Held-back errors found",
+        f"Errors still left in all {total:,}",
+    ]
     xs = [0.0, 0.43, 0.60, 0.80]
     for x, header in zip(xs, headers, strict=True):
         ax.text(x, 0.86, header, fontsize=9, fontweight="bold", color=BRAND["slate"])
