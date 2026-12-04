@@ -162,6 +162,15 @@ def test_rejects_invalid_records_container(records):
         plan_batch(LABELS, records, Policy())
 
 
+def test_near_tie_from_decimal_text_still_requires_review():
+    first = record("decimal-tie")
+    first["scores"] = {"intent_a": 0.1 + 0.25, "intent_b": 0.1 + 0.25, "intent_c": 0.3}
+    planned = plan_batch(LABELS, [first], Policy(confidence_threshold=0.2, review_capacity=1))
+    assert planned[0]["routing_reason"] == "ambiguous_top_tie"
+    assert planned[0]["status"] == "review_queued"
+    assert planned[0]["margin"] == 0
+
+
 def test_rejects_duplicate_ids_and_record_limit_atomically():
     for records in ([record(), record()], [record(str(i)) for i in range(10001)]):
         with pytest.raises(ValueError):

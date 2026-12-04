@@ -535,6 +535,77 @@ def outcome_comparison(results: dict, out: Path) -> Path:
     return path
 
 
+def threshold_review(results: dict, out: Path) -> Path:
+    """Show staffing for the records the frozen threshold actually holds back."""
+    routed = results["threshold"]["primary"]["test"]
+    total = results["always_auto"]["test"]["temperature"]["records"]
+    if total != 3080 or routed["accepted_records"] != 2681 or routed["tau"] != 0.685:
+        raise ValueError("Joint review figure is pinned to the frozen 3,080-row evaluation")
+    rows = [
+        ("Review all 399 held-back messages", "399", "194 / 194", "112 / 3,080 = 3.64%"),
+        ("Review the least certain half", "200", "122 / 194", "184 / 3,080 = 5.97%"),
+        ("Review the least certain quarter", "100", "67 / 194", "239 / 3,080 = 7.76%"),
+        ("Review none of them", "0", "0 / 194", "306 / 3,080 = 9.94%"),
+    ]
+    figure, ax = framed_figure(10.4, 5.5, bottom=0.18)
+    ax.axis("off")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.text(
+        0,
+        1.08,
+        "After the threshold: how many held-back messages need a person?",
+        fontsize=15,
+        fontweight="bold",
+        color=BRAND["navy"],
+        transform=ax.transAxes,
+    )
+    ax.text(
+        0,
+        1.005,
+        "The frozen rule holds back 399 of 3,080 test messages. This is not the separate 20% budget.",
+        fontsize=9.5,
+        color=BRAND["muted"],
+        transform=ax.transAxes,
+    )
+    headers = ["Choice", "People open", "Held-back errors found", "Errors still left in all 3,080"]
+    xs = [0.0, 0.43, 0.60, 0.80]
+    for x, header in zip(xs, headers, strict=True):
+        ax.text(x, 0.86, header, fontsize=9, fontweight="bold", color=BRAND["slate"])
+    for index, row in enumerate(rows):
+        y = 0.72 - index * 0.15
+        face = "#E5F4EE" if index == 0 else "#FAFBFA"
+        ax.add_patch(
+            FancyBboxPatch(
+                (0, y - 0.045),
+                0.98,
+                0.12,
+                boxstyle="round,pad=0.003,rounding_size=0.008",
+                facecolor=face,
+                edgecolor=BRAND["line"],
+                linewidth=0.8,
+            )
+        )
+        for x, value in zip(xs, row, strict=True):
+            ax.text(
+                x + 0.015,
+                y + 0.012,
+                value,
+                fontsize=10,
+                color=BRAND["navy"],
+                fontweight="bold" if index == 0 else "normal",
+                va="center",
+            )
+    caption(
+        figure,
+        "Counts come from one scoring of the saved model at tau 0.685. Residual error assumes every opened message is corrected; that assumption is not measured with real reviewers. The 2,681 automatic messages still contain 112 errors.",
+    )
+    path = out / "threshold_review.png"
+    figure.savefig(path)
+    plt.close(figure)
+    return path
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -552,6 +623,7 @@ def main(argv: list[str] | None = None) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     paths = [
         outcome_comparison(results, args.out),
+        threshold_review(results, args.out),
         risk_coverage(results, args.out),
         review_yield(results, args.out),
         calibration(results, args.out),

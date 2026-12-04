@@ -113,7 +113,7 @@ def plan_batch(labels: list[str], records: list[dict], policy: Policy) -> list[d
         confidence = scores[predicted]
         margin = confidence - scores[ordered[1]]
         audit = False
-        if margin == 0:
+        if margin <= 1e-12:
             reason = "ambiguous_top_tie"
         elif confidence < policy.confidence_threshold:
             reason = "uncertain"

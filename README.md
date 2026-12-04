@@ -32,11 +32,12 @@ and not a banking decision.
 
 ![The same 3,080 messages: 2,681 can leave automatically with 112 errors, while reviewing the least certain 616 finds 257 of 306 model errors](reports/figures/reviewflow/outcome_comparison.png)
 
-The left panel is the risk target: 87% of messages need not be opened, and 4.18% of those
-automatic decisions are still wrong. The right panel is review order: opening the least
-certain 20% reaches 84% of the model's errors, against 20% for a random sample of the same
-size. The dataset has no record of whether a person would actually correct them, so this is
-not a measured time saving or staffing result.
+The left panel answers how many messages leave automatically: 2,681 need not be opened,
+and the point estimate says 112 of them are wrong (4.18%). Its exact 95% Wilson interval is
+3.483%–5.003%. Rounding the bound to 5.00% hides that it is just above the target, so the
+result does not prove the pre-registered 5% limit. The right panel answers a different
+question: reviewing the least certain 20% of all 3,080 messages reaches 84% of model errors.
+It is not the queue created by the left panel, and the two numbers must not be multiplied.
 
 The evidence is a frozen TF-IDF baseline on [BANKING77](https://aclanthology.org/2020.nlp4convai-1.5/)
 (Casanueva et al., ACL 2020; CC-BY 4.0): 77 customer intents, 10,003 train / 3,080 official test.
@@ -45,9 +46,18 @@ The test split was not used to fit the model, the temperature or the threshold.
 
 ![A 5% accepted-error target, chosen off the test split, accepts 87% of test messages at 4.2% error](reports/figures/reviewflow/risk_coverage.png)
 
-A threshold selected for **at most 5% accepted error** on a held-out policy split transfers to
-the official test split: **87.05%** of messages go out automatically at **4.18%** error
-(Wilson 95% interval 3.48–5.00%). Sending every message automatically is wrong **9.94%** of the time.
+A threshold selected for at most 5% accepted error on a held-out policy split has a test
+point estimate of **4.18%** (112 / 2,681) while sending **87.05%** automatically. The exact
+Wilson 95% interval is **3.483%–5.003%**, so the pre-registered limit is met by the point
+estimate but not strictly contained by the interval. Sending every message automatically is
+wrong **9.94%** of the time.
+
+The threshold holds back **399** messages. Reviewing all of them, assuming every correction
+is right, leaves **3.64%** error across the batch. Reviewing only its least certain 200 or
+100 leaves **5.97%** or **7.76%**. Those are the staffing choices for this policy. They are
+separate from the 20% sample drawn from all 3,080 messages below.
+
+![The 399 messages held back by the frozen threshold, with residual error after three review sizes](reports/figures/reviewflow/threshold_review.png)
 
 ![Reviewing the least confident 20% captures 84% of model errors, against 20% for a random queue](reports/figures/reviewflow/review_yield.png)
 
