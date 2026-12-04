@@ -13,7 +13,7 @@ being silently sent. If a person corrects it, the original suggestion remains.
 On 3,080 customer-test messages not used for tuning, 2,681 can pass unopened, with a point
 estimate of 112 wrong. Of the 399 held back, 194 are actual model errors.
 
-[中文](README.zh-CN.md) · [Story and evidence](docs/REVIEWFLOW.md) · [Protocol](docs/reviewflow/BENCHMARK_PROTOCOL.md) · [Earlier research track](docs/RESEARCH.md)
+[中文](README.zh-CN.md) · [Five-minute start](docs/QUICKSTART.md) · [Browser demo](docs/demo.html) · [Story and evidence](docs/REVIEWFLOW.md) · [Earlier research track](docs/RESEARCH.md)
 
 > Local prototype. It binds to 127.0.0.1, has no login, and does not claim measured time
 > savings, urgency detection or production readiness. Reviewer agreement on a selected queue

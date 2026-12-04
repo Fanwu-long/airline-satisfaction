@@ -48,6 +48,16 @@ def main():
         help="Ignored local output directory for aggregates and the model artifact",
     )
     benchmark.add_argument("--summary", type=Path, help="Optional text summary path")
+    report = sub.add_parser("report", help="Summarise one local batch without calling it accuracy")
+    report.add_argument("--db", type=Path, default=Path("artifacts/reviewflow/state.sqlite3"))
+    report.add_argument("--batch", required=True)
+    report.add_argument("--out", type=Path)
+    replay = sub.add_parser("replay", help="Rebuild and check an exported event history")
+    replay.add_argument("--events", type=Path, required=True)
+    verify = sub.add_parser("verify", help="Check a benchmark result against its exact fields")
+    verify.add_argument(
+        "--results", type=Path, default=Path("research/reviewflow/benchmark_results.json")
+    )
     args = parser.parse_args()
     if args.command == "serve":
         if not 1024 <= args.port <= 65535:
@@ -82,6 +92,25 @@ def main():
         if args.summary:
             forwarded += ["--summary", str(args.summary)]
         benchmark_main(forwarded)
+        return
+    if args.command == "report":
+        from .reporting import batch_report
+        from .store import SQLiteStore
+
+        payload = batch_report(SQLiteStore(args.db), args.batch)
+        encoded = json.dumps(payload, ensure_ascii=False, indent=2)
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(encoded + "\n", encoding="utf-8")
+        print(encoded)
+    elif args.command == "replay":
+        from .reporting import load_events, replay_events
+
+        print(json.dumps(replay_events(load_events(args.events)), ensure_ascii=False, indent=2))
+    else:
+        from .benchmark import verify_results
+
+        print(json.dumps(verify_results(args.results), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

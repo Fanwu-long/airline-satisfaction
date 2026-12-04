@@ -666,6 +666,41 @@ def summary_lines(result: dict) -> list[str]:
     return lines
 
 
+def verify_results(path: Path) -> dict:
+    """Check internal consistency. This does not re-download data or retrain the model."""
+    result = json.loads(Path(path).read_text(encoding="utf-8"))
+    test = result["threshold"]["primary"]["test"]
+    review = result["threshold"]["primary"]["held_back_review"]
+    interval = test["error_wilson95_exact"]
+    if (
+        abs(test["accepted_error_count"] / test["accepted_records"] - test["accepted_error_exact"])
+        > 1e-12
+    ):
+        raise ValueError("Accepted error does not match its count")
+    if interval[1] <= result["threshold"]["primary"]["target"]:
+        raise ValueError("Exact Wilson bound must retain the disclosed over-target result")
+    if (
+        review["held_back_count"] + test["accepted_records"]
+        != result["always_auto"]["test"]["temperature"]["records"]
+    ):
+        raise ValueError("Held-back and accepted counts do not cover the test split")
+    if (
+        review["held_back_error_count"] + review["accepted_error_count"]
+        != result["always_auto"]["test"]["temperature"]["error_count"]
+    ):
+        raise ValueError("Held-back and accepted errors do not cover all model errors")
+    return {
+        "path": str(path),
+        "tau": test["tau"],
+        "accepted_records": test["accepted_records"],
+        "accepted_error_count": test["accepted_error_count"],
+        "wilson_upper_exact": interval[1],
+        "held_back_count": review["held_back_count"],
+        "held_back_error_count": review["held_back_error_count"],
+        "consistent": True,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA)

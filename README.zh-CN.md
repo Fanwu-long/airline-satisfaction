@@ -9,7 +9,7 @@
 
 在 3,080 条未参与调参的客服测试消息上，2,681 条可以不打开，点估计有 112 条会错；被拦下的 399 条里有 194 条是真错。
 
-[English](README.md) · [故事与证据](docs/REVIEWFLOW.zh-CN.md) · [评测协议](docs/reviewflow/BENCHMARK_PROTOCOL.md) · [原研究线](docs/RESEARCH.zh-CN.md)
+[English](README.md) · [五分钟启动](docs/QUICKSTART.md) · [浏览器演示](docs/demo.html) · [故事与证据](docs/REVIEWFLOW.zh-CN.md) · [原研究线](docs/RESEARCH.zh-CN.md)
 
 > 本地原型。只监听 127.0.0.1，没有登录，不声称测得省时、紧急程度识别或生产可用性。被抽中队列上的人机一致率不是无偏准确率。
 

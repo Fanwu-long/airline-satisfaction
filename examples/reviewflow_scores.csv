@@ -1,0 +1,7 @@
+id,text,score::card_arrival,score::card_not_working,score::cancel_transfer,score::balance_query
+sample-001,Where can I track the replacement card?,0.91,0.04,0.03,0.02
+sample-002,The machine refused my card.,0.08,0.52,0.12,0.28
+sample-003,Please stop the transfer I sent by mistake.,0.02,0.02,0.94,0.02
+sample-004,The balance page does not make sense to me.,0.10,0.15,0.25,0.50
+sample-005,I cannot tell whether this is a card or transfer problem.,0.25,0.25,0.25,0.25
+sample-006,How much money is available in my account?,0.02,0.03,0.02,0.93
