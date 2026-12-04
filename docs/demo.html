@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReviewFlow 静态演示</title>
+  <style>
+    :root { color-scheme: light; --ink:#17354d; --muted:#526774; --line:#d8e3e3; --teal:#008477; --paper:#fff; --bg:#fafbfa; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 "Microsoft YaHei","PingFang SC",sans-serif; }
+    main { width:min(1080px,calc(100% - 32px)); margin:auto; padding:32px 0 48px; }
+    h1 { margin:8px 0; font-size:clamp(30px,5vw,48px); line-height:1.15; }
+    h2 { font-size:18px; margin:0; }
+    p { margin:0; }
+    a { color:#00695f; }
+    .lede { max-width:68ch; color:var(--muted); }
+    .layout { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr); gap:18px; margin-top:24px; }
+    .panel { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:16px; }
+    button, select, input { font:inherit; }
+    button { border:1px solid var(--line); background:#fff; border-radius:9px; min-height:36px; padding:6px 10px; cursor:pointer; }
+    button.primary { background:var(--teal); color:#fff; border-color:var(--teal); }
+    button:disabled { opacity:.45; cursor:not-allowed; }
+    .row { width:100%; text-align:left; display:grid; gap:2px; margin-bottom:8px; }
+    .row small, .muted { color:var(--muted); }
+    .row.selected { border-color:#9fd2c7; background:#e5f4ee; }
+    .pill { display:inline-block; border-radius:99px; padding:2px 8px; background:#eef2f4; font-size:12px; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+    input { width:100%; border:1px solid var(--line); border-radius:8px; padding:8px; }
+    pre { white-space:pre-wrap; background:#f7faf9; border-radius:8px; padding:10px; font-size:12px; }
+    @media (max-width:800px) { .layout { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <p class="muted">无需安装 · 12 类示例 · 手写分数 · 不上传数据</p>
+  <h1>先看一条没把握的消息。</h1>
+  <p class="lede">模型说“卡片无法使用”，置信度 0.52。直接发出有接近一半的机会是错的。这个页面把它放进仅有的两个复核名额；名额用完的消息停住，不会自动发出。所有操作只保存在你的浏览器里。</p>
+  <div class="layout">
+    <section class="panel">
+      <h2>今天的六条消息</h2>
+      <p id="summary" class="muted"></p>
+      <div id="list"></div>
+    </section>
+    <aside class="panel">
+      <h2 id="title">选择一条消息</h2>
+      <p id="text" class="lede"></p>
+      <p id="prediction"></p>
+      <div class="actions">
+        <button id="approve" class="primary" disabled>确认模型建议</button>
+        <button id="correct" disabled>改成余额查询</button>
+        <button id="unable" disabled>无法判断</button>
+      </div>
+      <label>复核人 <input id="reviewer" value="值班复核"></label>
+      <h2 style="margin-top:16px">留下的记录</h2>
+      <pre id="events">还没有操作。</pre>
+      <button id="reset">恢复初始演示</button>
+    </aside>
+  </div>
+</main>
+<script>
+const labels = ["卡片物流","卡片无法使用","取消转账","余额查询"];
+const seed = [
+  ["m1","新卡已经寄出了，我在哪里看送达日期？",[0.93,0.03,0.02,0.02]],
+  ["m2","机器拒绝了我的卡，我不知道发生了什么。",[0.08,0.52,0.12,0.28]],
+  ["m3","请帮我停掉刚刚误提交的转账。",[0.02,0.02,0.94,0.02]],
+  ["m4","余额页面上的数字我看不懂。",[0.10,0.15,0.25,0.50]],
+  ["m5","我分不清这是卡片问题还是转账问题。",[0.25,0.25,0.25,0.25]],
+  ["m6","我的账户现在还有多少可用余额？",[0.02,0.03,0.02,0.93]]
+];
+const threshold = 0.85, capacity = 2;
+let items = [], selected = null, events = [];
+function plan(rows) {
+  const planned = rows.map(([id,text,scores]) => {
+    const pairs = labels.map((label,i) => [label,scores[i]]).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0]));
+    const margin = pairs[0][1]-pairs[1][1];
+    const reason = margin===0 ? "最高分并列" : pairs[0][1]<threshold ? "低于 0.85" : "达到阈值";
+    return {id,text,predicted:pairs[0][0],confidence:pairs[0][1],reason,automatic:reason==="达到阈值",status:reason==="达到阈值"?"模型已发出":"等待名额",final:reason==="达到阈值"?pairs[0][0]:null,revision:0,reviewer:""};
+  });
+  planned.filter(item => !item.automatic).sort((a,b) => a.confidence-b.confidence || a.id.localeCompare(b.id)).forEach((item,index) => { if (index<capacity) item.status="待人复核"; });
+  return planned;
+}
+function save() { localStorage.setItem("reviewflow-static-demo", JSON.stringify({items,events})); }
+function load() {
+  const saved = localStorage.getItem("reviewflow-static-demo");
+  if (!saved) { items = plan(seed); events=[]; return; }
+  ({items,events} = JSON.parse(saved));
+}
+function render() {
+  const counts = items.reduce((acc,item) => (acc[item.status]=(acc[item.status]||0)+1, acc), {});
+  document.getElementById("summary").textContent = "自动发出 "+(counts["模型已发出"]||0)+" 条 · 待人复核 "+(counts["待人复核"]||0)+" 条 · 名额不足 "+(counts["等待名额"]||0)+" 条";
+  const list = document.getElementById("list"); list.replaceChildren();
+  items.forEach(item => {
+    const button = document.createElement("button"); button.className="row"+(selected&&selected.id===item.id?" selected":"");
+    button.innerHTML = "";
+    const title = document.createElement("strong"); title.textContent = item.text;
+    const meta = document.createElement("small"); meta.textContent = item.predicted+" · "+Math.round(item.confidence*100)+"%" ;
+    const state = document.createElement("span"); state.className="pill"; state.textContent=item.status;
+    button.append(title,meta,state);
+    button.onclick=() => { selected=item; render(); };
+    list.append(button);
+  });
+  const item = selected;
+  document.getElementById("title").textContent = item ? item.id : "选择一条消息";
+  document.getElementById("text").textContent = item ? item.text : "从左边选一条。分数是为了演示手写的，不是训练结果。";
+  document.getElementById("prediction").textContent = item ? "模型建议："+item.predicted+"（"+item.reason+"）" : "";
+  const editable = item && item.status==="待人复核";
+  ["approve","correct","unable"].forEach(id => document.getElementById(id).disabled=!editable);
+  document.getElementById("events").textContent = events.length ? events.map(event => event.time+"  "+event.text).join("\n") : "还没有操作。";
+}
+function decide(action) {
+  const item = selected; if (!item || item.status!=="待人复核") return;
+  const reviewer = document.getElementById("reviewer").value.trim() || "未署名";
+  item.revision += 1;
+  if (action==="approve") { item.status="人工已确定"; item.final=item.predicted; }
+  if (action==="correct") { item.status="人工已确定"; item.final="余额查询"; }
+  if (action==="unable") { item.status="无法判断"; item.final=null; }
+  item.reviewer=reviewer;
+  events.push({time:new Date().toLocaleTimeString("zh-CN",{hour12:false}), text:item.id+" 版本 "+item.revision+"："+item.status+"；原始建议“"+item.predicted+"”保留；最终“"+(item.final||"无")+"”；"+reviewer});
+  save(); render();
+}
+document.getElementById("approve").onclick=() => decide("approve");
+document.getElementById("correct").onclick=() => decide("correct");
+document.getElementById("unable").onclick=() => decide("unable");
+document.getElementById("reset").onclick=() => { localStorage.removeItem("reviewflow-static-demo"); items=plan(seed); events=[]; selected=items[1]; save(); render(); };
+load(); selected=items.find(item => item.status==="待人复核") || items[0]; render();
+</script>
+</body>
+</html>

@@ -29,7 +29,11 @@ def main():
                 continue
             target = unquote(target.split("#", 1)[0].strip("<>"))
             sibling = (path.parent / target).resolve()
-            base = ROOT if path.name in {"RESEARCH.md", "RESEARCH.zh-CN.md"} and not sibling.exists() else path.parent
+            base = (
+                ROOT
+                if path.name in {"RESEARCH.md", "RESEARCH.zh-CN.md"} and not sibling.exists()
+                else path.parent
+            )
             resolved = (base / target).resolve()
             try:
                 resolved.relative_to(ROOT.resolve())

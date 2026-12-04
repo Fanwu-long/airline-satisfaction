@@ -83,7 +83,9 @@ python -m reviewflow serve --model artifacts/reviewflow/benchmark/model
 ```
 
 Open `http://127.0.0.1:8765`. Without a model artifact, score import and the fictional demo
-still work. Raw BANKING77 text stays in ignored `data/external/`; only hashes and aggregates
+still work. To try it without installation, open the [browser-only demo](docs/demo.html):
+six hand-written messages, with approve, correct, and unable saved only in the browser.
+Raw BANKING77 text stays in ignored `data/external/`; only hashes and aggregates
 are committed.
 
 ![Local workbench on a hand-written six-message demo](reports/figures/reviewflow/workbench.png)

@@ -59,7 +59,7 @@ python -m reviewflow benchmark
 python -m reviewflow serve --model artifacts/reviewflow/benchmark/model
 ```
 
-打开 `http://127.0.0.1:8765`。没有模型文件时，分数导入和虚构演示仍然可用。BANKING77 原文留在被忽略的 `data/external/`；仓库只提交哈希和聚合结果。
+打开 `http://127.0.0.1:8765`。没有模型文件时，分数导入和虚构演示仍然可用。不想安装时，直接打开 [浏览器静态演示](docs/demo.html)：六条手写消息，确认、改正和无法判断只保存在本地浏览器。BANKING77 原文留在被忽略的 `data/external/`；仓库只提交哈希和聚合结果。
 
 ![手写六条演示上的本地工作台](reports/figures/reviewflow/workbench.png)
 
