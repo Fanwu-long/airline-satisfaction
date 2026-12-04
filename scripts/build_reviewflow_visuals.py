@@ -622,6 +622,50 @@ def threshold_review(results: dict, out: Path) -> Path:
     return path
 
 
+def full_test_outcome(results: dict, out: Path) -> Path:
+    """Summarise the published 3,080-message test result without adding reviewer data."""
+    auto = results["always_auto"]["test"]["temperature"]
+    routed = results["threshold"]["primary"]["test"]
+    held = results["threshold"]["primary"]["held_back_review"]
+    budget = next(row for row in results["review_budget"]["test"] if row["budget"] == 0.2)
+    figure, ax = framed_figure(10.6, 5.2, bottom=0.18)
+    ax.axis("off")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.text(
+        0,
+        1.08,
+        "Published test split: automatic decisions and review load",
+        fontsize=15,
+        fontweight="bold",
+        color=BRAND["navy"],
+        transform=ax.transAxes,
+    )
+    rows = [
+        ("Messages", f"{auto['records']:,}"),
+        ("Automatic", f"{routed['accepted_records']:,} ({routed['coverage']:.2%})"),
+        ("Held back", f"{held['held_back_count']:,}"),
+        (
+            "Errors in automatic",
+            f"{routed['accepted_error_count']:,} ({routed['accepted_error']:.2%})",
+        ),
+        ("Errors in held-back", f"{held['held_back_error_count']:,}"),
+        ("20% low-confidence capture", f"{budget['confidence_capture']:.2%}"),
+    ]
+    for index, (label, value) in enumerate(rows):
+        y = 0.82 - index * 0.12
+        ax.text(0.05, y, label, fontsize=12, color=BRAND["slate"])
+        ax.text(0.62, y, value, fontsize=13, fontweight="bold", color=BRAND["navy"])
+    caption(
+        figure,
+        "Counts come from the published model scores for all 3,080 official test messages. No human review is included in this figure.",
+    )
+    path = out / "full_test_outcome.png"
+    figure.savefig(path)
+    plt.close(figure)
+    return path
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -644,6 +688,7 @@ def main(argv: list[str] | None = None) -> int:
         review_yield(results, args.out),
         calibration(results, args.out),
         workflow_diagram(results, args.out),
+        full_test_outcome(results, args.out),
     ]
     for path in paths:
         print(path)

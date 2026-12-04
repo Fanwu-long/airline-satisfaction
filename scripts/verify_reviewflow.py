@@ -8,13 +8,12 @@ generation time and library-version metadata are reported but not treated as num
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import subprocess
 import tempfile
 from pathlib import Path
 
-from reviewflow.benchmark import evaluate
+from reviewflow.benchmark import evaluate, protocol_body_digest
 
 IGNORE = {"fit_seconds", "generated_at", "runtime"}
 
@@ -51,21 +50,31 @@ def first_difference(expected, actual, path="$"):
     return None if expected == actual else (path, expected, actual)
 
 
-def check_protocol(published: dict) -> None:
-    protocol_path = Path("docs/reviewflow/BENCHMARK_PROTOCOL.md")
-    digest = hashlib.sha256(protocol_path.read_bytes()).hexdigest()
-    stored = published["protocol"]["protocol_sha256"]
-    if digest != stored:
-        raise SystemExit(f"FAIL protocol SHA256 published={stored} current={digest}")
-    tag = subprocess.run(
-        ["git", "rev-parse", "protocol-reviewflow-v1"],
-        cwd=Path("."),
-        capture_output=True,
-        text=True,
+def git_output(args: list[str]) -> str:
+    result = subprocess.run(
+        ["git", *args], cwd=Path(__file__).resolve().parents[1], capture_output=True
     )
-    tag_sha = tag.stdout.strip() if tag.returncode == 0 else "not-created"
+    if result.returncode != 0:
+        raise SystemExit(f"FAIL git {' '.join(args)}")
+    return result.stdout.decode("utf-8")
+
+
+def check_protocol(published: dict) -> None:
+    protocol = published["protocol"]
+    current = protocol_body_digest(
+        Path("docs/reviewflow/BENCHMARK_PROTOCOL.md").read_text(encoding="utf-8")
+    )
+    tagged = protocol_body_digest(
+        git_output(["show", "protocol-reviewflow-v1:docs/reviewflow/BENCHMARK_PROTOCOL.md"])
+    )
+    tag_sha = git_output(["rev-parse", "protocol-reviewflow-v1"]).strip()
+    if current != protocol["protocol_sha256"] or tagged != protocol["protocol_sha256"]:
+        raise SystemExit("FAIL protocol body hash")
+    if tag_sha != protocol["protocol_commit"]:
+        raise SystemExit("FAIL protocol tag commit")
     print(f"protocol_tag: {tag_sha}")
-    print(f"protocol_sha256: {digest}")
+    print(f"protocol_sha256: {current}")
+    print("protocol_check: PASS")
 
 
 def main() -> int:

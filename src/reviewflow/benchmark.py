@@ -29,7 +29,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import FeatureUnion, Pipeline
 
-from .text_model import TextModel, decision_logits
+from .text_model import TextModel, decision_logits, temperature_probabilities
 
 SCHEMA = "reviewflow.benchmark.v1"
 DEFAULT_DATA = Path("data/external/banking77")
@@ -189,12 +189,6 @@ def fit_temperature(logits: np.ndarray, y: np.ndarray) -> float:
     if not result.success or not math.isfinite(result.x):
         raise RuntimeError("Temperature optimisation failed")
     return math.exp(float(result.x))
-
-
-def temperature_probabilities(logits: np.ndarray, temperature: float) -> np.ndarray:
-    if not math.isfinite(temperature) or temperature <= 0:
-        raise ValueError("temperature must be positive and finite")
-    return softmax(np.clip(logits, -60.0, 60.0) / temperature, axis=1)
 
 
 def wilson_interval(errors: int, total: int, z: float = 1.96) -> tuple[float, float] | None:
@@ -506,9 +500,8 @@ def evaluate(
         "protocol": {
             "document": "docs/reviewflow/BENCHMARK_PROTOCOL.md",
             "protocol_commit": "6dfde08e0c8481ae9994a10323c6a5574fc8b654",
-            "protocol_sha256": hashlib.sha256(
-                Path("docs/reviewflow/BENCHMARK_PROTOCOL.md").read_bytes()
-            ).hexdigest(),
+            "protocol_sha256": protocol_body_digest(PROTOCOL_PATH.read_text(encoding="utf-8")),
+            "protocol_digest_rule": "sha256 of body excluding Status: lines",
             "split_seed": SPLIT_SEED,
             "model_seed": MODEL_SEED,
             "fit_share": FIT_SHARE,
@@ -668,6 +661,18 @@ def summary_lines(result: dict) -> list[str]:
             f"queue error rate {entry['confidence_queue_error_rate']:.2%}"
         )
     return lines
+
+
+ROOT = Path(__file__).resolve().parents[2]
+PROTOCOL_PATH = ROOT / "docs/reviewflow/BENCHMARK_PROTOCOL.md"
+
+
+def protocol_body_digest(text: str) -> str:
+    """Hash the protocol body while allowing its status line to name a later tag."""
+    body = "".join(
+        line for line in text.splitlines(keepends=True) if not line.startswith("Status:")
+    )
+    return hashlib.sha256(body.encode("utf-8")).hexdigest()
 
 
 def verify_results(path: Path) -> dict:

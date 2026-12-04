@@ -71,7 +71,7 @@ python scripts/fetch_banking77.py
 python scripts/verify_reviewflow.py
 ```
 
-第二条命令会重新训练 CPU 基线，并逐字段比对已发布结果；`fit_seconds`、`generated_at` 和 `runtime` 不参与比对。协议首次提交是 `6dfde08e0c8481ae9994a10323c6a5574fc8b654`。
+第二条命令会重新训练 CPU 基线，并逐字段比对已发布结果；`fit_seconds`、`generated_at` 和 `runtime` 不参与比对。协议标签：[`protocol-reviewflow-v1`](https://github.com/Fanwu-long/airline-satisfaction/releases/tag/protocol-reviewflow-v1)。证据发布：[`evidence-reviewflow-v1`](https://github.com/Fanwu-long/airline-satisfaction/releases/tag/evidence-reviewflow-v1)。
 
 打开 `http://127.0.0.1:8765`。没有模型文件时，分数导入和手写演示仍然可用。不想安装可以直接打开 [浏览器静态演示](docs/demo.html)：六条手写消息，确认、改正和无法判断只保存在本地浏览器。BANKING77 原文留在被忽略的 `data/external/`；仓库只提交哈希和聚合结果。
 

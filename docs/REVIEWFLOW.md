@@ -103,6 +103,8 @@ falls from **0.1751 to 0.0072**, NLL from **0.5411 to 0.3606**, and Brier score 
 
 ![Reliability diagram before and after one held-out temperature](../reports/figures/reviewflow/calibration.png)
 
+![Published counts for all 3,080 official test messages](../reports/figures/reviewflow/full_test_outcome.png)
+
 ## What you can run locally
 
 ![ReviewFlow keeps model suggestion, human decision and audit state separate](../reports/figures/reviewflow/workflow.png)

@@ -71,7 +71,7 @@ python scripts/fetch_banking77.py
 python scripts/verify_reviewflow.py
 ```
 
-The second command retrains the CPU baseline and compares every published field except `fit_seconds`, `generated_at` and `runtime`. Protocol commit: `6dfde08e0c8481ae9994a10323c6a5574fc8b654`.
+The second command retrains the CPU baseline and compares every published field except `fit_seconds`, `generated_at` and `runtime`. Protocol tag: [`protocol-reviewflow-v1`](https://github.com/Fanwu-long/airline-satisfaction/releases/tag/protocol-reviewflow-v1). Evidence release: [`evidence-reviewflow-v1`](https://github.com/Fanwu-long/airline-satisfaction/releases/tag/evidence-reviewflow-v1).
 
 Open `http://127.0.0.1:8765`. Without a model artifact, score import and the hand-written demo still work. To try it without installation, open the [browser-only demo](docs/demo.html): six messages, with approve, correct and unable saved only in the browser. Raw BANKING77 text stays in the ignored `data/external/`; only hashes and aggregates are committed.
 
