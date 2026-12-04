@@ -220,6 +220,9 @@ def create_app(
         payload = demo_batch()
         if app.state.default_policy:
             payload["policy"] = {**payload["policy"], **app.state.default_policy}
+            payload["policy"]["policy_version"] = app.state.default_policy.get(
+                "policy_version", payload["policy"]["policy_version"]
+            )
         return payload
 
     @app.post("/api/batches", status_code=201)

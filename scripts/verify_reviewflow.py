@@ -61,9 +61,8 @@ def git_output(args: list[str]) -> str:
 
 def check_protocol(published: dict) -> None:
     protocol = published["protocol"]
-    current = protocol_body_digest(
-        Path("docs/reviewflow/BENCHMARK_PROTOCOL.md").read_text(encoding="utf-8")
-    )
+    protocol_path = Path(__file__).resolve().parents[1] / "docs/reviewflow/BENCHMARK_PROTOCOL.md"
+    current = protocol_body_digest(protocol_path.read_text(encoding="utf-8"))
     tagged = protocol_body_digest(
         git_output(["show", "protocol-reviewflow-v1:docs/reviewflow/BENCHMARK_PROTOCOL.md"])
     )

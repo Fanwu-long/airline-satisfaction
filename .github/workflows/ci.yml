@@ -61,7 +61,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-tags: true
-          fetch-tags: true
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -75,17 +75,24 @@ jobs:
           python -m pip install -e '.[research,dev,legacy,api]'
           python -m pip check
           python -c "import fastapi, lightgbm, tabm, torch, xgboost"
-      - name: Code, tests and evidence
-        run: |
-          python -m ruff check src tests api scripts
-          python -m ruff format --check src tests api scripts
-          python -m pytest --junitxml=artifacts/ci-tests.xml
-          python -c "import xml.etree.ElementTree as E; assert not list(E.parse('artifacts/ci-tests.xml').iter('skipped')), 'Full CI suite must not skip tests'"
-          python scripts/check_research_docs.py
-          node scripts/check_evidence_page.mjs
-          python scripts/audit_release_tree.py
-          python scripts/fetch_banking77.py
-          python scripts/verify_reviewflow.py
+      - name: Ruff check
+        run: python -m ruff check src tests api scripts
+      - name: Ruff format check
+        run: python -m ruff format --check src tests api scripts
+      - name: Pytest
+        run: python -m pytest --junitxml=artifacts/ci-tests.xml
+      - name: No skipped tests
+        run: python -c "import xml.etree.ElementTree as E; assert not list(E.parse('artifacts/ci-tests.xml').iter('skipped')), 'Full CI suite must not skip tests'"
+      - name: Research documentation links
+        run: python scripts/check_research_docs.py
+      - name: Evidence page
+        run: node scripts/check_evidence_page.mjs
+      - name: Release tree audit
+        run: python scripts/audit_release_tree.py
+      - name: Fetch pinned BANKING77
+        run: python scripts/fetch_banking77.py
+      - name: Recompute published benchmark
+        run: python scripts/verify_reviewflow.py
 
   container:
     name: CPU container smoke

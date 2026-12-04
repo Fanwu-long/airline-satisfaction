@@ -73,6 +73,8 @@ BANKING77 是带标签的公开客服消息：10,003 条训练、3,080 条官方
 
 ![留出温度缩放前后的可靠性曲线](../reports/figures/reviewflow/calibration.png)
 
+![已发布的全量测试统计：3,080 条消息、自动发出与拦截数量](../reports/figures/reviewflow/full_test_outcome.png)
+
 ## 本机可以运行什么
 
 ![ReviewFlow 把模型建议、人工决定和审计状态分开](../reports/figures/reviewflow/workflow.png)

@@ -8,6 +8,21 @@ from pathlib import Path
 
 from . import __version__
 from .demo import demo_batch
+from .engine import Policy
+
+
+def load_policy_file(path: Path | None, parser: argparse.ArgumentParser) -> dict | None:
+    """Read and validate a policy file at startup, not at first batch submission."""
+    if path is None:
+        return None
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        parser.error("Policy file must contain a JSON object")
+    try:
+        Policy(**payload)
+    except (TypeError, ValueError) as error:
+        parser.error(f"Policy file is invalid: {error}")
+    return payload
 
 
 def main():
@@ -24,7 +39,7 @@ def main():
         help="Explicit trusted local text model directory; never an uploaded pickle",
     )
     serve.add_argument("--port", type=int, default=8765)
-    serve.add_argument("--policy", type=Path, help="JSON policy merged into demo and text imports")
+    serve.add_argument("--policy", type=Path, help="JSON policy merged into the demo payload")
     demo = sub.add_parser(
         "export-demo", help="Export hand-written messages and illustrative scores"
     )
@@ -67,9 +82,7 @@ def main():
 
         from .api import create_app
 
-        policy = json.loads(args.policy.read_text(encoding="utf-8")) if args.policy else None
-        if policy is not None and not isinstance(policy, dict):
-            parser.error("Policy file must contain a JSON object")
+        policy = load_policy_file(args.policy, parser)
         app = create_app(args.db, args.model, policy)
         print(f"ReviewFlow local prototype: http://127.0.0.1:{args.port}")
         print("No authentication or enterprise controls. Do not expose this port to a network.")
@@ -82,7 +95,7 @@ def main():
             json.dumps(demo_batch(), ensure_ascii=False, indent=2), encoding="utf-8"
         )
         print(args.out)
-    else:
+    elif args.command == "benchmark":
         from .benchmark import main as benchmark_main
 
         forwarded = [
@@ -96,8 +109,7 @@ def main():
         if args.summary:
             forwarded += ["--summary", str(args.summary)]
         benchmark_main(forwarded)
-        return
-    if args.command == "report":
+    elif args.command == "report":
         from .reporting import batch_report
         from .store import SQLiteStore
 
@@ -111,7 +123,7 @@ def main():
         from .reporting import load_events, replay_events
 
         print(json.dumps(replay_events(load_events(args.events)), ensure_ascii=False, indent=2))
-    else:
+    elif args.command == "verify":
         from .benchmark import verify_results
 
         print(json.dumps(verify_results(args.results), ensure_ascii=False, indent=2))
