@@ -34,6 +34,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+reviewflow = [
+  "fastapi>=0.110,<1",
+  "uvicorn>=0.29,<1",
+  "pydantic>=2.6,<3",
+  "python-multipart>=0.0.9,<1",
+]
 research = [
   "torch>=2.5,<3",
   "tabm==0.0.3",
@@ -67,6 +73,7 @@ api = [
 [project.scripts]
 airline-satisfaction = "airline_satisfaction.cli:main"
 experience-reliability = "airline_satisfaction.research.cli:main"
+reviewflow = "reviewflow.cli:main"
 
 [project.urls]
 Repository = "https://github.com/Fanwu-long/airline-satisfaction"
@@ -75,6 +82,9 @@ Issues = "https://github.com/Fanwu-long/airline-satisfaction/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+reviewflow = ["static/*.html", "static/*.css", "static/*.js"]
 
 [tool.ruff]
 line-length = 100
