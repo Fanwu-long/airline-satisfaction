@@ -5,13 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "airline-satisfaction"
 version = "2.0.0"
-description = "Passenger experience reliability: controlled missingness, calibration, and review-cost research."
+description = "ReviewFlow: local routing and human review for model scores, plus earlier passenger-experience reliability research."
 readme = "README.md"
 requires-python = ">=3.10,<3.15"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Fanwu Long", email = "Fanwu-long@users.noreply.github.com" }]
-keywords = ["survey", "tabular", "reliability", "calibration", "missing-data", "selective-prediction"]
+keywords = ["review", "selective-prediction", "calibration", "intent", "human-in-the-loop", "survey"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Science/Research",

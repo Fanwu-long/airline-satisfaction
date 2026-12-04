@@ -1,6 +1,6 @@
 # ReviewFlow 0.1 prototype contract
 
-Status: local prototype branch; do not replace the public v2 research project before review.
+Status: prototype branch `prototype/reviewflow-intent-routing`. The published v2.0.0 research release on `main` is unchanged until this branch is reviewed.
 Purpose: model-agnostic multiclass routing with a finite per-batch human-review budget,
 persistent approve/correct/unable feedback, pending backlog and an auditable export.
 Not a banking decision tool: the example recognises customer-message intents, not credit,

@@ -46,7 +46,7 @@ def test_mean_nll_relative_reduction_is_not_an_accuracy_claim(model, expected):
     computed = 100 * (row["missing30_plain"] - row["missing30_augmented"]) / row["missing30_plain"]
     assert round(computed, 1) == expected
     assert row["clean_augmented"] > row["clean_plain"]
-    for name in ["README.md", "README.zh-CN.md"]:
+    for name in ["docs/RESEARCH.md", "docs/RESEARCH.zh-CN.md"]:
         text = (ROOT / name).read_text(encoding="utf-8")
         assert f"{expected:.1f}%" in text
         assert "NLL" in text
@@ -67,7 +67,7 @@ def test_visual_assets_are_small_pngs_not_embedded_data_or_models():
         with Image.open(path) as image:
             assert image.format == "PNG"
             assert image.width >= 1000 and image.height >= 600
-    for readme in ["README.md", "README.zh-CN.md"]:
+    for readme in ["docs/RESEARCH.md", "docs/RESEARCH.zh-CN.md"]:
         text = (ROOT / readme).read_text(encoding="utf-8")
         assert "docs/FEATURES.md" in text
         for name in [
@@ -77,3 +77,25 @@ def test_visual_assets_are_small_pngs_not_embedded_data_or_models():
             "annual_coverage_gap.png",
         ]:
             assert name in text
+
+
+def test_reviewflow_readme_uses_frozen_benchmark_not_display_numbers():
+    results = json.loads(
+        (ROOT / "research/reviewflow/benchmark_results.json").read_text(encoding="utf-8")
+    )
+    primary = results["threshold"]["primary"]["test"]
+    budget = results["review_budget"]["test"][2]
+    coverage = f"{primary['coverage'] * 100:.2f}%"
+    accepted = f"{primary['accepted_error'] * 100:.2f}%"
+    captured = f"{budget['confidence_capture'] * 100:.2f}%"
+    for name in ["README.md", "README.zh-CN.md", "docs/REVIEWFLOW.md", "docs/REVIEWFLOW.zh-CN.md"]:
+        text = (ROOT / name).read_text(encoding="utf-8")
+        assert coverage in text, name
+        assert accepted in text, name
+        assert captured in text, name
+        assert "reports/figures/reviewflow/risk_coverage.png" in text
+        lowered = text.lower()
+        assert "measured time savings" not in lowered
+        assert "not a measured" in lowered or "不是测得" in text or "不是测得的节省" in text
+    assert results["protocol"]["accepted_error_target"] == 0.05
+    assert results["partitions"]["test"] == 3080

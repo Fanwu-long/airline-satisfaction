@@ -304,6 +304,10 @@ def create_app(db_path: Path, model_dir: Path | None = None) -> FastAPI:
             raise HTTPException(422, "Invalid pagination or search query")
         return store.list_items(batch_id, status=status, query=query, limit=limit, offset=offset)
 
+    @app.get("/api/batches/{batch_id}/items/{item_id}")
+    def item(batch_id: str, item_id: str):
+        return store.get_item(batch_id, item_id)
+
     @app.get("/api/batches/{batch_id}/stats")
     def stats(batch_id: str):
         return store.stats(batch_id)

@@ -28,7 +28,14 @@ def main():
             if re.match(r"^(https?://|mailto:|#)", target):
                 continue
             target = unquote(target.split("#", 1)[0].strip("<>"))
-            if not (path.parent / target).exists():
+            base = ROOT if path.name in {"RESEARCH.md", "RESEARCH.zh-CN.md"} else path.parent
+            resolved = (base / target).resolve()
+            try:
+                resolved.relative_to(ROOT.resolve())
+            except ValueError:
+                broken.append((str(path.relative_to(ROOT)), target))
+                continue
+            if not resolved.exists():
                 broken.append((str(path.relative_to(ROOT)), target))
     if broken:
         raise AssertionError(f"Broken local documentation links: {broken}")
@@ -37,7 +44,7 @@ def main():
             encoding="utf-8"
         )
     )
-    for name in ["README.md", "README.zh-CN.md"]:
+    for name in ["docs/RESEARCH.md", "docs/RESEARCH.zh-CN.md"]:
         text = (ROOT / name).read_text(encoding="utf-8")
         for arm in public["study"]["arms"]:
             for scenario in ["clean", "missing_30pct"]:
@@ -61,7 +68,7 @@ def main():
     annual = json.loads(
         (ROOT / "research/sfo_transfer/results/metrics.json").read_text(encoding="utf-8")
     )
-    for name in ["README.md", "README.zh-CN.md"]:
+    for name in ["docs/RESEARCH.md", "docs/RESEARCH.zh-CN.md"]:
         text = (ROOT / name).read_text(encoding="utf-8")
         for row in annual["aggregate"]:
             assert f"{row['roc_auc_mean']:.4f}" in text

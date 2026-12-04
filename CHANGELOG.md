@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased — ReviewFlow local prototype
+
+Not a replacement for the published v2.0.0 research release. The prototype branch adds a
+model-agnostic routing desk and a frozen BANKING77 measurement.
+
+- Local workbench for imported multiclass scores: frozen threshold, finite review capacity,
+  pending backlog, approve/correct/unable, and CSV/JSON export. Binds to 127.0.0.1 only.
+- Pre-registered TF-IDF baseline on BANKING77. Official test split: 87.05% coverage at 4.18%
+  accepted error for a 5% target chosen off-test; a 20% low-confidence review budget covers
+  83.99% of model errors. No time-saved, urgency or human-performance claim.
+- Earlier survey research stays in [docs/RESEARCH.md](docs/RESEARCH.md).
+
+## 2.0.0 — 2026-12-03
+
 ## 2.0.0 — 2026-12-03
 
 This release shifts the project from the historical competition demo to offline

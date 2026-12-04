@@ -28,10 +28,26 @@ def main():
         "export-demo", help="Export hand-written messages and illustrative scores"
     )
     demo.add_argument("--out", type=Path, default=Path("artifacts/reviewflow/demo.json"))
-    benchmark = sub.add_parser(
-        "benchmark", help="Download/train the separately documented BANKING77 baseline"
+    benchmark = sub.add_parser("benchmark", help="Train and evaluate the frozen BANKING77 baseline")
+    benchmark.add_argument(
+        "--data",
+        type=Path,
+        default=Path("data/external/banking77"),
+        help="Pinned local BANKING77 files; run scripts/fetch_banking77.py first",
     )
-    benchmark.add_argument("benchmark_args", nargs=argparse.REMAINDER)
+    benchmark.add_argument(
+        "--manifest",
+        type=Path,
+        default=Path("research/reviewflow/banking77_sources.json"),
+        help="Committed dataset source manifest with SHA256 pins",
+    )
+    benchmark.add_argument(
+        "--out",
+        type=Path,
+        default=Path("artifacts/reviewflow/benchmark"),
+        help="Ignored local output directory for aggregates and the model artifact",
+    )
+    benchmark.add_argument("--summary", type=Path, help="Optional text summary path")
     args = parser.parse_args()
     if args.command == "serve":
         if not 1024 <= args.port <= 65535:
@@ -55,7 +71,17 @@ def main():
     else:
         from .benchmark import main as benchmark_main
 
-        benchmark_main(args.benchmark_args)
+        forwarded = [
+            "--data",
+            str(args.data),
+            "--manifest",
+            str(args.manifest),
+            "--out",
+            str(args.out),
+        ]
+        if args.summary:
+            forwarded += ["--summary", str(args.summary)]
+        benchmark_main(forwarded)
 
 
 if __name__ == "__main__":

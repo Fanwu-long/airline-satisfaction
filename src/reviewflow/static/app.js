@@ -12,9 +12,8 @@
     random_audit: "随机抽检（同样占用复核容量）"
   };
   const eventNames = {
-    batch_created: "创建批次", review_approved: "确认建议", review_corrected: "更正标签",
-    review_unable: "无法判断", capacity_added: "增加容量", review: "人工复核",
-    capacity_increased: "增加容量"
+    batch_created: "创建批次", review_approve: "确认建议", review_correct: "更正标签",
+    review_unable: "无法判断", capacity_added: "增加容量", review: "人工复核"
   };
   const state = {
     meta: null, health: null, batches: [], batch: null, items: [], stats: null,
@@ -350,6 +349,12 @@
     $("status-filter").value = state.status; $("search-input").value = "";
     try { await loadBatches(batch.id); }
     catch (error) { throw new Error("批次已创建（" + batch.id + "），但读取工作区失败。请刷新，不要重复导入。" + error.message); }
+    if (state.status === "review_queued" && state.stats && state.stats.queued_count === 0) {
+      // A batch with nothing queued would otherwise look empty right after import.
+      state.status = ""; $("status-filter").value = "";
+      try { await refreshCurrent(); }
+      catch (error) { notify("批次已创建，但读取全部记录失败。请手动刷新。" + error.message, "error"); }
+    }
     notify(demo ? "虚构演示批次已写入本地数据库。它的概率由手工编写，不代表已训练模型表现；现在可以完成复核、扩容与导出。" : "批次已校验并保存。请在队列中复核；pending 需显式增加容量。", "success");
     $("workspace").scrollIntoView({ behavior: "smooth", block: "start" });
   }

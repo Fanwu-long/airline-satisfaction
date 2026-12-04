@@ -1,11 +1,24 @@
 PYTHON ?= python
 
-.PHONY: help research-install quality-demo study study-smoke study-report sfo-data sfo-study sfo-report synthetic-data test lint format install data train stack export figures demo api smoke clean
+.PHONY: help reviewflow-install reviewflow-fetch reviewflow-benchmark reviewflow-serve research-install quality-demo study study-smoke study-report sfo-data sfo-study sfo-report synthetic-data test lint format install data train stack export figures demo api smoke clean
 
 help:
-	@echo "Independent research: make research-install, quality-demo, study, study-report"
+	@echo "ReviewFlow: make reviewflow-install, reviewflow-fetch, reviewflow-benchmark, reviewflow-serve"
+	@echo "Earlier research: make research-install, quality-demo, study, study-report"
 	@echo "Official data: make sfo-data, sfo-study, sfo-report; fictional data: make synthetic-data"
 	@echo "Legacy competition: make install first; then train, stack, export or api"
+
+reviewflow-install:
+	$(PYTHON) -m pip install -e ".[reviewflow,dev]"
+
+reviewflow-fetch:
+	$(PYTHON) scripts/fetch_banking77.py
+
+reviewflow-benchmark:
+	$(PYTHON) -m reviewflow benchmark
+
+reviewflow-serve:
+	$(PYTHON) -m reviewflow serve --model artifacts/reviewflow/benchmark/model
 
 research-install:
 	$(PYTHON) -m pip install -e ".[research,dev]"

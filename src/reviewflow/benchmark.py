@@ -603,8 +603,7 @@ def summary_lines(result: dict) -> list[str]:
     auto = result["always_auto"]["test"]
     raw, calibrated = auto["raw"], auto["temperature"]
     primary = result["threshold"]["primary"]
-    test = primary["test"]
-    sensitivity = result["threshold"]["sensitivity"]["test"]
+    sensitivity = result["threshold"]["sensitivity"]
     lines = [
         "BANKING77 / ReviewFlow frozen evaluation",
         f"  partitions: {result['partitions']}",
@@ -612,10 +611,12 @@ def summary_lines(result: dict) -> list[str]:
         f"  test always-auto: error {calibrated['error_rate']:.2%}, "
         f"ECE {raw['ece']:.4f} -> {calibrated['ece']:.4f}, "
         f"NLL {raw['nll']:.4f} -> {calibrated['nll']:.4f}",
-        f"  primary target {primary['target']:.0%}: tau {test['tau']}, "
-        f"coverage {test['coverage']:.2%}, accepted error {test['accepted_error']:.2%}",
+        f"  primary target {primary['target']:.0%}: tau {primary['tau']}, "
+        f"coverage {primary['test']['coverage']:.2%}, "
+        f"accepted error {primary['test']['accepted_error']:.2%}",
         f"  sensitivity target {sensitivity['target']:.0%}: tau {sensitivity['tau']}, "
-        f"coverage {sensitivity['coverage']:.2%}, accepted error {sensitivity['accepted_error']:.2%}",
+        f"coverage {sensitivity['test']['coverage']:.2%}, "
+        f"accepted error {sensitivity['test']['accepted_error']:.2%}",
     ]
     for entry in result["review_budget"]["test"]:
         lines.append(

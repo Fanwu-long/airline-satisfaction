@@ -1,13 +1,17 @@
 # Documentation
 
-Start with [the overview](../README.md) / [中文首页](../README.zh-CN.md).
-The repository is an offline research project, not a hosted prediction service.
+Start with [ReviewFlow](../README.md) / [中文首页](../README.zh-CN.md).
+The current product is a local routing and review desk. The earlier passenger-experience
+studies remain a separate track: [English](RESEARCH.md) / [中文](RESEARCH.zh-CN.md).
+Neither is a hosted prediction service.
 
 ## Choose a path
 
 | You want to… | Read / run |
 |---|---|
-| Understand available functions and input/output contracts | [Feature guide](FEATURES.md) with commands and prerequisites |
+| Route model scores with a finite review budget | [ReviewFlow story](REVIEWFLOW.md) / [中文](REVIEWFLOW.zh-CN.md); `reviewflow serve` |
+| Read the frozen BANKING77 measurement | [Protocol](reviewflow/BENCHMARK_PROTOCOL.md), [aggregates](../research/reviewflow/benchmark_summary.txt) |
+| Understand available research functions and contracts | [Feature guide](FEATURES.md) with commands and prerequisites |
 | Inspect fictional questionnaire inputs | [Examples](../examples/README.md); no data or model needed |
 | Install, choose CPU/GPU, or reproduce | [Usage](RESEARCH_USAGE.md) and [environments](ENVIRONMENTS.md) |
 | Understand the research story | [English](RESEARCH_STORY.md) / [中文](RESEARCH_STORY.zh-CN.md) |
@@ -20,6 +24,8 @@ The repository is an offline research project, not a hosted prediction service.
 ## Protocols and results
 
 | Track | Fixed protocol / config | Reviewed aggregate evidence | Boundary |
+|---|---|---|---|
+| ReviewFlow intent routing | [Protocol](reviewflow/BENCHMARK_PROTOCOL.md) / [decisions](reviewflow/DECISIONS.md) | [Aggregates](../research/reviewflow/benchmark_results.json), [summary](../research/reviewflow/benchmark_summary.txt), [sources](../research/reviewflow/banking77_sources.json) | One TF-IDF baseline; no human review traces, cost or production claim |
 |---|---|---|---|
 | Controlled airline-survey follow-up | [Protocol](../research/experience_reliability/CONTROLLED_V2.md) / [config](../research/experience_reliability/controlled_v2.json) | [中文 report](../research/experience_reliability/controlled_results/REPORT.zh-CN.md), [metrics](../research/experience_reliability/controlled_results/metrics.json), [QA](../research/experience_reliability/controlled_results/QA.md) | Same-source holdout, simulated missingness, historical source-label exposure |
 | SFO 2016 → 2017 | [Protocol](../research/sfo_transfer/PROTOCOL.md) / [config](../research/sfo_transfer/protocol.json) | [中文 report](../research/sfo_transfer/results/REPORT.zh-CN.md), [metrics](../research/sfo_transfer/results/metrics.json), [sources](../research/sfo_transfer/source_manifest.json) | Different airport-rating target; only two historical years |

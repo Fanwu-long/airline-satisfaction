@@ -31,7 +31,14 @@ def main():
         if args.browser:
             options["executable_path"] = str(args.browser)
         browser = pw.chromium.launch(**options)
-        for filename in ["README.md", "README.zh-CN.md"]:
+        for filename in [
+            "README.md",
+            "README.zh-CN.md",
+            "docs/REVIEWFLOW.md",
+            "docs/REVIEWFLOW.zh-CN.md",
+            "docs/RESEARCH.md",
+            "docs/RESEARCH.zh-CN.md",
+        ]:
             soup = BeautifulSoup(
                 markdown((ROOT / filename).read_text(encoding="utf-8")), "html.parser"
             )

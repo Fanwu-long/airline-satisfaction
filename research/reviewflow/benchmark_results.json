@@ -1,0 +1,1151 @@
+{
+  "always_auto": {
+    "calibration": {
+      "raw": {
+        "accuracy": 0.8833,
+        "bins": [
+          {
+            "accuracy": 0.125,
+            "count": 8,
+            "high": 0.1,
+            "low": 0.0,
+            "mean_confidence": 0.0836
+          },
+          {
+            "accuracy": 0.4925,
+            "count": 67,
+            "high": 0.2,
+            "low": 0.1,
+            "mean_confidence": 0.1474
+          },
+          {
+            "accuracy": 0.5769,
+            "count": 78,
+            "high": 0.3,
+            "low": 0.2,
+            "mean_confidence": 0.253
+          },
+          {
+            "accuracy": 0.6705,
+            "count": 88,
+            "high": 0.4,
+            "low": 0.3,
+            "mean_confidence": 0.3554
+          },
+          {
+            "accuracy": 0.7732,
+            "count": 97,
+            "high": 0.5,
+            "low": 0.4,
+            "mean_confidence": 0.4432
+          },
+          {
+            "accuracy": 0.7899,
+            "count": 119,
+            "high": 0.6,
+            "low": 0.5,
+            "mean_confidence": 0.5511
+          },
+          {
+            "accuracy": 0.9074,
+            "count": 108,
+            "high": 0.7,
+            "low": 0.6,
+            "mean_confidence": 0.6506
+          },
+          {
+            "accuracy": 0.9568,
+            "count": 162,
+            "high": 0.8,
+            "low": 0.7,
+            "mean_confidence": 0.7547
+          },
+          {
+            "accuracy": 0.9788,
+            "count": 283,
+            "high": 0.9,
+            "low": 0.8,
+            "mean_confidence": 0.8513
+          },
+          {
+            "accuracy": 0.9959,
+            "count": 490,
+            "high": 1.0,
+            "low": 0.9,
+            "mean_confidence": 0.9559
+          }
+        ],
+        "brier": 0.2201,
+        "ece": 0.1687,
+        "error_count": 175,
+        "error_rate": 0.1167,
+        "error_wilson95": [
+          0.1014,
+          0.1339
+        ],
+        "mean_confidence": 0.7146,
+        "nll": 0.5842,
+        "records": 1500
+      },
+      "temperature": {
+        "accuracy": 0.8833,
+        "bins": [
+          {
+            "count": 0,
+            "high": 0.1,
+            "low": 0.0
+          },
+          {
+            "accuracy": 0.0,
+            "count": 4,
+            "high": 0.2,
+            "low": 0.1,
+            "mean_confidence": 0.1676
+          },
+          {
+            "accuracy": 0.3548,
+            "count": 31,
+            "high": 0.3,
+            "low": 0.2,
+            "mean_confidence": 0.2628
+          },
+          {
+            "accuracy": 0.4839,
+            "count": 31,
+            "high": 0.4,
+            "low": 0.3,
+            "mean_confidence": 0.355
+          },
+          {
+            "accuracy": 0.4615,
+            "count": 39,
+            "high": 0.5,
+            "low": 0.4,
+            "mean_confidence": 0.4475
+          },
+          {
+            "accuracy": 0.52,
+            "count": 50,
+            "high": 0.6,
+            "low": 0.5,
+            "mean_confidence": 0.5445
+          },
+          {
+            "accuracy": 0.597,
+            "count": 67,
+            "high": 0.7,
+            "low": 0.6,
+            "mean_confidence": 0.6495
+          },
+          {
+            "accuracy": 0.8028,
+            "count": 71,
+            "high": 0.8,
+            "low": 0.7,
+            "mean_confidence": 0.7525
+          },
+          {
+            "accuracy": 0.8257,
+            "count": 109,
+            "high": 0.9,
+            "low": 0.8,
+            "mean_confidence": 0.8489
+          },
+          {
+            "accuracy": 0.9727,
+            "count": 1098,
+            "high": 1.0,
+            "low": 0.9,
+            "mean_confidence": 0.9849
+          }
+        ],
+        "brier": 0.1709,
+        "ece": 0.0216,
+        "error_count": 175,
+        "error_rate": 0.1167,
+        "error_wilson95": [
+          0.1014,
+          0.1339
+        ],
+        "mean_confidence": 0.8903,
+        "nll": 0.405,
+        "records": 1500
+      }
+    },
+    "policy": {
+      "raw": {
+        "accuracy": 0.9041,
+        "bins": [
+          {
+            "accuracy": 0.1818,
+            "count": 11,
+            "high": 0.1,
+            "low": 0.0,
+            "mean_confidence": 0.0838
+          },
+          {
+            "accuracy": 0.4694,
+            "count": 49,
+            "high": 0.2,
+            "low": 0.1,
+            "mean_confidence": 0.1574
+          },
+          {
+            "accuracy": 0.6724,
+            "count": 58,
+            "high": 0.3,
+            "low": 0.2,
+            "mean_confidence": 0.2509
+          },
+          {
+            "accuracy": 0.7634,
+            "count": 93,
+            "high": 0.4,
+            "low": 0.3,
+            "mean_confidence": 0.3556
+          },
+          {
+            "accuracy": 0.7907,
+            "count": 86,
+            "high": 0.5,
+            "low": 0.4,
+            "mean_confidence": 0.4535
+          },
+          {
+            "accuracy": 0.7851,
+            "count": 121,
+            "high": 0.6,
+            "low": 0.5,
+            "mean_confidence": 0.5494
+          },
+          {
+            "accuracy": 0.9206,
+            "count": 126,
+            "high": 0.7,
+            "low": 0.6,
+            "mean_confidence": 0.6507
+          },
+          {
+            "accuracy": 0.95,
+            "count": 180,
+            "high": 0.8,
+            "low": 0.7,
+            "mean_confidence": 0.7512
+          },
+          {
+            "accuracy": 0.9885,
+            "count": 262,
+            "high": 0.9,
+            "low": 0.8,
+            "mean_confidence": 0.853
+          },
+          {
+            "accuracy": 0.9961,
+            "count": 515,
+            "high": 1.0,
+            "low": 0.9,
+            "mean_confidence": 0.9536
+          }
+        ],
+        "brier": 0.1991,
+        "ece": 0.1755,
+        "error_count": 144,
+        "error_rate": 0.0959,
+        "error_wilson95": [
+          0.0821,
+          0.1119
+        ],
+        "mean_confidence": 0.7285,
+        "nll": 0.5399,
+        "records": 1501
+      },
+      "temperature": {
+        "accuracy": 0.9041,
+        "bins": [
+          {
+            "count": 0,
+            "high": 0.1,
+            "low": 0.0
+          },
+          {
+            "accuracy": 0.125,
+            "count": 8,
+            "high": 0.2,
+            "low": 0.1,
+            "mean_confidence": 0.1755
+          },
+          {
+            "accuracy": 0.4167,
+            "count": 12,
+            "high": 0.3,
+            "low": 0.2,
+            "mean_confidence": 0.2397
+          },
+          {
+            "accuracy": 0.4,
+            "count": 25,
+            "high": 0.4,
+            "low": 0.3,
+            "mean_confidence": 0.3494
+          },
+          {
+            "accuracy": 0.5625,
+            "count": 32,
+            "high": 0.5,
+            "low": 0.4,
+            "mean_confidence": 0.4458
+          },
+          {
+            "accuracy": 0.6596,
+            "count": 47,
+            "high": 0.6,
+            "low": 0.5,
+            "mean_confidence": 0.5493
+          },
+          {
+            "accuracy": 0.7042,
+            "count": 71,
+            "high": 0.7,
+            "low": 0.6,
+            "mean_confidence": 0.6483
+          },
+          {
+            "accuracy": 0.75,
+            "count": 68,
+            "high": 0.8,
+            "low": 0.7,
+            "mean_confidence": 0.7547
+          },
+          {
+            "accuracy": 0.7857,
+            "count": 98,
+            "high": 0.9,
+            "low": 0.8,
+            "mean_confidence": 0.8533
+          },
+          {
+            "accuracy": 0.9772,
+            "count": 1140,
+            "high": 1.0,
+            "low": 0.9,
+            "mean_confidence": 0.9842
+          }
+        ],
+        "brier": 0.1481,
+        "ece": 0.021,
+        "error_count": 144,
+        "error_rate": 0.0959,
+        "error_wilson95": [
+          0.0821,
+          0.1119
+        ],
+        "mean_confidence": 0.9034,
+        "nll": 0.365,
+        "records": 1501
+      }
+    },
+    "test": {
+      "raw": {
+        "accuracy": 0.9006,
+        "bins": [
+          {
+            "accuracy": 0.1429,
+            "count": 14,
+            "high": 0.1,
+            "low": 0.0,
+            "mean_confidence": 0.0851
+          },
+          {
+            "accuracy": 0.4071,
+            "count": 113,
+            "high": 0.2,
+            "low": 0.1,
+            "mean_confidence": 0.1552
+          },
+          {
+            "accuracy": 0.5949,
+            "count": 158,
+            "high": 0.3,
+            "low": 0.2,
+            "mean_confidence": 0.2555
+          },
+          {
+            "accuracy": 0.7169,
+            "count": 166,
+            "high": 0.4,
+            "low": 0.3,
+            "mean_confidence": 0.3497
+          },
+          {
+            "accuracy": 0.7604,
+            "count": 192,
+            "high": 0.5,
+            "low": 0.4,
+            "mean_confidence": 0.4534
+          },
+          {
+            "accuracy": 0.8455,
+            "count": 220,
+            "high": 0.6,
+            "low": 0.5,
+            "mean_confidence": 0.5495
+          },
+          {
+            "accuracy": 0.9527,
+            "count": 275,
+            "high": 0.7,
+            "low": 0.6,
+            "mean_confidence": 0.6512
+          },
+          {
+            "accuracy": 0.9642,
+            "count": 335,
+            "high": 0.8,
+            "low": 0.7,
+            "mean_confidence": 0.7517
+          },
+          {
+            "accuracy": 0.9945,
+            "count": 542,
+            "high": 0.9,
+            "low": 0.8,
+            "mean_confidence": 0.8531
+          },
+          {
+            "accuracy": 0.9925,
+            "count": 1065,
+            "high": 1.0,
+            "low": 0.9,
+            "mean_confidence": 0.9544
+          }
+        ],
+        "brier": 0.1991,
+        "ece": 0.1751,
+        "error_count": 306,
+        "error_rate": 0.0994,
+        "error_wilson95": [
+          0.0893,
+          0.1104
+        ],
+        "mean_confidence": 0.7256,
+        "nll": 0.5411,
+        "records": 3080
+      },
+      "temperature": {
+        "accuracy": 0.9006,
+        "bins": [
+          {
+            "accuracy": 0.0,
+            "count": 1,
+            "high": 0.1,
+            "low": 0.0,
+            "mean_confidence": 0.076
+          },
+          {
+            "accuracy": 0.1429,
+            "count": 7,
+            "high": 0.2,
+            "low": 0.1,
+            "mean_confidence": 0.1762
+          },
+          {
+            "accuracy": 0.3684,
+            "count": 38,
+            "high": 0.3,
+            "low": 0.2,
+            "mean_confidence": 0.2547
+          },
+          {
+            "accuracy": 0.3582,
+            "count": 67,
+            "high": 0.4,
+            "low": 0.3,
+            "mean_confidence": 0.3576
+          },
+          {
+            "accuracy": 0.45,
+            "count": 80,
+            "high": 0.5,
+            "low": 0.4,
+            "mean_confidence": 0.4551
+          },
+          {
+            "accuracy": 0.5421,
+            "count": 107,
+            "high": 0.6,
+            "low": 0.5,
+            "mean_confidence": 0.5523
+          },
+          {
+            "accuracy": 0.686,
+            "count": 121,
+            "high": 0.7,
+            "low": 0.6,
+            "mean_confidence": 0.6535
+          },
+          {
+            "accuracy": 0.7123,
+            "count": 146,
+            "high": 0.8,
+            "low": 0.7,
+            "mean_confidence": 0.7546
+          },
+          {
+            "accuracy": 0.8818,
+            "count": 220,
+            "high": 0.9,
+            "low": 0.8,
+            "mean_confidence": 0.8563
+          },
+          {
+            "accuracy": 0.9856,
+            "count": 2293,
+            "high": 1.0,
+            "low": 0.9,
+            "mean_confidence": 0.9854
+          }
+        ],
+        "brier": 0.1456,
+        "ece": 0.0072,
+        "error_count": 306,
+        "error_rate": 0.0994,
+        "error_wilson95": [
+          0.0893,
+          0.1104
+        ],
+        "mean_confidence": 0.8986,
+        "nll": 0.3606,
+        "records": 3080
+      }
+    }
+  },
+  "dataset": {
+    "base_url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data",
+    "citation": "Casanueva et al., Efficient Intent Detection with Dual Sentence Encoders, ACL 2020 NLP4ConvAI",
+    "commit": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+    "dataset": "BANKING77",
+    "files": {
+      "categories.json": {
+        "sha256": "53261da888122daf2d120d925458631d9619e15d82e56052e7a42e535ce32b63",
+        "size_bytes": 2036
+      },
+      "test.csv": {
+        "rows": 3080,
+        "sha256": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+        "size_bytes": 239961
+      },
+      "train.csv": {
+        "rows": 10003,
+        "sha256": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+        "size_bytes": 839073
+      }
+    },
+    "label_count": 77,
+    "license": "CC-BY-4.0",
+    "repository": "https://github.com/PolyAI-LDN/task-specific-datasets"
+  },
+  "generated_at": "2026-12-04T08:33:12+00:00",
+  "model": {
+    "fit_seconds": 7.14,
+    "id": "banking77-tfidf-logreg",
+    "labels": 77,
+    "pipeline": "tfidf(word 1-2, sublinear, min_df=2) + tfidf(char_wb 3-5, sublinear, min_df=2) + logistic_regression(C=4, max_iter=2000)",
+    "temperature": 0.57173,
+    "version": "0.1.0"
+  },
+  "partitions": {
+    "calibration": 1500,
+    "fit": 7002,
+    "policy": 1501,
+    "test": 3080
+  },
+  "protocol": {
+    "accepted_error_target": 0.05,
+    "budgets": [
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "calibration_share": 0.15,
+    "document": "docs/reviewflow/BENCHMARK_PROTOCOL.md",
+    "fit_share": 0.7,
+    "model_seed": 20260214,
+    "policy_share": 0.15,
+    "sensitivity_target": 0.1,
+    "split_seed": 20260214
+  },
+  "review_budget": {
+    "oracle_note": "The oracle residual error rate assumes a hypothetical perfect reviewer who corrects every queued record. It is an upper bound, not a measured human result.",
+    "test": [
+      {
+        "budget": 0.05,
+        "confidence_capture": 0.3301,
+        "confidence_desc_capture": 0.0,
+        "confidence_desc_lift_vs_random": 0.0,
+        "confidence_desc_oracle_residual_error_rate": 0.0994,
+        "confidence_desc_queue_error_rate": 0.0,
+        "confidence_lift_vs_random": 6.6013,
+        "confidence_oracle_residual_error_rate": 0.0666,
+        "confidence_queue_error_rate": 0.6558,
+        "queue_size": 154,
+        "random_capture": 0.0523,
+        "random_draws": [
+          0.0588,
+          0.0392,
+          0.0588
+        ],
+        "random_expected": 0.05,
+        "random_lift_vs_random": 1.0458,
+        "random_oracle_residual_error_rate": 0.0942,
+        "total_errors": 306
+      },
+      {
+        "budget": 0.1,
+        "confidence_capture": 0.5556,
+        "confidence_desc_capture": 0.0033,
+        "confidence_desc_lift_vs_random": 0.0327,
+        "confidence_desc_oracle_residual_error_rate": 0.099,
+        "confidence_desc_queue_error_rate": 0.0032,
+        "confidence_lift_vs_random": 5.5556,
+        "confidence_oracle_residual_error_rate": 0.0442,
+        "confidence_queue_error_rate": 0.5519,
+        "queue_size": 308,
+        "random_capture": 0.0969,
+        "random_draws": [
+          0.0915,
+          0.1046,
+          0.0948
+        ],
+        "random_expected": 0.1,
+        "random_lift_vs_random": 0.9695,
+        "random_oracle_residual_error_rate": 0.0897,
+        "total_errors": 306
+      },
+      {
+        "budget": 0.2,
+        "confidence_capture": 0.8399,
+        "confidence_desc_capture": 0.0065,
+        "confidence_desc_lift_vs_random": 0.0327,
+        "confidence_desc_oracle_residual_error_rate": 0.0987,
+        "confidence_desc_queue_error_rate": 0.0032,
+        "confidence_lift_vs_random": 4.1993,
+        "confidence_oracle_residual_error_rate": 0.0159,
+        "confidence_queue_error_rate": 0.4172,
+        "queue_size": 616,
+        "random_capture": 0.1972,
+        "random_draws": [
+          0.219,
+          0.1765,
+          0.1961
+        ],
+        "random_expected": 0.2,
+        "random_lift_vs_random": 0.9858,
+        "random_oracle_residual_error_rate": 0.0798,
+        "total_errors": 306
+      },
+      {
+        "budget": 0.3,
+        "confidence_capture": 0.9248,
+        "confidence_desc_capture": 0.0098,
+        "confidence_desc_lift_vs_random": 0.0327,
+        "confidence_desc_oracle_residual_error_rate": 0.0984,
+        "confidence_desc_queue_error_rate": 0.0032,
+        "confidence_lift_vs_random": 3.0828,
+        "confidence_oracle_residual_error_rate": 0.0075,
+        "confidence_queue_error_rate": 0.3063,
+        "queue_size": 924,
+        "random_capture": 0.2985,
+        "random_draws": [
+          0.317,
+          0.2876,
+          0.2908
+        ],
+        "random_expected": 0.3,
+        "random_lift_vs_random": 0.9949,
+        "random_oracle_residual_error_rate": 0.0697,
+        "total_errors": 306
+      }
+    ]
+  },
+  "risk_coverage": {
+    "always_auto_error": 0.0994,
+    "coverage": [
+      0.0003,
+      0.0052,
+      0.0101,
+      0.0153,
+      0.0201,
+      0.0253,
+      0.0302,
+      0.0354,
+      0.0403,
+      0.0455,
+      0.0503,
+      0.0555,
+      0.0604,
+      0.0656,
+      0.0705,
+      0.0756,
+      0.0805,
+      0.0857,
+      0.0906,
+      0.0955,
+      0.1006,
+      0.1055,
+      0.1107,
+      0.1156,
+      0.1208,
+      0.1256,
+      0.1308,
+      0.1357,
+      0.1409,
+      0.1458,
+      0.151,
+      0.1558,
+      0.161,
+      0.1659,
+      0.1711,
+      0.176,
+      0.1812,
+      0.186,
+      0.1909,
+      0.1961,
+      0.201,
+      0.2062,
+      0.211,
+      0.2162,
+      0.2211,
+      0.2263,
+      0.2312,
+      0.2364,
+      0.2412,
+      0.2464,
+      0.2513,
+      0.2565,
+      0.2614,
+      0.2666,
+      0.2714,
+      0.2763,
+      0.2815,
+      0.2864,
+      0.2916,
+      0.2964,
+      0.3016,
+      0.3065,
+      0.3117,
+      0.3166,
+      0.3218,
+      0.3266,
+      0.3318,
+      0.3367,
+      0.3419,
+      0.3468,
+      0.3519,
+      0.3568,
+      0.362,
+      0.3669,
+      0.3718,
+      0.3769,
+      0.3818,
+      0.387,
+      0.3919,
+      0.3971,
+      0.4019,
+      0.4071,
+      0.412,
+      0.4172,
+      0.4221,
+      0.4273,
+      0.4321,
+      0.4373,
+      0.4422,
+      0.4474,
+      0.4523,
+      0.4571,
+      0.4623,
+      0.4672,
+      0.4724,
+      0.4773,
+      0.4825,
+      0.4873,
+      0.4925,
+      0.4974,
+      0.5026,
+      0.5075,
+      0.5127,
+      0.5175,
+      0.5227,
+      0.5276,
+      0.5328,
+      0.5377,
+      0.5429,
+      0.5477,
+      0.5526,
+      0.5578,
+      0.5627,
+      0.5679,
+      0.5727,
+      0.5779,
+      0.5828,
+      0.588,
+      0.5929,
+      0.5981,
+      0.6029,
+      0.6081,
+      0.613,
+      0.6182,
+      0.6231,
+      0.6282,
+      0.6331,
+      0.638,
+      0.6432,
+      0.6481,
+      0.6532,
+      0.6581,
+      0.6633,
+      0.6682,
+      0.6734,
+      0.6782,
+      0.6834,
+      0.6883,
+      0.6935,
+      0.6984,
+      0.7036,
+      0.7084,
+      0.7136,
+      0.7185,
+      0.7237,
+      0.7286,
+      0.7334,
+      0.7386,
+      0.7435,
+      0.7487,
+      0.7536,
+      0.7588,
+      0.7636,
+      0.7688,
+      0.7737,
+      0.7789,
+      0.7838,
+      0.789,
+      0.7938,
+      0.799,
+      0.8039,
+      0.8091,
+      0.814,
+      0.8188,
+      0.824,
+      0.8289,
+      0.8341,
+      0.839,
+      0.8442,
+      0.849,
+      0.8542,
+      0.8591,
+      0.8643,
+      0.8692,
+      0.8744,
+      0.8792,
+      0.8844,
+      0.8893,
+      0.8945,
+      0.8994,
+      0.9045,
+      0.9094,
+      0.9143,
+      0.9195,
+      0.9244,
+      0.9295,
+      0.9344,
+      0.9396,
+      0.9445,
+      0.9497,
+      0.9545,
+      0.9597,
+      0.9646,
+      0.9698,
+      0.9747,
+      0.9799,
+      0.9847,
+      0.9899,
+      0.9948,
+      1.0
+    ],
+    "risk": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0043,
+      0.004,
+      0.0038,
+      0.0036,
+      0.0034,
+      0.0032,
+      0.0062,
+      0.0059,
+      0.0056,
+      0.0054,
+      0.0052,
+      0.005,
+      0.0048,
+      0.0046,
+      0.0045,
+      0.0043,
+      0.0042,
+      0.004,
+      0.0039,
+      0.0038,
+      0.0037,
+      0.0036,
+      0.0035,
+      0.0034,
+      0.0033,
+      0.0032,
+      0.0031,
+      0.0031,
+      0.003,
+      0.0029,
+      0.0029,
+      0.0028,
+      0.0027,
+      0.0027,
+      0.0026,
+      0.0026,
+      0.0025,
+      0.0025,
+      0.0024,
+      0.0024,
+      0.0024,
+      0.0023,
+      0.0034,
+      0.0033,
+      0.0033,
+      0.0032,
+      0.0032,
+      0.0031,
+      0.0041,
+      0.004,
+      0.004,
+      0.0039,
+      0.0048,
+      0.0047,
+      0.0047,
+      0.0046,
+      0.0045,
+      0.0045,
+      0.0053,
+      0.0052,
+      0.0052,
+      0.006,
+      0.0059,
+      0.0066,
+      0.0065,
+      0.0065,
+      0.0064,
+      0.0063,
+      0.0062,
+      0.0062,
+      0.0061,
+      0.006,
+      0.0059,
+      0.0059,
+      0.0058,
+      0.0057,
+      0.0057,
+      0.0056,
+      0.0056,
+      0.0055,
+      0.0054,
+      0.0054,
+      0.0053,
+      0.0053,
+      0.0059,
+      0.0058,
+      0.0058,
+      0.0057,
+      0.0056,
+      0.0056,
+      0.0055,
+      0.0061,
+      0.0066,
+      0.0072,
+      0.0071,
+      0.0071,
+      0.007,
+      0.0069,
+      0.0069,
+      0.0068,
+      0.0073,
+      0.0072,
+      0.0072,
+      0.0071,
+      0.0076,
+      0.0075,
+      0.0075,
+      0.0074,
+      0.0079,
+      0.0078,
+      0.0078,
+      0.0077,
+      0.0076,
+      0.0081,
+      0.008,
+      0.0089,
+      0.0094,
+      0.0098,
+      0.0097,
+      0.0101,
+      0.0101,
+      0.0105,
+      0.0104,
+      0.0103,
+      0.0107,
+      0.0115,
+      0.0119,
+      0.0123,
+      0.0122,
+      0.0126,
+      0.0125,
+      0.0128,
+      0.0136,
+      0.0144,
+      0.0143,
+      0.0142,
+      0.0145,
+      0.0149,
+      0.0156,
+      0.0164,
+      0.0179,
+      0.0182,
+      0.0189,
+      0.0188,
+      0.0195,
+      0.0214,
+      0.0221,
+      0.0235,
+      0.0242,
+      0.0252,
+      0.0262,
+      0.0269,
+      0.0279,
+      0.0288,
+      0.031,
+      0.0342,
+      0.0367,
+      0.0387,
+      0.0411,
+      0.042,
+      0.0436,
+      0.0459,
+      0.0471,
+      0.0483,
+      0.0491,
+      0.0513,
+      0.0536,
+      0.0561,
+      0.0583,
+      0.0597,
+      0.0618,
+      0.0636,
+      0.0667,
+      0.0688,
+      0.0701,
+      0.0731,
+      0.0765,
+      0.0791,
+      0.0817,
+      0.0846,
+      0.0881,
+      0.0903,
+      0.0931,
+      0.0956,
+      0.0994
+    ]
+  },
+  "runtime": {
+    "joblib": "1.6.0",
+    "numpy": "2.2.6",
+    "python": "3.10.22",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3"
+  },
+  "schema": "reviewflow.benchmark.v1",
+  "threshold": {
+    "primary": {
+      "accepted_error": 0.0495,
+      "coverage": 0.8754,
+      "feasible": true,
+      "policy": {
+        "accepted_error": 0.0495,
+        "accepted_records": 1314,
+        "coverage": 0.8754,
+        "error_wilson95": [
+          0.039,
+          0.0626
+        ],
+        "review_volume": 0.1246,
+        "tau": 0.685
+      },
+      "review_volume": 0.1246,
+      "rule": "max coverage with accepted error <= target; tie -> higher tau",
+      "target": 0.05,
+      "tau": 0.685,
+      "test": {
+        "accepted_error": 0.0418,
+        "accepted_records": 2681,
+        "coverage": 0.8705,
+        "error_wilson95": [
+          0.0348,
+          0.05
+        ],
+        "review_volume": 0.1295,
+        "tau": 0.685
+      }
+    },
+    "selected_on": "policy",
+    "sensitivity": {
+      "accepted_error": 0.0959,
+      "coverage": 1.0,
+      "feasible": true,
+      "policy": {
+        "accepted_error": 0.0959,
+        "accepted_records": 1501,
+        "coverage": 1.0,
+        "error_wilson95": [
+          0.0821,
+          0.1119
+        ],
+        "review_volume": 0.0,
+        "tau": 0.145
+      },
+      "review_volume": 0.0,
+      "rule": "max coverage with accepted error <= target; tie -> higher tau",
+      "target": 0.1,
+      "tau": 0.145,
+      "test": {
+        "accepted_error": 0.0988,
+        "accepted_records": 3078,
+        "coverage": 0.9994,
+        "error_wilson95": [
+          0.0887,
+          0.1098
+        ],
+        "review_volume": 0.0006,
+        "tau": 0.145
+      }
+    }
+  }
+}

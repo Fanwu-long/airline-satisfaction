@@ -1,0 +1,10 @@
+BANKING77 / ReviewFlow frozen evaluation
+  partitions: {'fit': 7002, 'calibration': 1500, 'policy': 1501, 'test': 3080}
+  temperature: 0.57173
+  test always-auto: error 9.94%, ECE 0.1751 -> 0.0072, NLL 0.5411 -> 0.3606
+  primary target 5%: tau 0.685, coverage 87.05%, accepted error 4.18%
+  sensitivity target 10%: tau 0.145, coverage 99.94%, accepted error 9.88%
+  budget 5%: confidence queue captures 33.01% of model errors (random 5.00%, lift 6.60x), queue error rate 65.58%
+  budget 10%: confidence queue captures 55.56% of model errors (random 10.00%, lift 5.56x), queue error rate 55.19%
+  budget 20%: confidence queue captures 83.99% of model errors (random 20.00%, lift 4.20x), queue error rate 41.72%
+  budget 30%: confidence queue captures 92.48% of model errors (random 30.00%, lift 3.08x), queue error rate 30.63%
