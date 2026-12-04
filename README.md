@@ -74,7 +74,7 @@ python scripts/verify_reviewflow.py
 
 The second command retrains the CPU baseline and compares every published field except `fit_seconds`, `generated_at` and `runtime`. Protocol tag: [`protocol-reviewflow-v1`](https://github.com/Fanwu-long/airline-satisfaction/releases/tag/protocol-reviewflow-v1). Evidence release: [`evidence-reviewflow-v1`](https://github.com/Fanwu-long/airline-satisfaction/releases/tag/evidence-reviewflow-v1).
 
-Open `http://127.0.0.1:8765`. Without a model artifact, score import and the hand-written demo still work. To try it without installation, open the [browser-only demo](docs/demo.html): six messages, with approve, correct and unable saved only in the browser. Raw BANKING77 text stays in the ignored `data/external/`; only hashes and aggregates are committed.
+Open `http://127.0.0.1:8765`. Without a model artifact, score import and the hand-written demo still work. To try it without installation, open the [browser-only demo](docs/demo.html): six messages, with approve, correct and unable saved only in the browser. Raw BANKING77 text stays in the ignored `data/external/`; only hashes and aggregates are committed. A [seeded simulation](research/reviewflow/human_pilot/simulated/REPORT.md) exercises the review metrics; it is labelled simulation and is not human data.
 
 ![Local workbench on a hand-written six-message demo](reports/figures/reviewflow/workbench.png)
 

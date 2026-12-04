@@ -92,7 +92,7 @@ Ranking the same test scores by ascending confidence concentrates model errors:
 
 The diamond markers are a **hypothetical perfect reviewer**: if that person fixed every queued
 message and nobody else, residual batch error at a 20% budget would be 1.59%. That is an upper
-bound computed from ground truth. No human review was measured, so this is not reviewer accuracy or time saved.
+bound computed from ground truth. No human review was measured, so this is not reviewer accuracy or time saved. A [seeded simulation](../research/reviewflow/human_pilot/simulated/REPORT.md) exercises the metric code only and is not reviewer data.
 
 ### 3. The probabilities used for routing were checked, not assumed
 

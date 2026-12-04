@@ -1,0 +1,65 @@
+{
+  "by_rater": {
+    "R1": {
+      "agreement_note": "Queue agreement is measured on the reviewed queue, not model accuracy.",
+      "corrected": 224,
+      "correction_rate": 0.6187845303867403,
+      "long_gaps_excluded": 0,
+      "median_decision_seconds": 24.1,
+      "queue_agreement": 0.3812154696132597,
+      "records": 399,
+      "reviewed": 362,
+      "unable": 37,
+      "unable_rate": 0.09273182957393483
+    },
+    "R2": {
+      "agreement_note": "Queue agreement is measured on the reviewed queue, not model accuracy.",
+      "corrected": 229,
+      "correction_rate": 0.6189189189189189,
+      "long_gaps_excluded": 0,
+      "median_decision_seconds": 23.1,
+      "queue_agreement": 0.3810810810810811,
+      "records": 399,
+      "reviewed": 370,
+      "unable": 29,
+      "unable_rate": 0.07268170426065163
+    },
+    "R3": {
+      "agreement_note": "Queue agreement is measured on the reviewed queue, not model accuracy.",
+      "corrected": 220,
+      "correction_rate": 0.623229461756374,
+      "long_gaps_excluded": 0,
+      "median_decision_seconds": 24.4,
+      "queue_agreement": 0.37677053824362605,
+      "records": 399,
+      "reviewed": 353,
+      "unable": 46,
+      "unable_rate": 0.11528822055137844
+    }
+  },
+  "fleiss_kappa": 0.3697,
+  "items": 399,
+  "kind": "simulation",
+  "median_decision_seconds": 23.9,
+  "notice": "Synthetic raters from a seeded process. Not human review data.",
+  "pairwise_agreement": 0.6491,
+  "raters": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "seed": 20260214,
+  "summary": {
+    "agreement_note": "Queue agreement is measured on the reviewed queue, not model accuracy.",
+    "corrected": 673,
+    "correction_rate": 0.6202764976958526,
+    "long_gaps_excluded": 0,
+    "median_decision_seconds": 23.9,
+    "queue_agreement": 0.3797235023041475,
+    "records": 1197,
+    "reviewed": 1085,
+    "unable": 112,
+    "unable_rate": 0.0935672514619883
+  },
+  "tau": 0.685
+}

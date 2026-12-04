@@ -40,4 +40,6 @@ Disabled by default. If enabled, take the 2,681 automatic message IDs in sorted 
 
 No accuracy on the full dataset, return on investment, staffing saving, urgency detection, or transfer to another domain. A perfect-reviewer calculation remains an upper bound, not a substitute for this pilot.
 
+`simulated/` holds a seeded, clearly labelled simulation that exercises these metrics. It is not human review data and must not be reported as such.
+
 This protocol is not edited after data collection starts. Results go in `REPORT.md`; commits contain anonymous aggregates only, not message text, names or raw per-person records.
