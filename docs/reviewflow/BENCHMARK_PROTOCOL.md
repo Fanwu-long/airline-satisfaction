@@ -1,6 +1,6 @@
 # ReviewFlow offline benchmark protocol (pre-registered)
 
-Status: frozen before the first BANKING77 test evaluation on this branch.
+Status: frozen at commit `38a6fe8af2036bcb77019821ccf97f420afa4721` before later wording changes.
 Scope: a measurement of model scores, calibration and confidence-based queue ordering.
 Not measured: human accuracy, reviewer agreement with independent truth, agent productivity,
 cost savings, urgency or department ground truth.

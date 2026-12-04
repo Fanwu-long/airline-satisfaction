@@ -93,7 +93,7 @@ Ranking the same test scores by ascending confidence concentrates model errors:
 The diamond markers are a **hypothetical perfect reviewer**: if that person fixed every queued
 message and nobody else, residual batch error at a 20% budget would be 1.59%. That is an upper
 bound computed from ground truth. BANKING77 has no reviewer, timestamp or cost, so it is not
-not a measured time saving, agreement rate or return on investment.
+No human review was measured, so this is not reviewer accuracy or time saved.
 
 ### 3. The probabilities used for routing were checked, not assumed
 

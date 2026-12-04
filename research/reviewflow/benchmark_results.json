@@ -572,6 +572,7 @@
     "fit_share": 0.7,
     "model_seed": 20260214,
     "policy_share": 0.15,
+    "protocol_commit": "38a6fe8af2036bcb77019821ccf97f420afa4721",
     "sensitivity_target": 0.1,
     "split_seed": 20260214
   },
@@ -1125,11 +1126,17 @@
       },
       "policy": {
         "accepted_error": 0.0495,
+        "accepted_error_count": 65,
+        "accepted_error_exact": 0.04946727549467275,
         "accepted_records": 1314,
         "coverage": 0.8754,
         "error_wilson95": [
           0.039,
           0.0626
+        ],
+        "error_wilson95_exact": [
+          0.038999600030487365,
+          0.06256161946660543
         ],
         "review_volume": 0.1246,
         "tau": 0.685
@@ -1163,11 +1170,17 @@
       "feasible": true,
       "policy": {
         "accepted_error": 0.0959,
+        "accepted_error_count": 144,
+        "accepted_error_exact": 0.09593604263824117,
         "accepted_records": 1501,
         "coverage": 1.0,
         "error_wilson95": [
           0.0821,
           0.1119
+        ],
+        "error_wilson95_exact": [
+          0.0820518987188112,
+          0.11188319717433794
         ],
         "review_volume": 0.0,
         "tau": 0.145
@@ -1178,11 +1191,17 @@
       "tau": 0.145,
       "test": {
         "accepted_error": 0.0988,
+        "accepted_error_count": 304,
+        "accepted_error_exact": 0.09876543209876543,
         "accepted_records": 3078,
         "coverage": 0.9994,
         "error_wilson95": [
           0.0887,
           0.1098
+        ],
+        "error_wilson95_exact": [
+          0.08872022386000286,
+          0.10981094010377779
         ],
         "review_volume": 0.0006,
         "tau": 0.145

@@ -505,6 +505,7 @@ def evaluate(
         "schema": SCHEMA,
         "protocol": {
             "document": "docs/reviewflow/BENCHMARK_PROTOCOL.md",
+            "protocol_commit": "38a6fe8af2036bcb77019821ccf97f420afa4721",
             "split_seed": SPLIT_SEED,
             "model_seed": MODEL_SEED,
             "fit_share": FIT_SHARE,

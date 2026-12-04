@@ -96,6 +96,6 @@ def test_reviewflow_readme_uses_frozen_benchmark_not_display_numbers():
         assert "reports/figures/reviewflow/risk_coverage.png" in text
         lowered = text.lower()
         assert "measured time savings" not in lowered
-        assert "not a measured" in lowered or "不是测得" in text or "不是测得的节省" in text
+        assert "no reviewer measurements" in lowered or "no human review was measured" in lowered or "还没有复核测量" in text or "没有真人复核数据" in text
     assert results["protocol"]["accepted_error_target"] == 0.05
     assert results["partitions"]["test"] == 3080
