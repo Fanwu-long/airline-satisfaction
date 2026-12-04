@@ -28,7 +28,8 @@ def main():
             if re.match(r"^(https?://|mailto:|#)", target):
                 continue
             target = unquote(target.split("#", 1)[0].strip("<>"))
-            base = ROOT if path.name in {"RESEARCH.md", "RESEARCH.zh-CN.md"} else path.parent
+            sibling = (path.parent / target).resolve()
+            base = ROOT if path.name in {"RESEARCH.md", "RESEARCH.zh-CN.md"} and not sibling.exists() else path.parent
             resolved = (base / target).resolve()
             try:
                 resolved.relative_to(ROOT.resolve())

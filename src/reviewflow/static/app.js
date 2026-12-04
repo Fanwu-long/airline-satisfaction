@@ -4,8 +4,8 @@
   const $ = (id) => document.getElementById(id);
   const MAX_FILE_BYTES = 5 * 1024 * 1024;
   const statusNames = {
-    auto_routed: "自动路由", review_queued: "待复核", pending: "待扩容",
-    reviewed: "人工已定案", unable: "无法判断"
+    auto_routed: "模型已发出", review_queued: "待人复核", pending: "名额不足",
+    reviewed: "人工已确定", unable: "无法判断"
   };
   const reasonNames = {
     confidence: "达到阈值", uncertain: "分数低于阈值", ambiguous_top_tie: "最高分并列",
@@ -123,7 +123,7 @@
   function mountPolicy(prefix) {
     const wrapper = node("details", "policy-details");
     wrapper.append(node("summary", "", "手工路由策略 · 查看 / 修改默认值（不是模型推荐）"));
-    wrapper.append(node("p", "help", "以下是契约默认的手工策略，随批次冻结；并非训练或验证选出的阈值。复核容量可以为 0，超额候选保持 pending。"));
+    wrapper.append(node("p", "help", "这些是手工填写的默认策略，创建后随批次固定；不是模型推荐的最优阈值。复核名额可以为 0，超出名额的记录继续等待。"));
     const grid = node("div", "policy-grid");
     [
       ["threshold", "置信阈值", "number", "0.85", "0", "1", "0.01"],
@@ -200,7 +200,7 @@
     $("batch-provenance").classList.toggle("demo-provenance", explicitDemo);
     text("batch-id", batch.id); text("batch-created", date(batch.created_at));
     text("batch-revision", "batch revision " + batch.revision);
-    text("capacity-revision", "将使用批次 revision " + batch.revision + " 提交");
+    text("capacity-revision", "将使用批次版本 " + batch.revision + " 提交");
     text("batch-model", json(batch.model)); text("batch-policy", json(batch.policy));
     setLabels("batch-labels", batch.labels);
     $("export-csv").href = batchPath(batch.id) + "/export.csv";
@@ -252,7 +252,7 @@
     $("detail-empty").hidden = Boolean(item); $("detail-content").hidden = !item;
     if (!item) { syncReviewAvailability(); return; }
     text("detail-id", item.id); setStatus($("detail-status"), item.status);
-    text("detail-revision", "记录 revision " + item.revision + " · 原始预测将始终保留");
+    text("detail-revision", "记录版本 " + item.revision + " · 模型原始建议始终保留");
     text("detail-text", item.text || "（此记录没有文本）");
     text("detail-predicted", item.predicted_label);
     text("detail-reason", "最高分 " + percent(item.confidence) + " · " + (reasonNames[item.routing_reason] || item.routing_reason || "未提供路由原因") + (item.review_rank ? " · 候选顺序 " + item.review_rank : ""));
@@ -283,7 +283,7 @@
     $("review-fields").disabled = !allowed || state.busy.has("submit-review");
     const reason = $("review-disabled-reason"); reason.hidden = allowed || !item;
     if (item && !allowed) {
-      reason.textContent = item.status === "pending" ? "此记录仍是 pending，不能直接复核。请在下方显式增加容量，使它按候选顺序进入待复核队列。" : "此状态不可复核。只有 review_queued 允许提交；自动路由与已处理记录不会被此表单覆盖。";
+      reason.textContent = item.status === "pending" ? "这条记录还在等待名额，不能直接复核。请在下方增加名额，它会按原顺序进入待人复核。" : "当前状态不能复核。只有“待人复核”可以提交；模型已发出和已经处理的记录不会被这个表单覆盖。";
     }
     if (item) text("review-submit-hint", "提交时携带 expected_revision: " + item.revision + "。若他人已更新，服务器将拒绝并刷新，不会覆盖原决定。");
   }
@@ -355,7 +355,7 @@
       try { await refreshCurrent(); }
       catch (error) { notify("批次已创建，但读取全部记录失败。请手动刷新。" + error.message, "error"); }
     }
-    notify(demo ? "虚构演示批次已写入本地数据库。它的概率由手工编写，不代表已训练模型表现；现在可以完成复核、扩容与导出。" : "批次已校验并保存。请在队列中复核；pending 需显式增加容量。", "success");
+    notify(demo ? "虚构演示已写入本地数据库。这些概率是手工编写的，不代表训练模型的表现；现在可以复核、增加名额并导出。" : "批次已校验并保存。请复核队列中的记录；名额不足的记录要显式增加名额。", "success");
     $("workspace").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   function validateFile(file) {
@@ -464,7 +464,7 @@
   $("review-form").addEventListener("submit", (event) => {
     event.preventDefault(); busy("submit-review", async () => {
       const item = state.selected; const batch = state.batch;
-      if (!item || !batch || item.status !== "review_queued") throw new Error("仅待复核记录可提交。请刷新队列。");
+      if (!item || !batch || item.status !== "review_queued") throw new Error("只有待人复核的记录可以提交。请刷新队列。");
       const reviewer = $("reviewer").value.trim(); if (!reviewer) throw new Error("请填写复核人署名。");
       const action = document.querySelector('input[name="review-action"]:checked').value;
       const payload = { action, label: action === "correct" ? $("correct-label").value : null, reviewer, notes: $("review-notes").value, expected_revision: item.revision };

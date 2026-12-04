@@ -3,11 +3,11 @@
 [![Python](https://img.shields.io/badge/Python-3.10–3.14-356C8C)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-00877e)](LICENSE)
 
-**A local review desk for model scores: route what is confident, queue what is not, and keep the human decision.**
+**Let the model send the messages it is sure about. Keep the uncertain ones for people, even when the review queue is full.**
 
-Classifiers propose labels. Operations still need a finite review budget, a pending backlog,
-and a record of who approved, corrected or could not decide. ReviewFlow is that layer. The
-first measured scenario is public customer-intent messages, not an airline-satisfaction contest
+Customer messages arrive faster than a person can read them. ReviewFlow does not replace the
+classifier. It adds a review budget, a pending backlog and a traceable human decision. The
+first measured scenario is 77 public customer intents, not an airline-satisfaction contest
 and not a banking decision.
 
 [中文](README.zh-CN.md) · [Story and evidence](docs/REVIEWFLOW.md) · [Protocol](docs/reviewflow/BENCHMARK_PROTOCOL.md) · [Earlier research track](docs/RESEARCH.md)
@@ -28,7 +28,15 @@ and not a banking decision.
 
 ![Five explicit stages: scores, frozen policy, queue states, human decision, local audit](reports/figures/reviewflow/workflow.png)
 
-## Why the budget is worth routing
+## What changes for 3,080 real test messages
+
+![The same 3,080 messages: 2,681 can leave automatically with 112 errors, while reviewing the least certain 616 finds 257 of 306 model errors](reports/figures/reviewflow/outcome_comparison.png)
+
+The left panel is the risk target: 87% of messages need not be opened, and 4.18% of those
+automatic decisions are still wrong. The right panel is review order: opening the least
+certain 20% reaches 84% of the model's errors, against 20% for a random sample of the same
+size. The dataset has no record of whether a person would actually correct them, so this is
+not a measured time saving or staffing result.
 
 The evidence is a frozen TF-IDF baseline on [BANKING77](https://aclanthology.org/2020.nlp4convai-1.5/)
 (Casanueva et al., ACL 2020; CC-BY 4.0): 77 customer intents, 10,003 train / 3,080 official test.

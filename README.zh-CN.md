@@ -3,9 +3,9 @@
 [![Python](https://img.shields.io/badge/Python-3.10–3.14-356C8C)](pyproject.toml)
 [![MIT](https://img.shields.io/badge/Code-MIT-00877e)](LICENSE)
 
-**本地复核台：置信的交给模型，不确定的排队，人的决定留下来。**
+**模型可以先处理有把握的消息；没把握的留给人，而且名额用完也不会偷偷放行。**
 
-分类器给的是标签。业务还要有限的复核名额、排队之外的待处理，以及谁确认、谁改正、谁无法判断。ReviewFlow 补的是这一层。第一个测量场景是公开的客服意图消息，不是航空满意度比赛，也不是银行审批。
+客服消息来得比人读得快。ReviewFlow 不替换分类器，而是给它补上复核名额、待处理队列和可追溯的人工决定。第一个实测场景是 77 类公开客服意图，不是航空满意度比赛，也不是银行审批。
 
 [English](README.md) · [故事与证据](docs/REVIEWFLOW.zh-CN.md) · [评测协议](docs/reviewflow/BENCHMARK_PROTOCOL.md) · [原研究线](docs/RESEARCH.zh-CN.md)
 
@@ -23,7 +23,11 @@
 
 ![五个明确阶段：分数、冻结策略、队列状态、人工决定、本地审计](reports/figures/reviewflow/workflow.png)
 
-## 为什么名额值得按置信度来花
+## 3,080 条真实测试消息，模型具体少错在哪里
+
+![同一批 3080 条消息：自动放行 2681 条但仍有 112 条错误；优先复核最没把握的 616 条则覆盖 257 个模型错误](reports/figures/reviewflow/outcome_comparison.png)
+
+左图是风险目标：87% 的消息不必打开，自动发出的消息里有 4.18% 会错。右图是复核顺序：只看最没把握的 20%，就能碰到 84% 的模型错误，而随机抽同样多只能碰到 20%。人是否真的改对，数据里没有记录，所以右图不是省时或绩效结果。
 
 证据来自 [BANKING77](https://aclanthology.org/2020.nlp4convai-1.5/) 上冻结的 TF-IDF 基线（Casanueva 等，ACL 2020；CC-BY 4.0）：77 个客服意图，训练 10,003 / 官方测试 3,080。测试集没有用来拟合模型、温度或阈值。[协议](docs/reviewflow/BENCHMARK_PROTOCOL.md)。
 

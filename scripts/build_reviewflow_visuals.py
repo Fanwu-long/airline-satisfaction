@@ -435,6 +435,106 @@ def workflow_diagram(results: dict, out: Path) -> Path:
     return path
 
 
+def outcome_comparison(results: dict, out: Path) -> Path:
+    """One glance: automatic acceptance versus a same-size low-confidence review."""
+    test = results["always_auto"]["test"]["temperature"]
+    routed = results["threshold"]["primary"]["test"]
+    budget = next(row for row in results["review_budget"]["test"] if row["budget"] == 0.2)
+    total = test["records"]
+    total_errors = test["error_count"]
+    accepted = routed["accepted_records"]
+    accepted_errors = round(routed["accepted_error"] * accepted)
+    reviewed = total - accepted
+    queue = budget["queue_size"]
+    captured = round(budget["confidence_capture"] * total_errors)
+    figure, ax = plt.subplots(figsize=(11.2, 5.6))
+    figure.subplots_adjust(left=0.03, right=0.97, top=0.78, bottom=0.16)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+    ax.text(
+        0.0,
+        0.94,
+        "Same 3,080 customer messages, two different uses of the model",
+        fontsize=16,
+        fontweight="bold",
+        color=BRAND["navy"],
+        ha="left",
+    )
+    ax.text(
+        0.0,
+        0.86,
+        "Official BANKING77 test split. The threshold and the queue order were frozen before this split was scored.",
+        fontsize=10,
+        color=BRAND["muted"],
+        ha="left",
+    )
+
+    def card(x, title, face, lines):
+        patch = FancyBboxPatch(
+            (x, 0.18),
+            0.46,
+            0.60,
+            boxstyle="round,pad=0.004,rounding_size=0.012",
+            facecolor=face,
+            edgecolor=BRAND["line"],
+            linewidth=1.1,
+        )
+        ax.add_patch(patch)
+        ax.text(
+            x + 0.03, 0.70, title, fontsize=13, fontweight="bold", color=BRAND["navy"], ha="left"
+        )
+        y = 0.60
+        for value, label in lines:
+            ax.text(
+                x + 0.03, y, value, fontsize=18, fontweight="bold", color=BRAND["navy"], ha="left"
+            )
+            ax.text(
+                x + 0.23,
+                y + 0.005,
+                label,
+                fontsize=10.5,
+                color=BRAND["slate"],
+                ha="left",
+                va="center",
+            )
+            y -= 0.105
+
+    card(
+        0.0,
+        "A. Let the confident 87% go automatically",
+        "#E5F4EE",
+        [
+            (f"{accepted:,}", "messages leave without review"),
+            (f"{accepted_errors}", "of those are still wrong (4.18%)"),
+            (f"{reviewed}", "uncertain messages stay for people"),
+        ],
+    )
+    card(
+        0.52,
+        "B. Spend review on the least confident 20%",
+        "#FFF0D4",
+        [
+            (f"{queue}", "messages a person would open"),
+            (f"{captured}", f"of all {total_errors} model errors are in them"),
+            ("4.2x", "more errors than reviewing at random"),
+        ],
+    )
+    figure.text(
+        0.03,
+        0.045,
+        "Panel A is the frozen 5% risk target. Panel B is queue ordering, not a claim that a person fixes every error. "
+        "No time saved or staffing cost is measured.",
+        fontsize=8.6,
+        color=BRAND["muted"],
+        ha="left",
+    )
+    path = out / "outcome_comparison.png"
+    figure.savefig(path, bbox_inches="tight")
+    plt.close(figure)
+    return path
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -451,6 +551,7 @@ def main(argv: list[str] | None = None) -> int:
     results = json.loads(args.results.read_text(encoding="utf-8"))
     args.out.mkdir(parents=True, exist_ok=True)
     paths = [
+        outcome_comparison(results, args.out),
         risk_coverage(results, args.out),
         review_yield(results, args.out),
         calibration(results, args.out),
