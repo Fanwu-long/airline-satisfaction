@@ -100,6 +100,18 @@ def score_batch(name="scores", records=None, policy=None) -> dict:
     return payload
 
 
+def test_policy_file_overrides_demo_defaults(tmp_path):
+    app = create_app(
+        tmp_path / "state.sqlite3",
+        default_policy={"review_capacity": 1, "policy_version": "file-v1"},
+    )
+    with TestClient(app) as client:
+        policy = client.get("/api/demo").json()["policy"]
+    assert policy["review_capacity"] == 1
+    assert policy["policy_version"] == "file-v1"
+    assert policy["confidence_threshold"] == 0.85
+
+
 def test_health_meta_and_static_shell(client):
     health = client.get("/api/health")
     assert health.status_code == 200

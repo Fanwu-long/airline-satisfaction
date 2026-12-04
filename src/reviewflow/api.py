@@ -111,7 +111,9 @@ def csv_cell(value):
     return result
 
 
-def create_app(db_path: Path, model_dir: Path | None = None) -> FastAPI:
+def create_app(
+    db_path: Path, model_dir: Path | None = None, default_policy: dict | None = None
+) -> FastAPI:
     store = SQLiteStore(Path(db_path))
     scorer = None
     if model_dir is not None:
@@ -125,6 +127,7 @@ def create_app(db_path: Path, model_dir: Path | None = None) -> FastAPI:
         redoc_url=None,
     )
     app.state.store, app.state.scorer = store, scorer
+    app.state.default_policy = default_policy or {}
 
     @app.middleware("http")
     async def local_boundary(request: Request, call_next):
@@ -214,7 +217,10 @@ def create_app(db_path: Path, model_dir: Path | None = None) -> FastAPI:
 
     @app.get("/api/demo")
     def demo():
-        return demo_batch()
+        payload = demo_batch()
+        if app.state.default_policy:
+            payload["policy"] = {**payload["policy"], **app.state.default_policy}
+        return payload
 
     @app.post("/api/batches", status_code=201)
     async def import_scores(request: Request):

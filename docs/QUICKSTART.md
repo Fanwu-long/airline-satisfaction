@@ -4,7 +4,7 @@ Install only the workbench extra:
 
 ```bash
 python -m pip install -e ".[reviewflow]"
-python -m reviewflow serve
+python -m reviewflow serve --policy examples/reviewflow_policy.json
 ```
 
 Open http://127.0.0.1:8765 and use the hand-written demo. No dataset download or training is required.

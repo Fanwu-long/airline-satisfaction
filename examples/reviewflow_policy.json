@@ -1,0 +1,7 @@
+{
+  "confidence_threshold": 0.85,
+  "review_capacity": 2,
+  "audit_fraction": 0,
+  "audit_seed": 42,
+  "policy_version": "example-v1"
+}
