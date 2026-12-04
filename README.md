@@ -5,10 +5,13 @@
 
 **Let the model send the messages it is sure about. Keep the uncertain ones for people, even when the review queue is full.**
 
-Customer messages arrive faster than a person can read them. ReviewFlow does not replace the
-classifier. It adds a review budget, a pending backlog and a traceable human decision. The
-first measured scenario is 77 public customer intents, not an airline-satisfaction contest
-and not a banking decision.
+A message arrives and the model says "card not working" with confidence 0.52. Sending it
+immediately is about as likely to be wrong as right, and nobody would know. ReviewFlow keeps
+it in today's limited review queue. When that queue is full, the message waits instead of
+being silently sent. If a person corrects it, the original suggestion remains.
+
+On 3,080 customer-test messages not used for tuning, 2,681 can pass unopened, with a point
+estimate of 112 wrong. Of the 399 held back, 194 are actual model errors.
 
 [中文](README.zh-CN.md) · [Story and evidence](docs/REVIEWFLOW.md) · [Protocol](docs/reviewflow/BENCHMARK_PROTOCOL.md) · [Earlier research track](docs/RESEARCH.md)
 
