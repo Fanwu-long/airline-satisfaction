@@ -1,6 +1,6 @@
 # ReviewFlow offline benchmark protocol (pre-registered)
 
-Status: frozen at commit `38a6fe8af2036bcb77019821ccf97f420afa4721` before later wording changes.
+Status: first committed in `6dfde08e0c8481ae9994a10323c6a5574fc8b654`; the first result file followed in `27edb40e8da85656a63a87401a5a3809819851a9`.
 Scope: a measurement of model scores, calibration and confidence-based queue ordering.
 Not measured: human accuracy, reviewer agreement with independent truth, agent productivity,
 cost savings, urgency or department ground truth.

@@ -92,8 +92,7 @@ Ranking the same test scores by ascending confidence concentrates model errors:
 
 The diamond markers are a **hypothetical perfect reviewer**: if that person fixed every queued
 message and nobody else, residual batch error at a 20% budget would be 1.59%. That is an upper
-bound computed from ground truth. BANKING77 has no reviewer, timestamp or cost, so it is not
-No human review was measured, so this is not reviewer accuracy or time saved.
+bound computed from ground truth. No human review was measured, so this is not reviewer accuracy or time saved.
 
 ### 3. The probabilities used for routing were checked, not assumed
 
@@ -134,7 +133,7 @@ prediction retained).
 - Reviewer agreement on a selected queue is not unbiased accuracy.
 - One TF-IDF baseline, one in-domain dataset. A stronger model can move the curve.
 - No cross-domain, multilingual, urgency or department evidence.
-- Oracle review uses labels a real reviewer does not have.
+- Oracle review uses labels a real reviewer does not have. The controlled labelling protocol is [research/reviewflow/human_pilot/PROTOCOL.md](../research/reviewflow/human_pilot/PROTOCOL.md).
 
 The earlier passenger-experience studies remain available from the
 [research overview](RESEARCH.md). They are a separate evidence track, not the input to this

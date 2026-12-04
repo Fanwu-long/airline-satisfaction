@@ -98,6 +98,6 @@ python -m reviewflow serve --model artifacts/reviewflow/benchmark/model
 - 被选中队列上的人机一致率不是无偏准确率。
 - 一个 TF-IDF 基线、一个域内数据集。更强的模型会改变曲线。
 - 没有跨域、多语言、紧急程度或部门证据。
-- 完美复核使用了真实复核人并不掌握的标签。
+- 完美复核使用了真实复核人并不掌握的标签。受控标注协议见 [research/reviewflow/human_pilot/PROTOCOL.md](../research/reviewflow/human_pilot/PROTOCOL.md)。
 
 此前的乘客体验研究仍可从[研究概述](RESEARCH.zh-CN.md)进入。那是另一条证据线，不是这个流程的输入。

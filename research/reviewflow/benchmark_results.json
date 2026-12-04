@@ -572,7 +572,8 @@
     "fit_share": 0.7,
     "model_seed": 20260214,
     "policy_share": 0.15,
-    "protocol_commit": "38a6fe8af2036bcb77019821ccf97f420afa4721",
+    "protocol_commit": "6dfde08e0c8481ae9994a10323c6a5574fc8b654",
+    "protocol_sha256": "007773306ecfaabe78de531be5640cfa720d12bc9bdcaa5170322449db864007",
     "sensitivity_target": 0.1,
     "split_seed": 20260214
   },

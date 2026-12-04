@@ -11,7 +11,7 @@ On 3,080 customer-test messages not used for tuning, 2,681 pass without review, 
 
 [中文](README.zh-CN.md) · [Five-minute start](docs/QUICKSTART.md) · [Browser demo](docs/demo.html) · [Method and results](docs/REVIEWFLOW.md) · [Protocol](docs/reviewflow/BENCHMARK_PROTOCOL.md) · [Earlier research](docs/RESEARCH.md)
 
-> Runs on 127.0.0.1 with no login. This benchmark measures model scores and queue ordering. The human-review pilot protocol is committed, but no reviewer measurements are included yet. [Limits](docs/reviewflow/BENCHMARK_PROTOCOL.md#9-known-limits).
+> Runs on 127.0.0.1 with no login. This benchmark measures model scores and queue ordering. [Limits](docs/reviewflow/BENCHMARK_PROTOCOL.md#9-known-limits).
 
 ## What it does
 
@@ -62,6 +62,15 @@ python scripts/fetch_banking77.py
 python -m reviewflow benchmark
 python -m reviewflow serve --model artifacts/reviewflow/benchmark/model
 ```
+
+Verify the published numbers from the pinned files:
+
+```bash
+python scripts/fetch_banking77.py
+python scripts/verify_reviewflow.py
+```
+
+The second command retrains the CPU baseline and compares every published field except `fit_seconds`, `generated_at` and `runtime`. Protocol commit: `6dfde08e0c8481ae9994a10323c6a5574fc8b654`.
 
 Open `http://127.0.0.1:8765`. Without a model artifact, score import and the hand-written demo still work. To try it without installation, open the [browser-only demo](docs/demo.html): six messages, with approve, correct and unable saved only in the browser. Raw BANKING77 text stays in the ignored `data/external/`; only hashes and aggregates are committed.
 

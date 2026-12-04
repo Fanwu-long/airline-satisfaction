@@ -11,7 +11,7 @@
 
 [English](README.md) · [五分钟启动](docs/QUICKSTART.md) · [浏览器演示](docs/demo.html) · [方法与结果](docs/REVIEWFLOW.zh-CN.md) · [协议](docs/reviewflow/BENCHMARK_PROTOCOL.md) · [原研究线](docs/RESEARCH.zh-CN.md)
 
-> 只监听 127.0.0.1，没有登录。这次基准测的是模型分数和队列排序。真人复核协议已经提交，但还没有复核测量。[边界](docs/reviewflow/BENCHMARK_PROTOCOL.md#9-known-limits)。
+> 只监听 127.0.0.1，没有登录。这次基准测的是模型分数和队列排序。[边界](docs/reviewflow/BENCHMARK_PROTOCOL.md#9-known-limits)。
 
 ## 它做什么
 
@@ -62,6 +62,15 @@ python scripts/fetch_banking77.py
 python -m reviewflow benchmark
 python -m reviewflow serve --model artifacts/reviewflow/benchmark/model
 ```
+
+核对已发布数字：
+
+```bash
+python scripts/fetch_banking77.py
+python scripts/verify_reviewflow.py
+```
+
+第二条命令会重新训练 CPU 基线，并逐字段比对已发布结果；`fit_seconds`、`generated_at` 和 `runtime` 不参与比对。协议首次提交是 `6dfde08e0c8481ae9994a10323c6a5574fc8b654`。
 
 打开 `http://127.0.0.1:8765`。没有模型文件时，分数导入和手写演示仍然可用。不想安装可以直接打开 [浏览器静态演示](docs/demo.html)：六条手写消息，确认、改正和无法判断只保存在本地浏览器。BANKING77 原文留在被忽略的 `data/external/`；仓库只提交哈希和聚合结果。
 
