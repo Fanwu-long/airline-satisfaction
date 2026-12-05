@@ -96,6 +96,19 @@ Screenshots are from a real local session at desktop and phone width, with no ex
 
 The finite-sample certificate behind the first line, SelectiveNet's joint training, conformal risk control and urgency/department labels are outside this prototype; see [Limits](docs/reviewflow/BENCHMARK_PROTOCOL.md#9-known-limits).
 
+## Extensions
+
+A separately registered v2 protocol adds an interval-based threshold rule without touching the
+v1 numbers above. Using the Wilson upper bound instead of the point estimate keeps the 5%
+target at the interval level, and costs about four coverage points:
+
+| Model | v1 coverage | v1 upper bound | v2 coverage | v2 upper bound |
+|---|---:|---:|---:|---:|
+| TF-IDF + LR | 87.05% | 5.00% | 83.08% | 3.31% |
+| DistilBERT | 92.24% | 5.52% | 88.41% | 4.21% |
+
+[Protocol](docs/reviewflow/EXP_V2_PROTOCOL.md) · [Report](research/reviewflow/exp_v2/CRC_REPORT.md) · [Figure](reports/figures/reviewflow/v2_crc_comparison.png)
+
 ## Earlier work
 
 The passenger-experience reliability study (v2.0.0) and the original competition pipeline (v1.0.0) remain in [docs/INDEX.md](docs/INDEX.md). They answer different questions from this benchmark.

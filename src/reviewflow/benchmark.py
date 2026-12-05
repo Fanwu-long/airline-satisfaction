@@ -290,6 +290,57 @@ def select_threshold(confidences: np.ndarray, y: np.ndarray, target: float) -> d
     }
 
 
+def select_threshold_crc(
+    confidences: np.ndarray, y: np.ndarray, target: float = 0.05, z: float = 1.96
+) -> dict:
+    """Largest coverage whose accepted-error Wilson upper bound is at most the target.
+
+    v1 `select_threshold` keeps the point estimate under the target; this variant keeps the
+    interval bound under it, so the published v1 path is unchanged.
+    """
+    candidates = np.round(np.arange(0.0, 1.0 + TAU_STEP / 2, TAU_STEP), 4)
+    best = None
+    for tau in candidates:
+        accepted = confidences >= tau
+        count = int(accepted.sum())
+        if count == 0:
+            continue
+        errors = int((~y[accepted]).sum())
+        interval = wilson_interval(errors, count, z=z)
+        upper = interval[1] if interval else 1.0
+        if upper <= target + 1e-12:
+            coverage = count / len(confidences)
+            more_coverage = best is None or coverage > best["coverage"] + 1e-12
+            same_coverage_higher_tau = (
+                best is not None and abs(coverage - best["coverage"]) <= 1e-12 and tau > best["tau"]
+            )
+            if more_coverage or same_coverage_higher_tau:
+                best = {"tau": float(tau), "coverage": coverage, "upper": upper, "errors": errors}
+    if best is None:
+        return {
+            "target": target,
+            "tau": 1.0,
+            "feasible": False,
+            "coverage": 0.0,
+            "accepted_error": None,
+            "wilson_upper": None,
+            "review_volume": 1.0,
+            "rule": "no candidate kept the Wilson upper bound under the target; fallback tau=1.0",
+        }
+    return {
+        "target": target,
+        "tau": best["tau"],
+        "feasible": True,
+        "coverage": _rate(best["coverage"]),
+        "accepted_error": _rate(
+            best["errors"] / max(1, round(best["coverage"] * len(confidences)))
+        ),
+        "wilson_upper": _rate(best["upper"]),
+        "review_volume": _rate(1.0 - best["coverage"]),
+        "rule": "max coverage with Wilson upper bound <= target; tie -> higher tau",
+    }
+
+
 def routing_metrics(probabilities: np.ndarray, y: np.ndarray, tau: float) -> dict:
     confidence = probabilities.max(axis=1)
     accepted = confidence >= tau

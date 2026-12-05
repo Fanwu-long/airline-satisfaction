@@ -1,0 +1,26 @@
+name: Experiment v2
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify v1 invariants and protocol
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-tags: true
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e ".[dev]"
+      - run: python scripts/verify_reviewflow.py
+      - run: python scripts/verify_exp_v2.py
+      - run: python -m pytest tests/test_reviewflow_protocol.py tests/test_reviewflow_baselines.py -q
