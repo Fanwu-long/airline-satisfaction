@@ -94,7 +94,21 @@ The diamond markers are a **hypothetical perfect reviewer**: if that person fixe
 message and nobody else, residual batch error at a 20% budget would be 1.59%. That is an upper
 bound computed from ground truth. No human review was measured, so this is not reviewer accuracy or time saved. A [seeded simulation](../research/reviewflow/human_pilot/simulated/REPORT.md) exercises the metric code only and is not reviewer data.
 
-### 3. The probabilities used for routing were checked, not assumed
+### 3. A fine-tuned transformer baseline under the same protocol
+
+The TF-IDF baseline is not the only measured model. A DistilBERT classifier was fine-tuned on
+the same fit split and scored under the same frozen rule: temperature on calibration,
+threshold on policy, official test scored once. It reaches **91.56%** test accuracy against
+**90.06%** for TF-IDF, accepts **92.24%** automatically at **4.68%** accepted error
+(τ = 0.67) and holds back **239** messages instead of 399. Its Wilson upper bound is 5.52%,
+so the 5% target is again met by the point estimate only.
+
+![Both baselines under the same protocol: coverage and error capture](../reports/figures/reviewflow/model_comparison.png)
+
+Both results live in separate files; neither overwrites the other, and the review-budget
+curves are close enough that queue ordering, not the encoder, is doing the work.
+
+### 4. The probabilities used for routing were checked, not assumed
 
 Temperature scaling does not change the predicted label. Accuracy stays **90.06%**. It does
 change whether a threshold means what it says. On the test split, expected calibration error

@@ -680,6 +680,9 @@ def verify_results(path: Path) -> dict:
     result = json.loads(Path(path).read_text(encoding="utf-8"))
     test = result["threshold"]["primary"]["test"]
     review = result["threshold"]["primary"]["held_back_review"]
+    # The TF-IDF result stores raw/temperature siblings; the transformer stores one block.
+    block = result["always_auto"]["test"]
+    block = block.get("temperature", block)
     interval = test["error_wilson95_exact"]
     if (
         abs(test["accepted_error_count"] / test["accepted_records"] - test["accepted_error_exact"])
@@ -691,15 +694,9 @@ def verify_results(path: Path) -> dict:
         abs(left - right) > 1e-12 for left, right in zip(interval, recomputed, strict=True)
     ):
         raise ValueError("Stored Wilson interval does not match the accepted-error count")
-    if (
-        review["held_back_count"] + test["accepted_records"]
-        != result["always_auto"]["test"]["temperature"]["records"]
-    ):
+    if review["held_back_count"] + test["accepted_records"] != block["records"]:
         raise ValueError("Held-back and accepted counts do not cover the test split")
-    if (
-        review["held_back_error_count"] + review["accepted_error_count"]
-        != result["always_auto"]["test"]["temperature"]["error_count"]
-    ):
+    if review["held_back_error_count"] + review["accepted_error_count"] != block["error_count"]:
         raise ValueError("Held-back and accepted errors do not cover all model errors")
     return {
         "path": str(path),

@@ -35,6 +35,8 @@ Hard constraints in `src/reviewflow/engine.py`: no model upload, no guessed prob
 
 Left: 2,681 messages (87.05%) leave without review; 112 are wrong (4.18%, Wilson 95% 3.483%–5.003%). The upper bound sits just above the 5% target, so the target is met by the point estimate only. Right: reviewing the least certain 20% of all 3,080 messages reaches 84% of model errors. The two panels use different denominators; their numbers are not combined.
 
+Two baselines were measured under the same protocol: TF-IDF plus logistic regression (published below) and a fine-tuned DistilBERT (91.56% test accuracy, 92.24% coverage at 4.68% accepted error). The transformer result is in [research/reviewflow/benchmark_results_transformer.json](research/reviewflow/benchmark_results_transformer.json) and does not replace the TF-IDF figures.
+
 The model is a frozen TF-IDF baseline on [BANKING77](https://aclanthology.org/2020.nlp4convai-1.5/) (Casanueva et al., ACL 2020; CC-BY 4.0): 77 customer intents, 10,003 train / 3,080 official test. The test split was not used to fit the vectorizer, the temperature or the threshold. [Protocol](docs/reviewflow/BENCHMARK_PROTOCOL.md).
 
 ![A 5% accepted-error target, chosen on a held-out policy split, accepts 87% of test messages at 4.2% error](reports/figures/reviewflow/risk_coverage.png)
