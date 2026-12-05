@@ -49,6 +49,10 @@ class ReviewBody(StrictBody):
     expected_revision: int = Field(ge=0)
 
 
+class PolicyBody(StrictBody):
+    policy: dict
+
+
 class CapacityBody(StrictBody):
     additional: int = Field(ge=1, le=MAX_RECORDS)
     actor: str = Field(min_length=1, max_length=100)
@@ -112,7 +116,10 @@ def csv_cell(value):
 
 
 def create_app(
-    db_path: Path, model_dir: Path | None = None, default_policy: dict | None = None
+    db_path: Path,
+    model_dir: Path | None = None,
+    default_policy: dict | None = None,
+    token: str | None = None,
 ) -> FastAPI:
     store = SQLiteStore(Path(db_path))
     scorer = None
@@ -128,6 +135,7 @@ def create_app(
     )
     app.state.store, app.state.scorer = store, scorer
     app.state.default_policy = default_policy or {}
+    app.state.token = token or None
 
     @app.middleware("http")
     async def local_boundary(request: Request, call_next):
@@ -148,6 +156,8 @@ def create_app(
                     return JSONResponse({"detail": "Invalid content length"}, status_code=400)
                 if too_large:
                     return JSONResponse({"detail": "Request is larger than 5 MiB"}, status_code=413)
+            if app.state.token and request.headers.get("x-reviewflow-token") != app.state.token:
+                return JSONResponse({"detail": "Write token required"}, status_code=401)
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
@@ -172,6 +182,10 @@ def create_app(
         return JSONResponse(
             {"detail": "Input violates the batch, label or review contract"}, status_code=422
         )
+
+    @app.exception_handler(Exception)
+    async def unexpected_handler(request, exc):
+        return JSONResponse({"detail": "Unexpected server error"}, status_code=500)
 
     def persist(name, labels, model, records, policy):
         if not name.strip():
@@ -297,6 +311,61 @@ def create_app(
             raise HTTPException(422, "Batch name must contain1..200 characters")
         return persist(name, labels, metadata, records, policy)
 
+    @app.get("/api/overview/global")
+    def overview_global():
+        batches = store.list_batches()
+        totals = dict.fromkeys(("auto_routed", "review_queued", "pending", "reviewed", "unable"), 0)
+        for entry in batches:
+            counts = store.stats(entry["id"])["counts"]
+            for status, value in counts.items():
+                totals[status] += value
+        return {
+            "batch_count": len(batches),
+            "records_total": sum(totals.values()),
+            "counts": totals,
+            "latest_batch_id": batches[0]["id"] if batches else None,
+        }
+
+    @app.get("/api/overview/batches")
+    def overview_batches(limit: int = 20, offset: int = 0):
+        if not 1 <= limit <= 100 or offset < 0:
+            raise HTTPException(422, "Invalid pagination")
+        batches = store.list_batches()
+        selected = batches[offset : offset + limit]
+        rows = []
+        for entry in selected:
+            stats = store.stats(entry["id"])
+            rows.append(
+                {
+                    "id": entry["id"],
+                    "name": entry["name"],
+                    "created_at": entry["created_at"],
+                    "records_total": entry["records_total"],
+                    "review_capacity": stats["review_capacity"],
+                    "queued": stats["queued_count"],
+                    "pending": stats["pending_count"],
+                    "reviewed": stats["reviewed_count"],
+                    "unable": stats["unable_count"],
+                    "auto": stats["auto_count"],
+                }
+            )
+        return {"items": rows, "total": len(batches), "limit": limit, "offset": offset}
+
+    @app.post("/api/policy/validate")
+    async def validate_policy(request: Request):
+        body = await read_json(request, PolicyBody)
+        chosen = policy_from_dict(body.policy)
+        return {
+            "valid": True,
+            "policy": {
+                "confidence_threshold": chosen.confidence_threshold,
+                "review_capacity": chosen.review_capacity,
+                "audit_fraction": chosen.audit_fraction,
+                "audit_seed": chosen.audit_seed,
+                "policy_version": chosen.policy_version,
+            },
+        }
+
     @app.get("/api/batches")
     def batches():
         return store.list_batches()
@@ -316,6 +385,19 @@ def create_app(
     @app.get("/api/batches/{batch_id}/items/{item_id}")
     def item(batch_id: str, item_id: str):
         return store.get_item(batch_id, item_id)
+
+    @app.get("/api/batches/{batch_id}/next-item")
+    def next_item(batch_id: str, after: str | None = None):
+        candidates = store.list_items(batch_id, status="review_queued", limit=10000)["items"]
+        if not candidates:
+            return None
+        if not after:
+            return candidates[0]
+        ids = [candidate["id"] for candidate in candidates]
+        if after in ids:
+            following = ids.index(after) + 1
+            return candidates[following] if following < len(candidates) else None
+        return candidates[0]
 
     @app.get("/api/batches/{batch_id}/stats")
     def stats(batch_id: str):

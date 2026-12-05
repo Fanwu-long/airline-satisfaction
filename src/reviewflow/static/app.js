@@ -18,7 +18,8 @@
   const state = {
     meta: null, health: null, batches: [], batch: null, items: [], stats: null,
     selected: null, offset: 0, limit: 20, total: 0, query: "", status: "",
-    requestVersion: 0, busy: new Set(), demoIds: new Set(), csvHeaderHasScores: null
+    requestVersion: 0, busy: new Set(), demoIds: new Set(), csvHeaderHasScores: null,
+    overview: null, history: []
   };
 
   function node(tag, className, text) {
@@ -349,6 +350,7 @@
     $("status-filter").value = state.status; $("search-input").value = "";
     try { await loadBatches(batch.id); }
     catch (error) { throw new Error("批次已创建（" + batch.id + "），但读取工作区失败。请刷新，不要重复导入。" + error.message); }
+    try { await loadOverview(); } catch (_) { /* history refresh is not fatal */ }
     if (state.status === "review_queued" && state.stats && state.stats.queued_count === 0) {
       // A batch with nothing queued would otherwise look empty right after import.
       state.status = ""; $("status-filter").value = "";
@@ -387,6 +389,123 @@
     notify("发生版本冲突（409）：此记录或批次已被更新。已从服务器刷新最新状态与 revision；请重新检查后再决定，不会自动重试或覆盖。", "warning");
   }
 
+
+  async function loadOverview() {
+    const results = await Promise.allSettled([
+      api("/api/overview/global"), api("/api/overview/batches")
+    ]);
+    if (results[0].status === "fulfilled") state.overview = results[0].value;
+    if (results[1].status === "fulfilled") state.history = results[1].value.items || [];
+    renderOverview();
+    renderHistory();
+  }
+  function renderOverview() {
+    const overview = state.overview;
+    if (!overview) return;
+    text("global-batches", count(overview.batch_count));
+    text("global-queued", count(overview.counts.review_queued));
+    text("global-pending", count(overview.counts.pending));
+    text("global-auto", count(overview.counts.auto_routed));
+    text("global-reviewed", count(overview.counts.reviewed));
+    text("global-unable", count(overview.counts.unable));
+    text("nav-summary", overview.batch_count
+      ? overview.batch_count + " 个批次 · 待人复核 " + count(overview.counts.review_queued)
+      : "还没有批次");
+  }
+  function renderHistory() {
+    const list = $("history-list");
+    if (!list) return;
+    list.replaceChildren();
+    if (!state.history.length) {
+      list.append(node("p", "queue-empty", "还没有批次。先在“导入”里创建，或加载手写演示。"));
+      return;
+    }
+    const currentId = state.batch && state.batch.id;
+    state.history.forEach((row) => {
+      const wrapper = node("div", "history-row" + (row.id === currentId ? " current" : ""));
+      const name = node("div", "history-name");
+      name.append(node("strong", "", row.name), node("small", "", date(row.created_at) + " · " + row.records_total + " 条"));
+      const bars = node("div", "history-bars");
+      const total = Math.max(1, row.records_total);
+      [
+        ["seg-auto", row.auto], ["seg-queued", row.queued], ["seg-reviewed", row.reviewed],
+        ["seg-unable", row.unable], ["seg-pending", row.pending]
+      ].forEach(([className, value]) => {
+        if (!value) return;
+        const segment = node("span", className);
+        segment.style.flex = String(value / total);
+        segment.title = className.replace("seg-", "") + ": " + value;
+        bars.append(segment);
+      });
+      const meta = node("div", "history-meta");
+      meta.append(node("span", "", "待人复核 " + count(row.queued) + " · 名额不足 " + count(row.pending) + " · 名额 " + count(row.review_capacity)));
+      const open = node("button", "button secondary small", row.id === currentId ? "当前批次" : "打开");
+      open.type = "button";
+      open.disabled = row.id === currentId;
+      open.addEventListener("click", () => busy("history-open", async () => {
+        state.offset = 0; state.query = ""; state.status = "";
+        $("status-filter").value = ""; $("search-input").value = "";
+        $("batch-select").value = row.id;
+        await loadBatch(row.id);
+        await loadOverview();
+        $("workspace").scrollIntoView({ behavior: "smooth", block: "start" });
+      }));
+      wrapper.append(name, bars, open);
+      list.append(wrapper);
+    });
+  }
+  async function loadNextItem() {
+    if (!state.batch) return;
+    const after = state.selected ? state.selected.id : "";
+    const next = await api(batchPath(state.batch.id) + "/next-item" + (after ? "?after=" + encodeURIComponent(after) : ""));
+    if (!next) { notify("这个批次已经没有待复核记录。可以增加名额，或换一个批次。"); return; }
+    state.selected = next;
+    state.query = ""; state.status = "review_queued";
+    $("status-filter").value = "review_queued"; $("search-input").value = "";
+    await refreshCurrent();
+    state.selected = state.items.find((item) => item.id === next.id) || next;
+    renderQueue(); renderDetail(true);
+    $("review-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function setupShortcuts() {
+    document.addEventListener("keydown", (event) => {
+      const tag = (event.target && event.target.tagName) || "";
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(tag) || event.metaKey || event.ctrlKey || event.altKey) return;
+      const key = event.key.toLowerCase();
+      if (key === "n") { event.preventDefault(); busy("next-item", loadNextItem); return; }
+      if (key === "j" || key === "k") {
+        if (!state.items.length) return;
+        event.preventDefault();
+        const index = state.items.findIndex((item) => state.selected && item.id === state.selected.id);
+        const nextIndex = key === "j" ? Math.min(state.items.length - 1, index + 1) : Math.max(0, index - 1);
+        state.selected = state.items[nextIndex];
+        renderQueue(); renderDetail(true);
+        return;
+      }
+      if (!state.selected || state.selected.status !== "review_queued") return;
+      if (key === "a") { event.preventDefault(); $("review-form").requestSubmit(); }
+      if (key === "u") {
+        event.preventDefault();
+        document.querySelector('input[name="review-action"][value="unable"]').checked = true;
+        updateReviewAction();
+        $("review-form").requestSubmit();
+      }
+    });
+  }
+  function setupNavSpy() {
+    const sections = ["workspace", "history", "import", "about"]
+      .map((id) => document.getElementById(id)).filter(Boolean);
+    const links = { workspace: "nav-review", history: "nav-history", import: "nav-import", about: "nav-about" };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        Object.values(links).forEach((id) => $(id) && $(id).classList.remove("active"));
+        const active = $(links[entry.target.id]);
+        if (active) active.classList.add("active");
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach((section) => observer.observe(section));
+  }
   mountPolicy("csv"); mountPolicy("text");
   document.querySelectorAll("[data-tab]").forEach((button, index, buttons) => {
     button.addEventListener("click", () => switchTab(button.dataset.tab));
@@ -459,7 +578,9 @@
   $("page-prev").addEventListener("click", () => { state.offset = Math.max(0, state.offset - state.limit); busy("refresh-queue", refreshCurrent); });
   $("page-next").addEventListener("click", () => { if (state.offset + state.limit < state.total) state.offset += state.limit; busy("refresh-queue", refreshCurrent); });
   $("refresh-queue").addEventListener("click", () => busy("refresh-queue", refreshCurrent));
-  $("refresh-all").addEventListener("click", () => busy("refresh-all", async () => { await loadServer(); await loadBatches(); notify("服务配置、批次与队列已从本地服务器刷新。", "success"); }));
+  $("refresh-all").addEventListener("click", () => busy("refresh-all", async () => { await loadServer(); await loadBatches(); await loadOverview(); notify("服务配置、批次与队列已从本地服务器刷新。", "success"); }));
+  $("refresh-history").addEventListener("click", () => busy("refresh-history", async () => { await loadOverview(); notify("批次历史已刷新。", "success"); }));
+  $("next-item").addEventListener("click", () => busy("next-item", loadNextItem));
   document.querySelectorAll('input[name="review-action"]').forEach((input) => input.addEventListener("change", updateReviewAction));
   $("review-form").addEventListener("submit", (event) => {
     event.preventDefault(); busy("submit-review", async () => {
@@ -496,6 +617,9 @@
   async function init() {
     try { await loadServer(); } catch (error) { notify(error.message, "error"); }
     try { await loadBatches(); } catch (error) { notify(error.message, "error"); }
+    try { await loadOverview(); } catch (error) { notify(error.message, "error"); }
+    setupShortcuts();
+    setupNavSpy();
   }
   init();
 })();

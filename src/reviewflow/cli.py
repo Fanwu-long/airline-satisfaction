@@ -40,6 +40,9 @@ def main():
     )
     serve.add_argument("--port", type=int, default=8765)
     serve.add_argument("--policy", type=Path, help="JSON policy merged into the demo payload")
+    serve.add_argument(
+        "--token", help="Require this token in X-ReviewFlow-Token for writes; local only"
+    )
     demo = sub.add_parser(
         "export-demo", help="Export hand-written messages and illustrative scores"
     )
@@ -83,7 +86,7 @@ def main():
         from .api import create_app
 
         policy = load_policy_file(args.policy, parser)
-        app = create_app(args.db, args.model, policy)
+        app = create_app(args.db, args.model, policy, args.token)
         print(f"ReviewFlow local prototype: http://127.0.0.1:{args.port}")
         print("No authentication or enterprise controls. Do not expose this port to a network.")
         uvicorn.run(app, host="127.0.0.1", port=args.port, access_log=False)
