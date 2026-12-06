@@ -1,0 +1,240 @@
+{
+  "bootstrap_draws": 2000,
+  "finite_sample": {
+    "accepted_error": {
+      "ci95": [
+        0.0203,
+        0.0325
+      ],
+      "mean": 0.0262
+    },
+    "capture_at_20pct": {
+      "ci95": [
+        0.7933,
+        0.8782
+      ],
+      "mean": 0.8365
+    },
+    "coverage": {
+      "ci95": [
+        0.8175,
+        0.8438
+      ],
+      "mean": 0.8308
+    },
+    "risk_coverage_auc": {
+      "ci95": [
+        0.0123,
+        0.0193
+      ],
+      "mean": 0.0156
+    },
+    "wilson_upper": {
+      "ci95": [
+        0.0266,
+        0.04
+      ],
+      "mean": 0.0331
+    }
+  },
+  "generated_at": "2026-12-05T15:37:50+00:00",
+  "protocol_sha256": "d9910e81c236ef187d0dc74b9e27d04c1c6ac73e57721f062da49341d955dc4e",
+  "runtime": {
+    "joblib": "1.6.0",
+    "numpy": "2.2.6",
+    "python": "3.10.22",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3"
+  },
+  "schema": "reviewflow.exp_v2.stability.v1",
+  "seeds": [
+    20260214,
+    20260215,
+    20260216,
+    20260217,
+    20260218
+  ],
+  "split_seeds": [
+    {
+      "accepted_error": 0.0262,
+      "capture_at_20pct": 0.8399,
+      "coverage": 0.8308,
+      "feasible": true,
+      "risk_coverage_auc": 0.0155,
+      "seed": 20260214,
+      "tau": 0.78,
+      "wilson_upper": 0.0331
+    },
+    {
+      "accepted_error": 0.0324,
+      "capture_at_20pct": 0.7848,
+      "coverage": 0.8308,
+      "feasible": true,
+      "risk_coverage_auc": 0.0172,
+      "seed": 20260215,
+      "tau": 0.765,
+      "wilson_upper": 0.04
+    },
+    {
+      "accepted_error": 0.0295,
+      "capture_at_20pct": 0.8208,
+      "coverage": 0.8373,
+      "feasible": true,
+      "risk_coverage_auc": 0.0155,
+      "seed": 20260216,
+      "tau": 0.765,
+      "wilson_upper": 0.0367
+    },
+    {
+      "accepted_error": 0.0283,
+      "capture_at_20pct": 0.8447,
+      "coverage": 0.8373,
+      "feasible": true,
+      "risk_coverage_auc": 0.0158,
+      "seed": 20260217,
+      "tau": 0.77,
+      "wilson_upper": 0.0354
+    },
+    {
+      "accepted_error": 0.0381,
+      "capture_at_20pct": 0.8454,
+      "coverage": 0.8685,
+      "feasible": true,
+      "risk_coverage_auc": 0.0151,
+      "seed": 20260218,
+      "tau": 0.68,
+      "wilson_upper": 0.0461
+    }
+  ],
+  "split_summary": {
+    "accepted_error": {
+      "mean": 0.0309,
+      "range": [
+        0.0262,
+        0.0381
+      ],
+      "sd": 0.0046
+    },
+    "capture_at_20pct": {
+      "mean": 0.8271,
+      "range": [
+        0.7848,
+        0.8454
+      ],
+      "sd": 0.0257
+    },
+    "coverage": {
+      "mean": 0.8409,
+      "range": [
+        0.8308,
+        0.8685
+      ],
+      "sd": 0.0157
+    },
+    "risk_coverage_auc": {
+      "mean": 0.0158,
+      "range": [
+        0.0151,
+        0.0172
+      ],
+      "sd": 0.0008
+    },
+    "tau": {
+      "mean": 0.752,
+      "range": [
+        0.68,
+        0.78
+      ],
+      "sd": 0.0407
+    }
+  },
+  "training_seeds": [
+    {
+      "accepted_error": 0.0345,
+      "capture_at_20pct": 0.8308,
+      "coverage": 0.8841,
+      "rule": "crc",
+      "seed": 20260214,
+      "tau": 0.8,
+      "wilson_upper": 0.0421
+    },
+    {
+      "accepted_error": 0.0445,
+      "capture_at_20pct": 0.8068,
+      "coverage": 0.9198,
+      "rule": "crc",
+      "seed": 20260215,
+      "tau": 0.695,
+      "wilson_upper": 0.0527
+    },
+    {
+      "accepted_error": 0.047,
+      "capture_at_20pct": 0.8307,
+      "coverage": 0.926,
+      "rule": "crc",
+      "seed": 20260216,
+      "tau": 0.695,
+      "wilson_upper": 0.0554
+    },
+    {
+      "accepted_error": 0.0363,
+      "capture_at_20pct": 0.8157,
+      "coverage": 0.9032,
+      "rule": "crc",
+      "seed": 20260217,
+      "tau": 0.74,
+      "wilson_upper": 0.0439
+    },
+    {
+      "accepted_error": 0.0408,
+      "capture_at_20pct": 0.8421,
+      "coverage": 0.9153,
+      "rule": "crc",
+      "seed": 20260218,
+      "tau": 0.7,
+      "wilson_upper": 0.0487
+    }
+  ],
+  "training_summary": {
+    "accepted_error": {
+      "mean": 0.0406,
+      "range": [
+        0.0345,
+        0.047
+      ],
+      "sd": 0.0053
+    },
+    "capture_at_20pct": {
+      "mean": 0.8252,
+      "range": [
+        0.8068,
+        0.8421
+      ],
+      "sd": 0.0139
+    },
+    "coverage": {
+      "mean": 0.9097,
+      "range": [
+        0.8841,
+        0.926
+      ],
+      "sd": 0.0166
+    },
+    "tau": {
+      "mean": 0.726,
+      "range": [
+        0.695,
+        0.8
+      ],
+      "sd": 0.0455
+    },
+    "wilson_upper": {
+      "mean": 0.0486,
+      "range": [
+        0.0421,
+        0.0554
+      ],
+      "sd": 0.0056
+    }
+  }
+}

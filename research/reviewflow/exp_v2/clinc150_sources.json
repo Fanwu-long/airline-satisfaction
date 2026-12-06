@@ -1,0 +1,13 @@
+{
+  "citation": "Larson et al., An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction, EMNLP 2019",
+  "dataset": "CLINC150",
+  "in_scope": {
+    "labels": 150,
+    "test": 4500,
+    "train": 15000
+  },
+  "license": "CC-BY-3.0",
+  "sha256": "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0",
+  "size_bytes": 2495390,
+  "url": "https://raw.githubusercontent.com/clinc/oos-eval/master/data/data_full.json"
+}

@@ -1,0 +1,56 @@
+{
+  "banking77": {
+    "accepted_error": 0.0262,
+    "capture_at_20pct": 0.8399,
+    "coverage": 0.8308,
+    "ece": 0.0072,
+    "lift_at_20pct": 4.2,
+    "random_at_20pct": 0.2,
+    "tau": 0.78,
+    "temperature": 0.5717,
+    "wilson_upper": 0.0331
+  },
+  "clinc150": {
+    "accepted_error": 0.0592,
+    "capture_at_20pct": 0.8364,
+    "coverage": 0.9496,
+    "ece": 0.0187,
+    "lift_at_20pct": 4.18,
+    "random_at_20pct": 0.2,
+    "tau": 0.52,
+    "temperature": 0.52,
+    "wilson_upper": 0.0667
+  },
+  "drift": {
+    "synonym": {
+      "accepted_error": 0.0547,
+      "capture_at_20pct": 0.6748,
+      "coverage": 0.7779,
+      "ece": 0.022
+    },
+    "truncate_half": {
+      "accepted_error": 0.2881,
+      "capture_at_20pct": 0.2937,
+      "coverage": 0.3471,
+      "ece": 0.225
+    },
+    "typo": {
+      "accepted_error": 0.0339,
+      "capture_at_20pct": 0.7419,
+      "coverage": 0.775,
+      "ece": 0.0092
+    }
+  },
+  "generated_at": "2026-12-05T15:38:14+00:00",
+  "lift_direction_agrees": true,
+  "protocol_sha256": "d9910e81c236ef187d0dc74b9e27d04c1c6ac73e57721f062da49341d955dc4e",
+  "runtime": {
+    "joblib": "1.6.0",
+    "numpy": "2.2.6",
+    "python": "3.10.22",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3"
+  },
+  "schema": "reviewflow.exp_v2.external.v1",
+  "seed": 20260214
+}

@@ -45,6 +45,12 @@ research = [
   "tabm==0.0.3",
   "rtdl-num-embeddings==0.0.12",
 ]
+research-gpu = [
+  "torch>=2.5,<3",
+  "transformers>=4.40,<5",
+  "datasets>=2.18,<5",
+  "accelerate>=0.30,<2",
+]
 legacy = [
   "lightgbm>=4.3,<5",
   "xgboost>=2.0,<4",

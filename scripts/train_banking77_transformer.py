@@ -21,6 +21,7 @@ from torch.utils.data import DataLoader, Dataset, DistributedSampler
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 from reviewflow.benchmark import (
+    ACCEPTED_ERROR_TARGET,
     PROTOCOL_PATH,
     calibration_metrics,
     fit_temperature,
@@ -33,6 +34,7 @@ from reviewflow.benchmark import (
     risk_coverage_curve,
     routing_metrics,
     select_threshold,
+    select_threshold_crc,
     split_partitions,
     temperature_probabilities,
 )
@@ -121,7 +123,11 @@ def main() -> int:
     cal_texts, cal_labels = subset("calibration")
     policy_texts, policy_labels = subset("policy")
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model)
+    try:
+        tokenizer = AutoTokenizer.from_pretrained(args.model)
+    except (AttributeError, ValueError):
+        # Some sentencepiece checkpoints fail fast-tokenizer conversion on this stack.
+        tokenizer = AutoTokenizer.from_pretrained(args.model, use_fast=False)
     model = AutoModelForSequenceClassification.from_pretrained(
         args.model, num_labels=len(vocabulary)
     ).to(device)
@@ -208,8 +214,15 @@ def main() -> int:
         probabilities["policy"].argmax(axis=1) == truth["policy"],
         0.05,
     )
+    crc = select_threshold_crc(
+        probabilities["policy"].max(axis=1),
+        probabilities["policy"].argmax(axis=1) == truth["policy"],
+        ACCEPTED_ERROR_TARGET,
+    )
     test_probabilities = probabilities["test"]
     test_correct = test_probabilities.argmax(axis=1) == truth["test"]
+    crc_test = routing_metrics(test_probabilities, truth["test"], crc["tau"])
+    crc_held = held_back_review(test_probabilities.max(axis=1), test_correct, crc["tau"])
     result = {
         "schema": "reviewflow.benchmark.v1",
         "protocol": {
@@ -220,6 +233,7 @@ def main() -> int:
         },
         "model": {
             "id": args.model,
+            "seed": args.seed,
             "kind": "fine-tuned transformer",
             "epochs": args.epochs,
             "batch_size": args.batch_size,
@@ -249,6 +263,7 @@ def main() -> int:
                     test_probabilities.max(axis=1), test_correct, primary["tau"]
                 ),
             },
+            "crc_rule": {**crc, "test": crc_test, "held_back_review": crc_held},
         },
         "review_budget": {
             "test": review_budget_metrics(

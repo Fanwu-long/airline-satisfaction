@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T14:48:14+00:00",
+  "generated_at": "2026-12-05T15:36:27+00:00",
   "models": {
     "distilbert": {
       "coverage_cost": 0.0383,
@@ -990,7 +990,7 @@
       }
     }
   },
-  "protocol_sha256": "5e50048576f415b6703476d36941e1e010ec0c6346d00f8cddd94072b804385f",
+  "protocol_sha256": "d9910e81c236ef187d0dc74b9e27d04c1c6ac73e57721f062da49341d955dc4e",
   "runtime": {
     "joblib": "1.6.0",
     "numpy": "2.5.4",

@@ -14,7 +14,6 @@ from pathlib import Path
 import numpy as np
 
 from reviewflow.benchmark import (
-    PROTOCOL_PATH,
     build_pipeline,
     decision_logits,
     library_versions,
@@ -27,6 +26,13 @@ from reviewflow.benchmark import (
     split_partitions,
     temperature_probabilities,
 )
+
+
+def v2_protocol_digest() -> str:
+    """Hash the v2 protocol body; the two protocol files are deliberately separate."""
+    path = Path(__file__).resolve().parents[1] / "docs/reviewflow/EXP_V2_PROTOCOL.md"
+    return protocol_body_digest(path.read_text(encoding="utf-8"))
+
 
 V1_RESULTS = Path("research/reviewflow/benchmark_results.json")
 TRANSFORMER_RESULTS = Path("research/reviewflow/benchmark_results_transformer.json")
@@ -144,7 +150,7 @@ def main() -> int:
     payload = {
         "schema": "reviewflow.exp_v2.crc.v1",
         "seed": SEED,
-        "protocol_sha256": protocol_body_digest(PROTOCOL_PATH.read_text(encoding="utf-8")),
+        "protocol_sha256": v2_protocol_digest(),
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "runtime": library_versions(),
         "target": 0.05,

@@ -2,20 +2,22 @@
 #SBATCH -J reviewflow-distilbert
 #SBATCH -p Students
 #SBATCH --qos=qos_stu_default
-#SBATCH --gres=gpu:A100:4
-#SBATCH --cpus-per-task=16
-#SBATCH --mem=64G
-#SBATCH -t 02:00:00
-#SBATCH -o %x-%j.out
-#SBATCH -e %x-%j.err
+#SBATCH --gres=gpu:A100:1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=32G
+#SBATCH -t 00:30:00
+#SBATCH -o logs/reviewflow-%j.out
+#SBATCH -e logs/reviewflow-%j.err
 
 set -euo pipefail
 export PYTHONUNBUFFERED=1
 export TOKENIZERS_PARALLELISM=false
 export HF_ENDPOINT="${HF_ENDPOINT:-https://hf-mirror.com}"
+export PIP_INDEX_URL="${PIP_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}"
 
 ROOT="${ROOT:-$HOME/reviewflow}"
 cd "$ROOT"
+mkdir -p logs results research/reviewflow/exp_v2
 
 module load miniconda/py312
 source "$(conda info --base)/etc/profile.d/conda.sh"
@@ -26,21 +28,24 @@ elif conda env list | grep -qE '^lagernvs\s'; then
 else
   conda create -n reviewflow python=3.10 -y
   conda activate reviewflow
-  python -m pip install -U pip
-  python -m pip install torch --index-url https://download.pytorch.org/whl/cu121
-  python -m pip install "transformers>=4.40,<5" numpy scipy scikit-learn joblib
+fi
+
+python -m pip install -q -U pip
+python -m pip install -q "transformers>=4.40,<5" scikit-learn joblib
+if ! python -c "import torch" 2>/dev/null; then
+  python -m pip install -q torch --index-url https://download.pytorch.org/whl/cu121
 fi
 
 echo "HOST=$(hostname) JOB=${SLURM_JOB_ID:-na} DATE=$(date)"
 nvidia-smi --query-gpu=index,name,memory.total --format=csv,noheader
+export PYTHONPATH="$ROOT/src:${PYTHONPATH:-}"
 
-torchrun --nproc_per_node=4 --master_port=29501 \
-  scripts/train_banking77_transformer.py \
+python scripts/train_banking77_transformer.py \
   --data data/external/banking77 \
   --manifest research/reviewflow/banking77_sources.json \
   --epochs 6 \
   --batch-size 32 \
   --learning-rate 5e-5 \
   --max-length 64 \
-  --results results/transformer_results.json \
+  --results research/reviewflow/exp_v2/transformer_107.json \
   --out results/transformer_model

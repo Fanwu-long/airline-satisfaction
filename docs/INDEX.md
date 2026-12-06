@@ -11,6 +11,7 @@ Neither is a hosted prediction service.
 |---|---|
 | Route model scores with a finite review budget | [ReviewFlow story](REVIEWFLOW.md) / [中文](REVIEWFLOW.zh-CN.md); [quick start](QUICKSTART.md); `reviewflow serve` |
 | Review the full held-back queue | [Pilot protocol](../research/reviewflow/human_pilot/PROTOCOL.md) |
+| Read the v2 extension (interval rule, stability, methods, second dataset) | [Protocol](reviewflow/EXP_V2_PROTOCOL.md), [reports](../research/reviewflow/exp_v2/) |
 | Read the frozen BANKING77 measurement | [Protocol](reviewflow/BENCHMARK_PROTOCOL.md), [aggregates](../research/reviewflow/benchmark_summary.txt) |
 | Understand available research functions and contracts | [Feature guide](FEATURES.md) with commands and prerequisites |
 | Inspect fictional questionnaire inputs | [Examples](../examples/README.md); no data or model needed |

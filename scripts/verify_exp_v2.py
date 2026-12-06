@@ -7,6 +7,8 @@ import json
 import subprocess
 from pathlib import Path
 
+from reviewflow.benchmark import protocol_body_digest
+
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = ROOT / "docs/reviewflow/EXP_V2_PROTOCOL.md"
 RESULT_DIR = ROOT / "research/reviewflow/exp_v2"
@@ -58,24 +60,39 @@ def check_protocol() -> None:
     print("protocol_sections: PASS")
 
 
+def check_clinc() -> None:
+    manifest = RESULT_DIR / "clinc150_sources.json"
+    if not manifest.is_file():
+        raise SystemExit("FAIL missing CLINC150 manifest")
+    payload = json.loads(manifest.read_text(encoding="utf-8"))
+    if len(payload.get("sha256", "")) != 64:
+        raise SystemExit("FAIL CLINC150 manifest without sha256")
+    if payload.get("in_scope", {}).get("labels") != 150:
+        raise SystemExit("FAIL CLINC150 manifest label count")
+    print("clinc150_manifest: PASS")
+
+
 def check_results() -> None:
     if not RESULT_DIR.exists():
         raise SystemExit("FAIL exp_v2 directory missing")
-    files = sorted(p for p in RESULT_DIR.glob("*.json"))
+    files = sorted(p for p in RESULT_DIR.glob("*.json") if p.name != "clinc150_sources.json")
     for path in files:
         payload = json.loads(path.read_text(encoding="utf-8"))
         if "seed" not in json.dumps(payload) and "seeds" not in json.dumps(payload):
             raise SystemExit(f"FAIL result without seed: {path.name}")
-        if "generated_at" not in json.dumps(payload) and "protocol_sha256" not in json.dumps(
-            payload
-        ):
+        text = json.dumps(payload)
+        if "generated_at" not in text or "protocol_sha256" not in text:
             raise SystemExit(f"FAIL result without provenance: {path.name}")
+        expected = protocol_body_digest(PROTOCOL.read_text(encoding="utf-8"))
+        if payload.get("protocol_sha256") not in (None, expected):
+            raise SystemExit(f"FAIL protocol hash mismatch in {path.name}")
     print(f"v2_results: {len(files)} files PASS")
 
 
 def main() -> int:
     check_v1()
     check_protocol()
+    check_clinc()
     check_results()
     print("PASS")
     return 0

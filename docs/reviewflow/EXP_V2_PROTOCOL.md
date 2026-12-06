@@ -63,6 +63,13 @@ are all written as found. No post-hoc seed, method or metric selection.
 - Existing v1 figures and the README Results section are not modified; extensions are linked
   from an Extensions section.
 
+## Covered scope
+
+v1 listed "in-distribution only" as a limitation. v2 adds a second intent dataset (CLINC150)
+and three input perturbations (typo, synonym, truncation). It still does not cover multilingual
+text, out-of-scope rejection, or production traffic. Results are in
+`research/reviewflow/exp_v2/EXTERNAL_REPORT.md`.
+
 ## Verification
 
 `python scripts/verify_exp_v2.py` checks, in order: v1 file hashes, v2 protocol body hash,

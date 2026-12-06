@@ -120,14 +120,17 @@ def _read_split(path: Path, vocabulary: list[str]) -> tuple[list[str], list[str]
     return texts, labels
 
 
-def split_partitions(labels: list[str]) -> dict[str, np.ndarray]:
-    """Deterministic stratified fit/calibration/policy split of the official train rows."""
+def split_partitions(labels: list[str], seed: int = SPLIT_SEED) -> dict[str, np.ndarray]:
+    """Deterministic stratified fit/calibration/policy split of the official train rows.
+
+    The default seed is the v1 value; passing another seed only changes the train partitions.
+    """
     indices = np.arange(len(labels))
     fit_idx, rest = train_test_split(
-        indices, train_size=FIT_SHARE, stratify=np.asarray(labels), random_state=SPLIT_SEED
+        indices, train_size=FIT_SHARE, stratify=np.asarray(labels), random_state=seed
     )
     calibration_idx, policy_idx = train_test_split(
-        rest, test_size=0.5, stratify=np.asarray(labels)[rest], random_state=SPLIT_SEED
+        rest, test_size=0.5, stratify=np.asarray(labels)[rest], random_state=seed
     )
     return {
         "fit": np.sort(fit_idx),
@@ -374,19 +377,18 @@ def routing_metrics(probabilities: np.ndarray, y: np.ndarray, tau: float) -> dic
     }
 
 
-def _queue(
-    confidences: np.ndarray, ids: list[str], strategy: str, size: int, seed: int
-) -> np.ndarray:
-    if strategy == "confidence":
-        order = np.lexsort((np.asarray(ids), confidences))
-        return order[:size]
-    if strategy == "confidence_desc":
-        order = np.lexsort((np.asarray(ids), -confidences))
-        return order[:size]
+QUEUE_STRATEGIES = ("confidence", "random", "confidence_desc")
+
+
+def _queue(values: np.ndarray, ids: list[str], strategy: str, size: int, seed: int) -> np.ndarray:
     if strategy == "random":
         rng = np.random.default_rng(seed)
-        return rng.choice(len(confidences), size=size, replace=False)
-    raise ValueError(f"Unknown queue strategy: {strategy}")
+        return rng.choice(len(values), size=size, replace=False)
+    if strategy == "confidence_desc":
+        order = np.lexsort((np.asarray(ids), -values))
+        return order[:size]
+    order = np.lexsort((np.asarray(ids), values))
+    return order[:size]
 
 
 def held_back_review(confidences: np.ndarray, correct: np.ndarray, tau: float) -> dict:
@@ -424,6 +426,8 @@ def review_budget_metrics(
     ids: list[str],
     budgets=BUDGETS,
     seed: int = SPLIT_SEED,
+    strategies: tuple[str, ...] = QUEUE_STRATEGIES,
+    strategy_values: dict[str, np.ndarray] | None = None,
 ) -> list[dict]:
     total = len(confidences)
     total_errors = int((~correct).sum())
@@ -433,7 +437,7 @@ def review_budget_metrics(
     for position, budget in enumerate(budgets):
         size = max(1, int(round(budget * total)))
         entry = {"budget": _rate(budget), "queue_size": size, "total_errors": total_errors}
-        for strategy in ("confidence", "random", "confidence_desc"):
+        for strategy in strategies:
             if strategy == "random":
                 captured = [
                     float(
@@ -496,13 +500,18 @@ def _logits_and_labels(
 
 
 def evaluate(
-    data_dir: Path, manifest_path: Path, *, verbose: bool = True
+    data_dir: Path,
+    manifest_path: Path,
+    *,
+    verbose: bool = True,
+    split_seed: int = SPLIT_SEED,
+    rules: tuple[str, ...] = ("point",),
 ) -> tuple[dict, Pipeline, list[str], float]:
     manifest = load_manifest(manifest_path)
     train_texts, train_labels, vocabulary, test_texts, test_labels = load_dataset(
         data_dir, manifest
     )
-    split = split_partitions(train_labels)
+    split = split_partitions(train_labels, split_seed)
     fit_texts = [train_texts[i] for i in split["fit"]]
     fit_labels = [train_labels[i] for i in split["fit"]]
     pipeline = build_pipeline()
@@ -544,6 +553,7 @@ def evaluate(
 
     primary = select_threshold(policy_confidence, policy_correct, ACCEPTED_ERROR_TARGET)
     sensitivity = select_threshold(policy_confidence, policy_correct, SENSITIVITY_TARGET)
+    crc_rule = select_threshold_crc(policy_confidence, policy_correct, ACCEPTED_ERROR_TARGET)
 
     test_ids = [f"test-{index:05d}" for index in range(len(test_confidence))]
     result = {
@@ -553,11 +563,12 @@ def evaluate(
             "protocol_commit": "6dfde08e0c8481ae9994a10323c6a5574fc8b654",
             "protocol_sha256": protocol_body_digest(PROTOCOL_PATH.read_text(encoding="utf-8")),
             "protocol_digest_rule": "sha256 of body excluding Status: lines",
-            "split_seed": SPLIT_SEED,
             "model_seed": MODEL_SEED,
             "fit_share": FIT_SHARE,
             "calibration_share": CAL_SHARE,
             "policy_share": POLICY_SHARE,
+            "split_seed": split_seed,
+            **({} if rules == ("point",) else {"rules": list(rules)}),
             "accepted_error_target": ACCEPTED_ERROR_TARGET,
             "sensitivity_target": SENSITIVITY_TARGET,
             "budgets": list(BUDGETS),
@@ -595,6 +606,20 @@ def evaluate(
                 "policy": routing_metrics(policy_probabilities, policy_y, sensitivity["tau"]),
                 "test": routing_metrics(test_probabilities, test_y, sensitivity["tau"]),
             },
+            **(
+                {
+                    "crc_rule": {
+                        **crc_rule,
+                        "policy": routing_metrics(policy_probabilities, policy_y, crc_rule["tau"]),
+                        "test": routing_metrics(test_probabilities, test_y, crc_rule["tau"]),
+                        "held_back_review": held_back_review(
+                            test_confidence, test_correct, crc_rule["tau"]
+                        ),
+                    }
+                }
+                if "crc" in rules
+                else {}
+            ),
         },
         "review_budget": {
             "oracle_note": (
