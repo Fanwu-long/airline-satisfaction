@@ -108,11 +108,12 @@ target at the interval level, and costs about four coverage points:
 | DistilBERT | 92.24% | 5.52% | 88.41% | 4.21% |
 
 Stability, method comparison and second-dataset checks are in
-[research/reviewflow/exp_v2](research/reviewflow/exp_v2/): split seeds move tau by about 0.05,
-two of five DistilBERT training seeds end above the 5% interval bound, CLINC150 reproduces the
-queue effect (84% of errors in the lowest-confidence 20%) but not the bound (6.67% upper), and
-truncating text to half length is the worst perturbation. bert/roberta were not run because
-their weights did not download; that is recorded in the comparison report.
+[research/reviewflow/exp_v2](research/reviewflow/exp_v2/). Split seeds move tau by about 0.05.
+Three encoders were fine-tuned with three seeds each: mean coverage at the 5% bound is 90.99%
+for DistilBERT, 92.23% for BERT and 94.74% for RoBERTa, and the bound is not seed-proof
+(2/3 DistilBERT and 1/3 RoBERTa seeds exceed it, 0/3 for BERT). CLINC150 reproduces the queue
+effect (84% of errors in the lowest-confidence 20%) but not the bound (6.67% upper), and
+truncating text to half length is the worst perturbation.
 
 [Protocol](docs/reviewflow/EXP_V2_PROTOCOL.md) · [CRC report](research/reviewflow/exp_v2/CRC_REPORT.md) · [Stability](research/reviewflow/exp_v2/STABILITY_REPORT.md) · [Methods](research/reviewflow/exp_v2/COMPARISON_REPORT.md) · [External](research/reviewflow/exp_v2/EXTERNAL_REPORT.md)
 
