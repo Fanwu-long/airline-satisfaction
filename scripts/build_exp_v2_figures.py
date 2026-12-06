@@ -83,6 +83,17 @@ def comparison_figure() -> None:
     rows = payload["rows"]
     figure, ax = plt.subplots(figsize=(9.4, 5.4))
     figure.subplots_adjust(left=0.09, right=0.98, top=0.8, bottom=0.2)
+    selective = Path("research/reviewflow/exp_v2/selectivenet.json")
+    if selective.is_file():
+        payload = json.loads(selective.read_text(encoding="utf-8"))
+        for row in payload["rows"]:
+            rows = list(rows) + [
+                {
+                    "method": f"SelectiveNet seed {row['seed']}",
+                    "target": 0.05,
+                    "risk_coverage": row["selection_curve"],
+                }
+            ]
     published = Path("research/reviewflow/benchmark_results_transformer.json")
     if published.is_file():
         curve = json.loads(published.read_text(encoding="utf-8"))["risk_coverage"]

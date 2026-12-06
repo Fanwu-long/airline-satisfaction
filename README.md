@@ -113,7 +113,9 @@ Three encoders were fine-tuned with three seeds each: mean coverage at the 5% bo
 for DistilBERT, 92.23% for BERT and 94.74% for RoBERTa, and the bound is not seed-proof
 (2/3 DistilBERT and 1/3 RoBERTa seeds exceed it, 0/3 for BERT). CLINC150 reproduces the queue
 effect (84% of errors in the lowest-confidence 20%) but not the bound (6.67% upper), and
-truncating text to half length is the worst perturbation.
+truncating text to half length is the worst perturbation. A SelectiveNet-style joint
+rejection head keeps the bound at its own 90% coverage point but has a weaker review queue
+(60–73% error capture at a 20% budget).
 
 [Protocol](docs/reviewflow/EXP_V2_PROTOCOL.md) · [CRC report](research/reviewflow/exp_v2/CRC_REPORT.md) · [Stability](research/reviewflow/exp_v2/STABILITY_REPORT.md) · [Methods](research/reviewflow/exp_v2/COMPARISON_REPORT.md) · [External](research/reviewflow/exp_v2/EXTERNAL_REPORT.md)
 

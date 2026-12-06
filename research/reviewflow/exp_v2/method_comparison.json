@@ -5931,7 +5931,8 @@
     20260216
   ],
   "selectivenet": {
-    "reason": "joint rejection-head training is outside the local budget",
-    "status": "not_run"
+    "note": "post-hoc grid threshold infeasible; own target-coverage operating point reported",
+    "result_file": "research/reviewflow/exp_v2/selectivenet.json",
+    "status": "run"
   }
 }

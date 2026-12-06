@@ -53,7 +53,26 @@ ranking is consistent across seeds, and RoBERTa is the only family that keeps ev
   only a candidate.
 - A multinomial Naive Bayes baseline was added to keep a second non-neural family in the
   comparison. It is labelled as an addition.
-- SelectiveNet is reported as `not_run` in the JSON; the local budget did not cover a joint
-  rejection head.
+## SelectiveNet (joint rejection head)
+
+DistilBERT backbone with a classifier head and a selection head, trained with the
+coverage-constrained loss (target coverage 0.90), three seeds.
+
+| Seed | Own coverage | Own accepted error | Own upper bound | Capture @20% | RC AUC |
+|---|---:|---:|---:|---:|---:|
+| 20260214 | 90.00% | 2.53% | 3.18% | 70.07% | 0.0311 |
+| 20260215 | 90.00% | 1.80% | 2.37% | 72.80% | 0.0166 |
+| 20260216 | 90.00% | 2.09% | 2.70% | 60.00% | 0.0215 |
+
+At its own 90% coverage operating point the joint selector keeps the accepted-error upper bound
+below 5% on all three seeds. Two caveats, reported as found:
+
+- Applying the post-hoc Wilson-bound threshold rule to the raw selection score yields no
+  feasible cutoff (`feasible: false`). Its sigmoid scores cluster, so a grid step of 0.005
+  jumps coverage far enough to break the bound. The method's own target-coverage quantile is
+  the honest operating point, not a post-hoc grid threshold.
+- Queue concentration is weaker than plain confidence ordering: the lowest-selection 20%
+  captures 60–73% of errors against 84% for confidence. Joint training buys a calibrated
+  operating point, not a better queue.
 
 Raw values including per-method curves: `research/reviewflow/exp_v2/method_comparison.json`.
